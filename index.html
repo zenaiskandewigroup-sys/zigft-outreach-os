@@ -26,6 +26,7 @@
       --accent-green: #22C55E;
       --accent-green-bg: rgba(34, 197, 94, 0.12);
       --accent-amber: #F59E0B;
+      --accent-amber-bg: rgba(245, 158, 11, 0.12);
       --danger: #EF4444;
     }
 
@@ -237,8 +238,8 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 280px;
-      max-width: 82vw;
+      width: 285px;
+      max-width: 84vw;
       z-index: 1250;
       background: #1B1B1D;
       border-right: 1px solid var(--border-hairline);
@@ -291,10 +292,20 @@
       gap: 6px;
     }
 
+    .drawer-section-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 12px 4px;
+    }
+
     .drawer-item {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -302,11 +313,17 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       text-align: left;
       cursor: pointer;
       transition: all 0.16s ease;
+    }
+
+    .drawer-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .drawer-item:hover {
@@ -324,6 +341,16 @@
       width: 17px;
       height: 17px;
       flex-shrink: 0;
+    }
+
+    .drawer-pill-fast {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
     }
 
     .drawer-footer {
@@ -380,7 +407,7 @@
     }
 
     .hero-title {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -393,19 +420,25 @@
       margin-top: 6px;
     }
 
+    .hero-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
       border: 1px solid #E4E4E7;
       background: #F4F4F5;
       color: #141414;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease;
@@ -440,7 +473,48 @@
       border-color: rgba(239, 68, 68, 0.25);
     }
 
-    /* Zmindset Metric Cards */
+    /* Pipeline Switcher Tabs */
+    .pipeline-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pipeline-tab {
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pipeline-tab.active {
+      background: #27272B;
+      border-color: #F4F4F5;
+      color: var(--text-primary);
+    }
+
+    .pt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .pt-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Zmindset Style Metric Cards */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -478,17 +552,44 @@
       margin-top: 6px;
     }
 
-    /* Section Header */
+    /* Section Header & Filter Pills */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .section-title {
       font-size: 14px;
       font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: #2E2E32;
+      border-color: #F4F4F5;
       color: var(--text-primary);
     }
 
@@ -526,6 +627,13 @@
       color: var(--text-primary);
     }
 
+    .hc-badges-wrap {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .hc-badge {
       font-size: 11px;
       font-weight: 500;
@@ -535,6 +643,12 @@
       border: 1px solid #3B3B40;
       color: #D4D4D8;
       white-space: nowrap;
+    }
+
+    .hc-badge.vfwo {
+      background: var(--accent-green-bg);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: var(--accent-green);
     }
 
     .hc-meta {
@@ -593,7 +707,7 @@
       line-height: 1.55;
     }
 
-    /* Option Choice Buttons (Jam & Study Case) */
+    /* Option Choice Buttons */
     .choice-grid {
       display: flex;
       flex-wrap: wrap;
@@ -905,23 +1019,43 @@
 
       <nav class="drawer-nav-list">
         <button type="button" class="drawer-item active" data-view="overview" onclick="switchView('overview')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Overview</span>
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </div>
         </button>
 
-        <button type="button" class="drawer-item" data-view="create" onclick="switchView('create')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Create Chat</span>
+        <div class="drawer-section-tag">Outreach Pipelines</div>
+
+        <button type="button" class="drawer-item" data-view="create-arsitektur" onclick="openPipelineCreator('arsitektur')">
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+            <span>Arsitektur Pipeline</span>
+          </div>
         </button>
+
+        <button type="button" class="drawer-item" data-view="create-vfwo" onclick="openPipelineCreator('vfwo')">
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>VF / WO Pipeline</span>
+          </div>
+          <span class="drawer-pill-fast">KILAT</span>
+        </button>
+
+        <div class="drawer-section-tag">Sistem & Database</div>
 
         <button type="button" class="drawer-item" data-view="templates" onclick="switchView('templates')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>Tambah Template</span>
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Tambah Template</span>
+          </div>
         </button>
 
         <button type="button" class="drawer-item" data-view="settings" onclick="switchView('settings')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>Settings & Storage</span>
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings & Storage</span>
+          </div>
         </button>
       </nav>
     </div>
@@ -937,7 +1071,7 @@
     </div>
   </aside>
 
-  <!-- ================= ISOLATED OVERLAY PAGE: DETAIL 5 BUBBLE ================= -->
+  <!-- ================= ISOLATED OVERLAY PAGE: DETAIL 4 BUBBLE ================= -->
   <div id="history-overlay" onclick="handleOverlayBackdrop(event)">
     <div class="overlay-sheet">
       <div class="overlay-sticky-header">
@@ -945,7 +1079,7 @@
           ← Kembali
         </button>
         <div class="overlay-title-wrap" style="text-align: right;">
-          <div class="overlay-studio-name" id="detail-studio-heading">Nama Biro</div>
+          <div class="overlay-studio-name" id="detail-studio-heading">Nama Prospek</div>
           <div class="overlay-studio-sub" id="detail-studio-sub">Study Case</div>
         </div>
       </div>
@@ -957,7 +1091,7 @@
 
   <!-- ================= MAIN APPLICATION SHELL ================= -->
   <div class="app-shell">
-    <!-- Ultra-Clean Top Bar: Hamburger Left, App Logo Right -->
+    <!-- Ultra-Clean Top Bar -->
     <header class="top-bar">
       <button type="button" class="hamburger-btn" onclick="toggleNavDrawer(true)" aria-label="Buka Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -976,14 +1110,19 @@
         <div>
           <div class="date-kicker" id="live-date-kicker">TODAY</div>
           <h1 class="hero-title">Your pipeline starts here.</h1>
-          <p class="hero-sub">Kelola seluruh draf cold outreach biro arsitektur ZIGFT Studio.</p>
+          <p class="hero-sub">Kelola seluruh draf cold outreach ZIGFT Studio (Arsitektur & VF/WO Kilat).</p>
         </div>
-        <button class="btn-primary" onclick="switchView('create')">
-          <span>+ Create Chat</span>
-        </button>
+        <div class="hero-btn-row">
+          <button class="btn-secondary" onclick="openPipelineCreator('arsitektur')">
+            <span>+ Arsitektur</span>
+          </button>
+          <button class="btn-primary" onclick="openPipelineCreator('vfwo')">
+            <span>⚡ + VF / WO Kilat</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Zmindset Style Metric Cards -->
+      <!-- Metric Cards -->
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-header">
@@ -991,41 +1130,75 @@
             <span>✓</span>
           </div>
           <div class="metric-value" id="stat-total-chats">0</div>
-          <div class="metric-foot">Total biro diarsipkan</div>
+          <div class="metric-foot">Total prospek diarsipkan</div>
         </div>
         <div class="metric-card">
           <div class="metric-header">
-            <span>Study Case Templates</span>
+            <span>Active Templates</span>
             <span>⚡</span>
           </div>
           <div class="metric-value" id="stat-total-templates">0</div>
-          <div class="metric-foot">Siap dirender otomatis</div>
+          <div class="metric-foot">Bubble 2 singkat siap pakai</div>
         </div>
       </div>
 
       <!-- History Section -->
       <div class="section-head">
         <span class="section-title">Riwayat Chat Tersimpan</span>
-        <button class="btn-secondary" style="font-size: 12px; padding: 6px 10px;" onclick="switchView('create')">+ Baru</button>
+        <button class="btn-secondary" style="font-size: 12px; padding: 6px 10px;" onclick="openPipelineCreator('vfwo')">+ Baru</button>
+      </div>
+
+      <div class="filter-pills" id="history-filter-pills">
+        <button type="button" class="filter-pill active" data-filter="all" onclick="setHistoryFilter('all', this)">Semua</button>
+        <button type="button" class="filter-pill" data-filter="arsitektur" onclick="setHistoryFilter('arsitektur', this)">Arsitektur</button>
+        <button type="button" class="filter-pill" data-filter="vfwo" onclick="setHistoryFilter('vfwo', this)">VF / WO Kilat</button>
       </div>
 
       <div id="history-list" class="history-list"></div>
     </section>
 
-    <!-- ================= VIEW 2: CREATE CHAT FORM ================= -->
+    <!-- ================= VIEW 2: CREATE CHAT FORM (DUAL PIPELINE) ================= -->
     <section id="view-create" class="view-panel">
       <div class="hero-section">
         <div>
-          <div class="date-kicker">OUTREACH GENERATOR</div>
-          <h1 class="hero-title">Create Chat</h1>
-          <p class="hero-sub">Isi parameter observasi biro untuk merender 5 bubble siap kirim.</p>
+          <div class="date-kicker" id="create-kicker">OUTREACH GENERATOR</div>
+          <h1 class="hero-title" id="create-heading">Create Chat</h1>
+          <p class="hero-sub" id="create-sub">Pilih pipeline lalu isi detail target untuk merender 4 bubble singkat siap kirim.</p>
         </div>
       </div>
 
+      <!-- Pipeline Switcher -->
+      <div class="pipeline-switcher">
+        <button type="button" class="pipeline-tab active" id="tab-pipe-arsitektur" onclick="setActivePipeline('arsitektur')">
+          <div class="pt-top">
+            <span>Arsitektur & Interior</span>
+            <span>🏛️</span>
+          </div>
+          <div class="pt-sub">Paket Rp2,5–9,5jt • 3–7 Hari</div>
+        </button>
+
+        <button type="button" class="pipeline-tab" id="tab-pipe-vfwo" onclick="setActivePipeline('vfwo')">
+          <div class="pt-top">
+            <span>VF / WO Pipeline</span>
+            <span>⚡</span>
+          </div>
+          <div class="pt-sub">Kilat Rp350rb • 24–48 Jam</div>
+        </button>
+      </div>
+
       <div class="form-card">
+        <!-- Sub-category only for VF / WO -->
+        <div class="form-group" id="vfwo-subtype-group" style="display:none;">
+          <label class="form-label">Kategori Bisnis Target</label>
+          <div class="choice-grid" id="vfwo-subtype-grid">
+            <button type="button" class="choice-btn selected" data-value="wo" onclick="selectVfwoSubtype('wo', this)">Wedding Organizer / Dekorasi</button>
+            <button type="button" class="choice-btn" data-value="vf" onclick="selectVfwoSubtype('vf', this)">Vendor Furniture / Kitchen Set</button>
+          </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label" for="input-biro">Nama Biro Arsitektur</label>
-          <input type="text" id="input-biro" class="form-input" placeholder="Contoh: Inklusi Design" />
+          <label class="form-label" id="label-target-name" for="input-biro">Nama Biro Arsitektur</label>
+          <input type="text" id="input-biro" class="form-input" placeholder="Contoh: Natabumi Studio" />
         </div>
 
         <div class="form-group">
@@ -1038,34 +1211,50 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Study Case (Pilih dari Database Template)</label>
+          <label class="form-label" id="label-study-case">Study Case (Pilih Template Singkat Bubble 2)</label>
           <div class="choice-grid" id="studycase-choice-grid"></div>
         </div>
 
         <div class="form-group" id="website-link-group">
-          <label class="form-label" for="input-website">Link Website Biro (Jika Study Case Membahas Website)</label>
-          <input type="text" id="input-website" class="form-input" placeholder="Contoh: inklusidesign.com" />
+          <label class="form-label" id="label-website" for="input-website">Link Website / Domain Biro (Jika Ada)</label>
+          <input type="text" id="input-website" class="form-input" placeholder="Contoh: natabumistudio.com" />
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="input-post-date">Tanggal / Jam Postingan yang di-Mention</label>
-          <input type="text" id="input-post-date" class="form-input" placeholder="Contoh: 10 November 2026 atau 17 jam yang lalu" />
+        <!-- Architecture Post Observation Fields -->
+        <div id="arsitektur-post-fields">
+          <div class="form-group">
+            <label class="form-label" for="input-post-date">Tanggal / Jam Postingan yang di-Mention</label>
+            <input type="text" id="input-post-date" class="form-input" placeholder="Contoh: 1 November 2026 atau 17 jam yang lalu" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-post-topic">Isi Postingan yang Dibahas</label>
+            <input type="text" id="input-post-topic" class="form-input" placeholder="Contoh: karya hunian modern minimalis" />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="input-post-topic">Isi Postingan yang Dibahas</label>
-          <input type="text" id="input-post-topic" class="form-input" placeholder="Contoh: desain rumah modern minimalis" />
+        <!-- VF/WO Optional Detail & Saved Demo Link -->
+        <div id="vfwo-extra-fields" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="input-vfwo-detail">Detail Layanan / Karya di IG (Opsional)</label>
+            <input type="text" id="input-vfwo-detail" class="form-input" placeholder="Contoh: dekorasi pernikahan outdoor atau kitchen set HPL" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-vfwo-demo">Link Demo Landing Page VF/WO (Otomatis Tersimpan)</label>
+            <input type="text" id="input-vfwo-demo" class="form-input" placeholder="Tempel link .vercel.app demo VF/WO di sini (kosongkan jika belum dibuat)" oninput="saveVfwoDemoUrl(this.value)" />
+          </div>
         </div>
 
         <button type="button" class="btn-primary" style="width: 100%; padding: 13px;" onclick="generateAndSaveChat()">
-          Create Chat & Render 5 Bubbles
+          Create Chat & Render 4 Bubbles
         </button>
       </div>
 
       <!-- Rendered Output Bubbles -->
       <div id="generated-output-wrapper" style="display:none;">
         <div class="section-head">
-          <span class="section-title">Hasil Render Chat (Siap Salin)</span>
+          <span class="section-title">Hasil Render Chat (4 Bubble Singkat)</span>
           <span class="hc-badge" id="rendered-label-badge">Tersimpan</span>
         </div>
         <div id="generated-bubbles-output" class="bubbles-container"></div>
@@ -1078,24 +1267,35 @@
         <div>
           <div class="date-kicker">TEMPLATE DATABASE</div>
           <h1 class="hero-title">Tambah Template</h1>
-          <p class="hero-sub">Simpan studi kasus baru untuk Bubble 3 agar otomatis terbaca di form Create Chat.</p>
+          <p class="hero-sub">Simpan studi kasus baru untuk Bubble 2 singkat agar otomatis terbaca di form Create Chat.</p>
         </div>
       </div>
 
       <div class="form-card">
         <input type="hidden" id="edit-template-id" value="" />
+
         <div class="form-group">
-          <label class="form-label" for="tpl-label">Label Study Case</label>
-          <input type="text" id="tpl-label" class="form-input" placeholder="Contoh: Website Usang & Kurang Responsif" />
+          <label class="form-label">Pipeline Tujuan Template</label>
+          <div class="choice-grid" id="tpl-pipeline-grid">
+            <button type="button" class="choice-btn selected" data-value="arsitektur" onclick="selectTplPipeline('arsitektur', this)">Arsitektur</button>
+            <button type="button" class="choice-btn" data-value="vfwo" onclick="selectTplPipeline('vfwo', this)">VF / WO Kilat</button>
+          </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="tpl-body">Teks Template (Bubble 3)</label>
+          <label class="form-label" for="tpl-label">Label Study Case</label>
+          <input type="text" id="tpl-label" class="form-input" placeholder="Contoh: Domain Belum Terhubung atau Katalog PDF Berat" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tpl-body">Teks Template (Bubble 2 — Gabungan Intro & Penawaran Singkat)</label>
           <div class="chip-row">
             <button type="button" class="token-chip" onclick="insertToken('[nama biro]')">+ [nama biro]</button>
             <button type="button" class="token-chip" onclick="insertToken('[link website]')">+ [link website]</button>
+            <button type="button" class="token-chip" onclick="insertToken('[tanggal posting]')">+ [tanggal posting]</button>
+            <button type="button" class="token-chip" onclick="insertToken('[isi postingan]')">+ [isi postingan]</button>
           </div>
-          <textarea id="tpl-body" class="form-textarea" placeholder="Tulis isi teks Bubble 3 di sini menggunakan placeholder [nama biro]..."></textarea>
+          <textarea id="tpl-body" class="form-textarea" placeholder="Tulis teks Bubble 2 singkat tanpa kata 'kak' di sini..."></textarea>
         </div>
 
         <div style="display:flex; gap:10px;">
@@ -1194,7 +1394,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
   <script>
     /* =========================================================================
-       1. KONFIGURASI LOGO & BRANDING (OTOMATIS MUAT ./logo.png SAAT DIUNGGAH)
+       1. KONFIGURASI LOGO & BRANDING
        ========================================================================= */
     const ZIGFT_CONFIG = {
       LOGO_PATH: "./logo.png"
@@ -1226,65 +1426,99 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       2. DEFAULT 8 MASTER STUDY CASE TEMPLATES DATABASE
+       2. DEFAULT MASTER TEMPLATES (BUBBLE 2+3 GABUNGAN SINGKAT & PADAT)
        ========================================================================= */
     const DEFAULT_TEMPLATES = [
+      /* --- PIPELINE 1: ARSITEKTUR & INTERIOR (3-7 HARI KERJA) --- */
       {
         id: "tpl_no_web",
+        pipeline: "arsitektur",
         label: "Tidak Ada Website",
-        body: `namun, setelah kami melakukan observasi, kami menemukan ada peluang yang bisa dimaksimalkan, yaitu ketiadaan website resmi dari [nama biro] yang padahal website adalah salah satu elemen krusial untuk biro arsitek sebesar [nama biro] dalam membangun kredibilitas serta kepercayaan calon client serta tempat di mana biro arsitektur memamerkan portofolionya secara terstruktur.\n\nkami menawarkan sebuah solusi, yaitu kami akan membuatkan [nama biro] sebuah website resmi untuk meningkatkan kredibilitas dan kepercayaan dari client serta kami akan menyusun semua portofolio dari [nama biro] secara terstruktur dengan kualitas yang sangat baik dalam waktu pengerjaan yang relatif singkat, yaitu sekitar 3-7 hari pengerjaan. maukah saya tunjukkan contoh website demonya?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun kami perhatikan [nama biro] belum memiliki website resmi untuk menampilkan portofolio secara terstruktur. kami bisa buatkan website resmi eksklusif dalam 3-7 hari kerja dengan akses seumur hidup—boleh saya tunjukkan contoh website demonya?`
+      },
+      {
+        id: "tpl_parked_domain",
+        pipeline: "arsitektur",
+        label: "Domain Belum Terhubung",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun saat mengecek domain [link website] kami mendapati domain tersebut masih belum terhubung ke situs aktif. kami bisa merancang sekaligus menghubungkan website resmi [nama biro] dalam 3-7 hari kerja dengan akses seumur hidup—boleh saya tunjukkan contoh website demonya?`
       },
       {
         id: "tpl_linktree_no_web",
+        pipeline: "arsitektur",
         label: "Panel Terpisah di Linktree, Tidak Ada Website",
-        body: `namun, setelah kami melakukan observasi, kami menemukan beberapa peluang yang bisa dimaksimalkan, terutama dalam hal kepraktisan calon client dalam mengakses berbagai fitur serta informasi yang dibutuhkan karena terpecah ke beberapa panel atau tombol dalam linktree dan juga ketidaktersediaannya website serta portofolio yang disajikan secara terstruktur.\n\nmaka, kami dari ZIGFT Studio menawarkan solusi yaitu kami akan membuatkan website resmi untuk [nama biro] yang sudah dilengkapi semua fitur yang ada di dalam linktree dari [nama biro] akan dibuat menjadi satu kesatuan agar memberikan kepraktisan dari calon client dalam mengakses informasi yang mereka butuhkan serta menyusun portofolio dari [nama biro] secara rapi dan profesional dengan waktu pengerjaan yang relatif cepat, yaitu sekitar 3-7 hari pengerjaan. maukah saya tunjukkan contoh website demonya sebagai bahan referensi visual?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun kami perhatikan informasi layanan [nama biro] masih terpecah di linktree tanpa website resmi yang merangkum portofolio secara terstruktur. kami bisa satukan semuanya ke dalam website resmi eksklusif dalam 3-7 hari kerja—boleh saya tunjukkan contoh website demonya?`
       },
       {
         id: "tpl_linktree_has_web",
+        pipeline: "arsitektur",
         label: "Panel Terpisah di Linktree Tapi Ada Website",
-        body: `namun, setelah kami melakukan observasi pada [link website] dan bio profile dari [nama biro], kami menemukan beberapa peluang yang bisa dimaksimalkan, terutama dalam hal kepraktisan calon client karena akses informasi masih terpecah ke beberapa panel tombol dalam linktree dan belum terintegrasi penuh ke dalam website utama [nama biro].\n\nmaka, kami menawarkan solusi untuk menyatukan seluruh akses layanan dari linktree tersebut ke dalam struktur website resmi [nama biro] yang lebih modern dan terpusat, sehingga calon client dapat melihat portofolio sekaligus menghubungi tim dengan jauh lebih praktis. maukah saya tunjukkan contoh website demonya sebagai bahan referensi visual?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun saat meninjau [link website] dan bio profil, akses informasi calon client masih terpecah ke beberapa tombol linktree. kami bisa merapikan seluruh alur layanan dan portofolio [nama biro] ke dalam website resmi yang lebih terpusat dalam 3-7 hari kerja—boleh saya tunjukkan contoh website demonya?`
       },
       {
         id: "tpl_simple_web",
+        pipeline: "arsitektur",
         label: "Website Terlalu Sederhana / Polos",
-        body: `Namun, setelah kami melakukan observasi pada website [link website], kami menemukan ada beberapa peluang yang bisa dimaksimalkan, terutama dalam hal tampilan halaman utama dan penyajian karya yang menurut kami masih terlalu polos dan sederhana sehingga belum menampilkan 100% kemewahan serta karakter eksklusif dari [nama biro], ditambah lagi tidak adanya pengantar profil maupun penjelasan detail terkait layanan apa saja yang disediakan oleh [nama biro].\n\njadi kami memberikan solusi berupa merancang ulang tampilan website tersebut menjadi suatu platform yang lebih modern dan terstruktur, tempat para calon client langsung disambut pengantar studio, melihat berbagai macam karya indah dari [nama biro] secara eksklusif, sekaligus dapat memahami layanan apa saja yang disediakan oleh [nama biro] yang dapat meningkatkan kredibilitas serta kesan profesionalisme di mata calon client.\nmau saya tunjukkan contoh website demonya?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun saat meninjau [link website] tampilan halamannya masih terasa cukup polos sehingga karakter eksklusif karya [nama biro] belum tampil maksimal. kami bisa merancang ulang tampilannya agar jauh lebih modern dan terstruktur dalam 3-7 hari kerja—boleh saya tunjukkan contoh website demonya?`
       },
       {
         id: "tpl_outdated_web",
+        pipeline: "arsitektur",
         label: "Website Desain Terlihat Jadul",
-        body: `Namun, setelah kami melakukan observasi pada website [link website], kami menemukan ada peluang yang bisa dimaksimalkan, terutama dari sisi tampilan visual serta tata letak halaman yang menurut kami masih terlihat kurang modern sehingga belum sepenuhnya mencerminkan kualitas desain arsitektur berkelas yang dikerjakan oleh [nama biro] saat ini.\n\njadi kami memberikan solusi berupa merancang ulang tampilan website [link website] menjadi lebih modern, bersih, dan eksklusif agar selaras dengan standar karya terbaru dari [nama biro], sekaligus meningkatkan kredibilitas serta kepercayaan calon client saat pertama kali mengunjungi website resmi [nama biro].\nmaukah saya tunjukkan contoh website demonya sebagai bahan referensi visual?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun tata letak visual pada [link website] terlihat kurang modern dibanding kualitas karya terbaru [nama biro]. kami bisa memperbarui desain website resmi [nama biro] agar tampil bersih dan berkelas dalam 3-7 hari kerja—boleh saya tunjukkan contoh website demonya?`
       },
       {
         id: "tpl_unresponsive_web",
+        pipeline: "arsitektur",
         label: "Website Kurang Responsif di Layar HP",
-        body: `Namun, setelah kami melakukan observasi pada website [link website] melalui perangkat ponsel, kami menemukan ada peluang yang bisa dimaksimalkan, terutama pada tampilan mobile yang masih kurang responsif dan terasa kurang nyaman saat dinavigasikan, padahal mayoritas calon client membuka tautan website langsung dari bio instagram menggunakan ponsel mereka.\n\nmaka, kami menawarkan solusi berupa merancang ulang tampilan website [link website] agar tampil jauh lebih rapi, modern, dan responsif di berbagai ukuran layar ponsel maupun desktop, sehingga calon client dapat melihat seluruh portofolio karya [nama biro] dengan nyaman dan profesional.\nmaukah saya tunjukkan contoh website demonya?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun saat kami buka [link website] lewat ponsel, navigasinya masih kurang responsif bagi calon client yang mengakses dari instagram. kami bisa merapikan tampilannya agar mulus di layar HP maupun desktop dalam 3-7 hari kerja—boleh saya tunjukkan contoh website demonya?`
       },
       {
         id: "tpl_error_web",
+        pipeline: "arsitektur",
         label: "Website Error / Tidak Dapat Diakses",
-        body: `Namun, setelah kami melakukan penelusuran pada tautan website [link website] yang tercantum di bio profile [nama biro], kami mendapati bahwa halaman website tersebut saat ini sedang tidak dapat diakses, yang tentu dapat mengurangi kenyamanan serta kepercayaan calon client ketika ingin melihat profil dan portofolio lengkap dari [nama biro].\n\nmaka, kami dari ZIGFT Studio menawarkan solusi untuk membangun kembali website resmi [nama biro] dengan tampilan yang lebih modern, cepat, dan terstruktur dalam waktu pengerjaan sekitar 3-7 hari, sehingga calon client dapat langsung meninjau seluruh karya serta layanan [nama biro] tanpa kendala teknis.\nmaukah saya tunjukkan contoh website demonya sebagai bahan referensi visual?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun saat menelusuri tautan [link website] di bio profil, halamannya sedang tidak dapat diakses. kami bisa membangun ulang website resmi [nama biro] yang cepat dan terstruktur dalam 3-7 hari kerja—boleh saya tunjukkan contoh website demonya?`
       },
       {
         id: "tpl_outdated_unresponsive_web",
+        pipeline: "arsitektur",
         label: "Website Usang & Kurang Responsif",
-        body: `Namun, setelah kami melakukan observasi pada website [link website] melalui perangkat ponsel maupun desktop, kami menemukan ada beberapa peluang yang bisa dimaksimalkan, terutama dari sisi tampilan visual yang sudah terlihat kurang modern sehingga belum mencerminkan kualitas karya terbaru dari [nama biro], ditambah lagi tampilan mobile-nya yang masih kurang responsif dan kurang nyaman dinavigasikan saat calon client membuka tautan langsung dari bio instagram.\n\njadi kami memberikan solusi berupa merancang ulang tampilan website [link website] menjadi jauh lebih modern, bersih, dan responsif di seluruh ukuran layar ponsel maupun desktop, sehingga calon client dapat melihat berbagai macam karya terbaik dari [nama biro] secara eksklusif dan nyaman, sekaligus meningkatkan kredibilitas serta kesan profesionalisme [nama biro].\nmau saya tunjukkan contoh website demonya?`
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, agensi digital yang fokus membangun website portofolio khusus biro arsitektur dan interior.\n\ntadi kami sempat melihat postingan [nama biro] pada [tanggal posting] tentang [isi postingan], namun tampilan [link website] terlihat kurang modern serta belum responsif saat dibuka lewat layar ponsel. kami bisa merancang ulang website resmi [nama biro] agar tampil eksklusif di semua perangkat dalam 3-7 hari kerja—boleh saya tunjukkan contoh website demonya?`
+      },
+
+      /* --- PIPELINE 2: VENDOR FURNITURE (VF) & WEDDING ORGANIZER (WO) KILAT --- */
+      {
+        id: "tpl_vfwo_pdf_noweb",
+        pipeline: "vfwo",
+        label: "Katalog / Pricelist Masih PDF & Linktree (Tanpa Web)",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] merapikan galeri hasil kerja serta daftar paket harga ke dalam satu website resmi agar calon klien lebih mudah meninjau tanpa harus mengunduh file PDF berat di WhatsApp.\n\nkami bisa buatkan website profil dan katalog paket terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
+      },
+      {
+        id: "tpl_vfwo_upgrade_web",
+        pipeline: "vfwo",
+        label: "Sudah Ada Website / Link Tapi Kurang Rapi",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] menyusun ulang tampilan profil, galeri proyek, dan tombol konsultasi WhatsApp ke dalam satu landing page yang lebih modern dan meyakinkan calon klien.\n\nkami bisa buatkan tampilan baru terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
       }
     ];
 
     /* =========================================================================
-       3. STATE MANAGEMENT & STORAGE ENGINE (LOCAL + SUPABASE CLOUD SWITCHER)
+       3. STATE MANAGEMENT & STORAGE ENGINE
        ========================================================================= */
     const STORAGE_KEYS = {
-      TEMPLATES: "zigft_outreach_templates_v1",
+      TEMPLATES: "zigft_outreach_templates_v2",
       HISTORY: "zigft_outreach_history_v1",
-      SB_CONFIG: "zigft_outreach_sb_v1"
+      SB_CONFIG: "zigft_outreach_sb_v1",
+      VFWO_DEMO: "zigft_vfwo_demo_url_v1"
     };
 
     let state = {
       templates: [],
       history: [],
+      activePipeline: "arsitektur",
+      vfwoSubtype: "wo",
       selectedTime: "pagi",
       selectedTemplateId: "",
+      tplFormPipeline: "arsitektur",
+      historyFilter: "all",
       storageMode: "local"
     };
 
@@ -1295,6 +1529,10 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
     function saveStorageMeta(mode, url, key) {
       localStorage.setItem(STORAGE_KEYS.SB_CONFIG, JSON.stringify({ mode, url, key }));
+    }
+
+    function saveVfwoDemoUrl(val) {
+      localStorage.setItem(STORAGE_KEYS.VFWO_DEMO, (val || "").trim());
     }
 
     function updateStorageIndicators(label, colorHex) {
@@ -1328,25 +1566,26 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     function loadState() {
       const savedTpl = localStorage.getItem(STORAGE_KEYS.TEMPLATES);
       const savedHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
+      const savedDemo = localStorage.getItem(STORAGE_KEYS.VFWO_DEMO) || "";
 
-      state.templates = savedTpl ? JSON.parse(savedTpl) : [...DEFAULT_TEMPLATES];
+      const demoInput = document.getElementById("input-vfwo-demo");
+      if (demoInput && savedDemo) demoInput.value = savedDemo;
+
       state.history = savedHist ? JSON.parse(savedHist) : [];
 
-      let merged = false;
-      DEFAULT_TEMPLATES.forEach(defTpl => {
-        if (!state.templates.some(t => t.id === defTpl.id)) {
-          state.templates.push(defTpl);
-          merged = true;
-        }
-      });
-
-      if (!savedTpl || merged) {
-        localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+      if (!savedTpl) {
+        state.templates = [...DEFAULT_TEMPLATES];
+      } else {
+        const parsed = JSON.parse(savedTpl);
+        const defaultIds = new Set(DEFAULT_TEMPLATES.map(d => d.id));
+        const customUserTemplates = parsed
+          .filter(t => !defaultIds.has(t.id))
+          .map(t => ({ ...t, pipeline: t.pipeline || "arsitektur" }));
+        state.templates = [...DEFAULT_TEMPLATES, ...customUserTemplates];
       }
 
-      if (state.templates.length > 0) {
-        state.selectedTemplateId = state.templates[0].id;
-      }
+      localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+      ensureSelectedTemplateForPipeline();
 
       const sb = getSupabaseConfig();
       state.storageMode = sb.mode || (sb.url && sb.key ? "supabase" : "local");
@@ -1450,7 +1689,13 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         const rows = await res.json();
 
         if (rows && rows[0] && rows[0].payload) {
-          state.templates = rows[0].payload.templates || state.templates;
+          if (rows[0].payload.templates) {
+            const defaultIds = new Set(DEFAULT_TEMPLATES.map(d => d.id));
+            const customCloud = rows[0].payload.templates
+              .filter(t => !defaultIds.has(t.id))
+              .map(t => ({ ...t, pipeline: t.pipeline || "arsitektur" }));
+            state.templates = [...DEFAULT_TEMPLATES, ...customCloud];
+          }
           state.history = rows[0].payload.history || state.history;
           localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
           localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
@@ -1482,7 +1727,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       4. HAMBURGER DRAWER & VIEW NAVIGATION
+       4. HAMBURGER DRAWER & PIPELINE NAVIGATION
        ========================================================================= */
     function toggleNavDrawer(forceState) {
       const drawer = document.getElementById("nav-drawer");
@@ -1506,8 +1751,63 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function openPipelineCreator(pipeline) {
+      toggleNavDrawer(false);
+      closeHistoryDetail();
+      document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".drawer-item").forEach(el => el.classList.remove("active"));
+
+      document.getElementById("view-create").classList.add("active");
+      const navKey = pipeline === "vfwo" ? "create-vfwo" : "create-arsitektur";
+      const activeBtn = document.querySelector(`.drawer-item[data-view="${navKey}"]`);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      setActivePipeline(pipeline);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setActivePipeline(pipeline) {
+      state.activePipeline = pipeline;
+      const isVfwo = pipeline === "vfwo";
+
+      document.getElementById("tab-pipe-arsitektur").classList.toggle("active", !isVfwo);
+      document.getElementById("tab-pipe-vfwo").classList.toggle("active", isVfwo);
+
+      document.getElementById("vfwo-subtype-group").style.display = isVfwo ? "block" : "none";
+      document.getElementById("arsitektur-post-fields").style.display = isVfwo ? "none" : "block";
+      document.getElementById("vfwo-extra-fields").style.display = isVfwo ? "block" : "none";
+
+      document.getElementById("create-kicker").textContent = isVfwo ? "FAST-CASH PIPELINE • RP350.000" : "HIGH-TICKET PIPELINE • ARSITEKTUR";
+      document.getElementById("create-heading").textContent = isVfwo ? "VF / WO Pipeline" : "Arsitektur Pipeline";
+      document.getElementById("create-sub").textContent = isVfwo
+        ? "Penawaran landing page & katalog kilat 24-48 jam (tanpa kata 'kak', siap tutup transaksi hari yang sama)."
+        : "Isi detail observasi biro untuk merender 4 bubble singkat & sopan.";
+
+      document.getElementById("label-target-name").textContent = isVfwo ? "Nama Wedding Organizer / Vendor Furniture" : "Nama Biro Arsitektur";
+      document.getElementById("input-biro").placeholder = isVfwo ? "Contoh: Lentera Wedding Organizer atau KayuJati Furniture" : "Contoh: Natabumi Studio";
+      document.getElementById("label-website").textContent = isVfwo ? "Link Website / Linktree Target (Opsional)" : "Link Website / Domain Biro (Jika Ada)";
+      document.getElementById("input-website").placeholder = isVfwo ? "Contoh: linktr.ee/lenterawo (kosongkan jika tidak ada)" : "Contoh: natabumistudio.com";
+
+      document.getElementById("generated-output-wrapper").style.display = "none";
+      ensureSelectedTemplateForPipeline();
+      renderStudyCaseChoices();
+    }
+
+    function selectVfwoSubtype(val, btnEl) {
+      state.vfwoSubtype = val;
+      document.querySelectorAll("#vfwo-subtype-grid .choice-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function ensureSelectedTemplateForPipeline() {
+      const matching = state.templates.filter(t => (t.pipeline || "arsitektur") === state.activePipeline);
+      if (matching.length > 0 && !matching.some(t => t.id === state.selectedTemplateId)) {
+        state.selectedTemplateId = matching[0].id;
+      }
+    }
+
     /* =========================================================================
-       5. CHAT RENDER ENGINE (FIXED CONJUNCTION + AUTO-SANITIZER)
+       5. CHAT RENDER ENGINE (4 BUBBLE SINGKAT — GABUNGAN BUBBLE 2+3)
        ========================================================================= */
     function selectTime(val, btnEl) {
       state.selectedTime = val;
@@ -1522,7 +1822,8 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
     function renderStudyCaseChoices() {
       const grid = document.getElementById("studycase-choice-grid");
-      grid.innerHTML = state.templates.map(tpl => `
+      const filtered = state.templates.filter(t => (t.pipeline || "arsitektur") === state.activePipeline);
+      grid.innerHTML = filtered.map(tpl => `
         <button type="button"
           class="choice-btn ${tpl.id === state.selectedTemplateId ? "selected" : ""}"
           onclick="selectStudyCase('${tpl.id}')">
@@ -1537,57 +1838,83 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
     function fillPlaceholders(rawText, data) {
       const cleanWeb = sanitizeDomain(data.website);
+      const jenisUsaha = data.vfwoSubtype === "vf" ? "vendor furniture dan interior custom" : "vendor pernikahan dan wedding organizer";
       let out = rawText;
       out = out.replace(/\[\s*nama\s*biro\s*\]/gi, data.biro);
-      out = out.replace(/\[\s*tanggal\s*\/?\s*jam\s*posting(?:an)?\s*\]/gi, data.postDate);
-      out = out.replace(/\[\s*isi\s*postingan\s*\]/gi, data.postTopic);
+      out = out.replace(/\[\s*tanggal\s*\/?\s*jam\s*posting(?:an)?\s*\]/gi, data.postDate || "");
+      out = out.replace(/\[\s*isi\s*postingan\s*\]/gi, data.postTopic || "");
       out = out.replace(/\[\s*link\s*website\s*\]/gi, cleanWeb || "website resmi");
+      out = out.replace(/\[\s*jenis\s*usaha\s*\]/gi, jenisUsaha);
       out = out.replace(/\[\s*jam\s*\]/gi, data.time);
       return out;
     }
 
-    function buildFiveBubbles(data) {
-      const tplObj = state.templates.find(t => t.id === data.templateId) || state.templates[0];
-      const cleanWeb = sanitizeDomain(data.website);
-      const hasWebsite = Boolean(cleanWeb.length > 0);
+    function buildFourBubbles(data) {
+      const pipeline = data.pipeline || "arsitektur";
+      const matchingTemplates = state.templates.filter(t => (t.pipeline || "arsitektur") === pipeline);
+      const tplObj = state.templates.find(t => t.id === data.templateId) || matchingTemplates[0] || state.templates[0];
 
       const bubble1 = `selamat ${data.time} bapak atau ibu tim ${data.biro}, saya idris dari ZIGFT studio. apakah saya berbicara dengan admin atau perwakilan management terkait?`;
+      const bubble2 = fillPlaceholders(tplObj ? tplObj.body : "", data);
 
-      const obsTarget = hasWebsite
-        ? `profile instagram serta website resmi ${cleanWeb} dari ${data.biro}`
-        : `profile instagram dari ${data.biro}`;
+      if (pipeline === "vfwo") {
+        const rawDemo = (data.vfwoDemo || localStorage.getItem(STORAGE_KEYS.VFWO_DEMO) || "").trim();
+        const demoDisplay = rawDemo || "[tempel link demo landing page .vercel.app]";
+        const detailLine = data.vfwoDetail
+          ? ` (termasuk penyajian layanan seperti ${data.vfwoDetail})`
+          : "";
 
-      const bubble2 = `oke bapak/ibu dari tim ${data.biro} terima kasih atas responsnya. sebelum pembicaraan berlanjut, izinkan saya memperkenalkan diri dengan jelas. Perkenalkan saya Idris dari ZIGFT Studio, sebuah digital agency yang berfokus pada pengembangan portofolio untuk biro architecture dan interior design studio agar meningkatkan kredibilitas dan juga memperkuat kepercayaan calon client melalui sebuah website.\n\njadi, kami tadi melihat salah satu postingan dari ${data.biro} yang diposting pada ${data.postDate} yang berisi tentang ${data.postTopic} yang menurut kami memberikan kesan bahwa ${data.biro} sangat kompeten dan profesional serta sangat detail sekali dalam mengerjakan sebuah project.\n\nmaka, kami melakukan observasi ke ${obsTarget} untuk melihat bagaimana ${data.biro} menyusun portofolionya.`;
+        const bubble3 = `baik bapak/ibu tim ${data.biro}, ini dia contoh tampilan website profil dan katalog yang sudah kami siapkan sebagai bahan referensi:\n\n${demoDisplay}\n\ndi dalamnya bapak/ibu bisa melihat gambaran bagaimana profil usaha, galeri hasil kerja${detailLine}, rincian paket layanan, hingga tombol konsultasi langsung ke WhatsApp tersusun rapi dalam satu halaman.\n\nnantinya seluruh tampilan, foto, dan daftar paket akan kami sesuaikan 100% dengan identitas ${data.biro} dalam waktu 24-48 jam (biaya terima beres Rp350.000, aktif selamanya). apakah tampilannya sudah sesuai dengan gambaran yang bapak/ibu butuhkan?`;
 
-      const bubble3 = fillPlaceholders(tplObj ? tplObj.body : "", data);
+        const bubble4 = `selamat ${data.time} bapak/ibu tim ${data.biro}, izin menyapa kembali secara singkat agar pesan kami kemarin tidak tertimbun chat masuk. terkait referensi website profil dan katalog paket yang kami sampaikan kemarin, apakah boleh kami kirimkan contoh tampilannya untuk bapak/ibu tinjau sebentar? terima kasih.`;
 
-      const bubble4 = `baik, ini dia contoh website demo yang sudah kami siapkan untuk sebagai bahan referensi dan pertimbangan oleh tim dari ${data.biro}:\n\nhttps://v0-sena-studio.vercel.app/\n\nkami menggunakan nama studio fiktif yaitu Sena studio sebagai tema utama dari demo website yang kami bangun dan siapkan untuk tim ${data.biro}. untuk pembuatan website resmi dari ${data.biro} kami akan membuatkannya dengan tema dan gaya khusus sesuai ciri khas dari ${data.biro}. setelah tim dari ${data.biro} meninjau tautan tersebut, kami ingin mengetahui apakah ada bagian atau gaya tema yang sesuai dengan kebutuhan dari ${data.biro}?`;
+        return [
+          { title: "Bubble 1 — Pembuka (Ketuk Pintu)", text: bubble1 },
+          { title: `Bubble 2 — Penawaran Singkat (${tplObj ? tplObj.label : "VF/WO"})`, text: bubble2 },
+          { title: "Bubble 3 — Kirim Website Demo & Paket Rp350rb", text: bubble3 },
+          { title: "Bubble 4 — Follow Up Singkat (H+1)", text: bubble4 }
+        ];
+      }
 
-      const bubble5 = `Selamat ${data.time} Bapak/Ibu tim dari ${data.biro}. Izin untuk menindaklanjuti chat kami sebelumnya, apakah Bapak/Ibu dari tim ${data.biro} bersedia atau sudah melihat contoh website yang sudah kami siapkan?`;
+      const bubble3 = `baik bapak/ibu tim ${data.biro}, ini dia contoh website demo yang sudah kami siapkan sebagai bahan referensi dan pertimbangan:\n\nhttps://v0-sena-studio.vercel.app/\n\nkami menggunakan nama studio fiktif yaitu Sena studio sebagai tema utama dari demo website ini. di dalamnya bapak/ibu bisa melihat gambaran bagaimana pengantar profil studio, penyajian karya portofolio, hingga rincian layanan tersusun rapi dalam satu website resmi.\n\nuntuk pembuatan website resmi ${data.biro} nantinya, tentu akan kami rancang ulang menyesuaikan identitas visual dan ciri khas dari ${data.biro}. setelah tim ${data.biro} sempat meninjau contoh website demo tersebut, kira-kira bagian atau gaya penyajian seperti apa yang paling sesuai dengan kebutuhan saat ini?`;
+
+      const bubble4 = `selamat ${data.time} bapak/ibu tim ${data.biro}, izin menyapa kembali secara singkat agar pesan kami kemarin tidak tertimbun chat masuk. terkait referensi website portofolio khusus biro arsitektur yang kami sampaikan kemarin, apakah boleh kami kirimkan tautan demonya untuk ditinjau terlebih dahulu oleh tim manajemen? terima kasih.`;
 
       return [
         { title: "Bubble 1 — Pembuka (Ketuk Pintu)", text: bubble1 },
-        { title: "Bubble 2 — Setelah Direspon Biro", text: bubble2 },
-        { title: `Bubble 3 — Study Case (${tplObj ? tplObj.label : "Custom"})`, text: bubble3 },
-        { title: "Bubble 4 — Kirim Website Demo", text: bubble4 },
-        { title: "Bubble 5 — Follow Up", text: bubble5 }
+        { title: `Bubble 2 — Penawaran Singkat (${tplObj ? tplObj.label : "Arsitektur"})`, text: bubble2 },
+        { title: "Bubble 3 — Kirim Website Demo", text: bubble3 },
+        { title: "Bubble 4 — Follow Up Singkat (H+1)", text: bubble4 }
       ];
     }
 
     function generateAndSaveChat() {
       const biro = document.getElementById("input-biro").value.trim();
+      const website = sanitizeDomain(document.getElementById("input-website").value);
+      const isVfwo = state.activePipeline === "vfwo";
+
       const postDate = document.getElementById("input-post-date").value.trim();
       const postTopic = document.getElementById("input-post-topic").value.trim();
-      const website = sanitizeDomain(document.getElementById("input-website").value);
+      const vfwoDetail = document.getElementById("input-vfwo-detail").value.trim();
+      const vfwoDemo = document.getElementById("input-vfwo-demo").value.trim();
 
-      if (!biro || !postDate || !postTopic) {
-        alert("Lengkapi Nama Biro, Tanggal/Jam Postingan, dan Isi Postingan terlebih dahulu.");
+      if (!biro) {
+        alert(isVfwo ? "Isi Nama Wedding Organizer / Vendor Furniture terlebih dahulu." : "Isi Nama Biro Arsitektur terlebih dahulu.");
         return;
       }
 
-      const tplObj = state.templates.find(t => t.id === state.selectedTemplateId) || state.templates[0];
+      if (!isVfwo && (!postDate || !postTopic)) {
+        alert("Lengkapi Tanggal/Jam Postingan dan Isi Postingan yang dibahas terlebih dahulu.");
+        return;
+      }
+
+      const matchingTemplates = state.templates.filter(t => (t.pipeline || "arsitektur") === state.activePipeline);
+      const tplObj = state.templates.find(t => t.id === state.selectedTemplateId) || matchingTemplates[0];
+
       const entry = {
         id: "chat_" + Date.now(),
+        pipeline: state.activePipeline,
+        vfwoSubtype: state.vfwoSubtype,
         biro,
         time: state.selectedTime,
         templateId: tplObj.id,
@@ -1595,13 +1922,15 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         website,
         postDate,
         postTopic,
+        vfwoDetail,
+        vfwoDemo,
         createdAt: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
       };
 
       state.history.unshift(entry);
       persistState();
 
-      const bubbles = buildFiveBubbles(entry);
+      const bubbles = buildFourBubbles(entry);
       renderBubblesToContainer("generated-bubbles-output", bubbles);
       document.getElementById("rendered-label-badge").textContent = `${biro} • Tersimpan`;
       document.getElementById("generated-output-wrapper").style.display = "block";
@@ -1686,33 +2015,57 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       6. DASHBOARD HISTORY (ISOLATED OVERLAY) & TEMPLATE CRUD
+       6. DASHBOARD HISTORY & TEMPLATE CRUD
        ========================================================================= */
+    function setHistoryFilter(filter, btnEl) {
+      state.historyFilter = filter;
+      document.querySelectorAll("#history-filter-pills .filter-pill").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderHistoryList();
+    }
+
     function renderHistoryList() {
       const list = document.getElementById("history-list");
       document.getElementById("stat-total-chats").textContent = state.history.length;
       document.getElementById("stat-total-templates").textContent = state.templates.length;
 
-      if (state.history.length === 0) {
-        list.innerHTML = `<div class="empty-state">Belum ada riwayat chat yang dibuat. Klik tombol <strong>+ Create Chat</strong> untuk membuat outreach pertama.</div>`;
+      const filteredHistory = state.history.filter(item => {
+        const pipe = item.pipeline || "arsitektur";
+        if (state.historyFilter === "all") return true;
+        return pipe === state.historyFilter;
+      });
+
+      if (filteredHistory.length === 0) {
+        list.innerHTML = `<div class="empty-state">Belum ada riwayat chat pada kategori ini. Klik tombol <strong>+ Arsitektur</strong> atau <strong>⚡ + VF / WO Kilat</strong> untuk mulai membuat outreach.</div>`;
         return;
       }
 
-      list.innerHTML = state.history.map(item => `
-        <div class="history-card">
-          <div class="hc-top">
-            <div class="hc-studio">${escapeHtml(item.biro)}</div>
-            <span class="hc-badge">${escapeHtml(item.studyCaseLabel)}</span>
+      list.innerHTML = filteredHistory.map(item => {
+        const isVfwo = (item.pipeline || "arsitektur") === "vfwo";
+        const pipeBadge = isVfwo
+          ? `<span class="hc-badge vfwo">VF / WO Kilat</span>`
+          : `<span class="hc-badge">Arsitektur</span>`;
+        const metaLine = isVfwo
+          ? `${item.vfwoSubtype === "vf" ? "Vendor Furniture" : "Wedding Organizer"}${item.vfwoDetail ? " • " + escapeHtml(item.vfwoDetail) : ""} • Dibuat ${escapeHtml(item.createdAt)}`
+          : `Post: ${escapeHtml(item.postDate)} (${escapeHtml(item.postTopic)}) • Dibuat ${escapeHtml(item.createdAt)}`;
+
+        return `
+          <div class="history-card">
+            <div class="hc-top">
+              <div class="hc-studio">${escapeHtml(item.biro)}</div>
+              <div class="hc-badges-wrap">
+                ${pipeBadge}
+                <span class="hc-badge">${escapeHtml(item.studyCaseLabel)}</span>
+              </div>
+            </div>
+            <div class="hc-meta">${metaLine}</div>
+            <div class="hc-actions">
+              <button type="button" class="btn-secondary" onclick="openHistoryDetail('${item.id}')">Lihat 4 Bubble</button>
+              <button type="button" class="btn-secondary btn-danger" onclick="deleteHistory('${item.id}')">Hapus</button>
+            </div>
           </div>
-          <div class="hc-meta">
-            Post: ${escapeHtml(item.postDate)} (${escapeHtml(item.postTopic)}) • Dibuat ${escapeHtml(item.createdAt)}
-          </div>
-          <div class="hc-actions">
-            <button type="button" class="btn-secondary" onclick="openHistoryDetail('${item.id}')">Lihat 5 Bubble</button>
-            <button type="button" class="btn-secondary btn-danger" onclick="deleteHistory('${item.id}')">Hapus</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function openHistoryDetail(id) {
@@ -1721,7 +2074,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
       document.getElementById("detail-studio-heading").textContent = item.biro;
       document.getElementById("detail-studio-sub").textContent = `${item.studyCaseLabel} • ${item.createdAt}`;
-      renderBubblesToContainer("history-bubbles-output", buildFiveBubbles(item));
+      renderBubblesToContainer("history-bubbles-output", buildFourBubbles(item));
 
       const overlay = document.getElementById("history-overlay");
       overlay.classList.add("open");
@@ -1743,10 +2096,16 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     function deleteHistory(id) {
-      if (!confirm("Hapus riwayat chat biro ini?")) return;
+      if (!confirm("Hapus riwayat chat prospek ini?")) return;
       state.history = state.history.filter(h => h.id !== id);
       closeHistoryDetail();
       persistState();
+    }
+
+    function selectTplPipeline(val, btnEl) {
+      state.tplFormPipeline = val;
+      document.querySelectorAll("#tpl-pipeline-grid .choice-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
     }
 
     function insertToken(token) {
@@ -1771,13 +2130,16 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       if (editId) {
         const idx = state.templates.findIndex(t => t.id === editId);
         if (idx !== -1) {
+          state.templates[idx].pipeline = state.tplFormPipeline;
           state.templates[idx].label = label;
           state.templates[idx].body = body;
         }
       } else {
-        const newTpl = { id: "tpl_" + Date.now(), label, body };
+        const newTpl = { id: "tpl_" + Date.now(), pipeline: state.tplFormPipeline, label, body };
         state.templates.push(newTpl);
-        state.selectedTemplateId = newTpl.id;
+        if (state.activePipeline === state.tplFormPipeline) {
+          state.selectedTemplateId = newTpl.id;
+        }
       }
 
       resetTemplateForm();
@@ -1791,6 +2153,13 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       document.getElementById("edit-template-id").value = tpl.id;
       document.getElementById("tpl-label").value = tpl.label;
       document.getElementById("tpl-body").value = tpl.body;
+
+      const pipe = tpl.pipeline || "arsitektur";
+      state.tplFormPipeline = pipe;
+      document.querySelectorAll("#tpl-pipeline-grid .choice-btn").forEach(b => {
+        b.classList.toggle("selected", b.dataset.value === pipe);
+      });
+
       document.getElementById("cancel-edit-tpl-btn").style.display = "inline-flex";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1806,27 +2175,31 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       if (state.templates.length <= 1) return alert("Minimal harus tersisa 1 template aktif.");
       if (!confirm("Hapus template study case ini?")) return;
       state.templates = state.templates.filter(t => t.id !== id);
-      if (state.selectedTemplateId === id) {
-        state.selectedTemplateId = state.templates[0].id;
-      }
+      ensureSelectedTemplateForPipeline();
       persistState();
     }
 
     function renderTemplateList() {
       const list = document.getElementById("template-list");
-      list.innerHTML = state.templates.map(tpl => `
-        <div class="history-card">
-          <div class="hc-top">
-            <div class="hc-studio">${escapeHtml(tpl.label)}</div>
-            <span class="hc-badge">Bubble 3</span>
+      list.innerHTML = state.templates.map(tpl => {
+        const isVfwo = (tpl.pipeline || "arsitektur") === "vfwo";
+        return `
+          <div class="history-card">
+            <div class="hc-top">
+              <div class="hc-studio">${escapeHtml(tpl.label)}</div>
+              <div class="hc-badges-wrap">
+                <span class="hc-badge ${isVfwo ? "vfwo" : ""}">${isVfwo ? "VF / WO" : "Arsitektur"}</span>
+                <span class="hc-badge">Bubble 2</span>
+              </div>
+            </div>
+            <div class="hc-meta" style="white-space: pre-wrap; max-height: 76px; overflow: hidden;">${escapeHtml(tpl.body)}</div>
+            <div class="hc-actions">
+              <button type="button" class="btn-secondary" onclick="editTemplate('${tpl.id}')">Edit</button>
+              <button type="button" class="btn-secondary btn-danger" onclick="deleteTemplate('${tpl.id}')">Hapus</button>
+            </div>
           </div>
-          <div class="hc-meta" style="white-space: pre-wrap; max-height: 72px; overflow: hidden;">${escapeHtml(tpl.body)}</div>
-          <div class="hc-actions">
-            <button type="button" class="btn-secondary" onclick="editTemplate('${tpl.id}')">Edit</button>
-            <button type="button" class="btn-secondary btn-danger" onclick="deleteTemplate('${tpl.id}')">Hapus</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function exportBackupJSON() {
