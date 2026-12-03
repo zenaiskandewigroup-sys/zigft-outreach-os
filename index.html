@@ -1257,8 +1257,8 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="input-vfwo-demo">Link Demo Landing Page VF/WO (Otomatis Tersimpan)</label>
-            <input type="text" id="input-vfwo-demo" class="form-input" placeholder="Tempel link .vercel.app demo VF/WO di sini (kosongkan jika belum dibuat)" oninput="saveVfwoDemoUrl(this.value)" />
+            <label class="form-label" for="input-vfwo-demo">Link Demo Landing Page VF/WO (Otomatis Terisi per Kategori)</label>
+            <input type="text" id="input-vfwo-demo" class="form-input" placeholder="Otomatis terisi sesuai kategori target" oninput="saveVfwoDemoUrl(this.value)" />
           </div>
         </div>
 
@@ -1517,14 +1517,20 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     ];
 
     /* =========================================================================
-       3. STATE MANAGEMENT & STORAGE ENGINE (AUTO-RESCUE V1 + V2)
+       3. STATE MANAGEMENT & STORAGE ENGINE (AUTO-RESCUE V1 + V2 + DUAL DEMO)
        ========================================================================= */
+    const DEFAULT_DEMOS = {
+      wo: "https://senaya-sandy.vercel.app/",
+      vf: "https://spandawa.vercel.app/"
+    };
+
     const STORAGE_KEYS = {
       TEMPLATES_V1: "zigft_outreach_templates_v1",
       TEMPLATES: "zigft_outreach_templates_v2",
       HISTORY: "zigft_outreach_history_v1",
       SB_CONFIG: "zigft_outreach_sb_v1",
-      VFWO_DEMO: "zigft_vfwo_demo_url_v1"
+      WO_DEMO: "zigft_wo_demo_url_v1",
+      VF_DEMO: "zigft_vf_demo_url_v1"
     };
 
     let state = {
@@ -1566,8 +1572,15 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       localStorage.setItem(STORAGE_KEYS.SB_CONFIG, JSON.stringify({ mode, url, key }));
     }
 
+    function getSavedDemoBySubtype(subtype) {
+      const key = subtype === "vf" ? STORAGE_KEYS.VF_DEMO : STORAGE_KEYS.WO_DEMO;
+      const fallback = subtype === "vf" ? DEFAULT_DEMOS.vf : DEFAULT_DEMOS.wo;
+      return (localStorage.getItem(key) || fallback).trim();
+    }
+
     function saveVfwoDemoUrl(val) {
-      localStorage.setItem(STORAGE_KEYS.VFWO_DEMO, (val || "").trim());
+      const key = state.vfwoSubtype === "vf" ? STORAGE_KEYS.VF_DEMO : STORAGE_KEYS.WO_DEMO;
+      localStorage.setItem(key, (val || "").trim());
     }
 
     function updateStorageIndicators(label, colorHex) {
@@ -1602,10 +1615,9 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       const savedTplV1 = localStorage.getItem(STORAGE_KEYS.TEMPLATES_V1);
       const savedTplV2 = localStorage.getItem(STORAGE_KEYS.TEMPLATES);
       const savedHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
-      const savedDemo = localStorage.getItem(STORAGE_KEYS.VFWO_DEMO) || "";
 
       const demoInput = document.getElementById("input-vfwo-demo");
-      if (demoInput && savedDemo) demoInput.value = savedDemo;
+      if (demoInput) demoInput.value = getSavedDemoBySubtype(state.vfwoSubtype);
 
       state.history = savedHist ? JSON.parse(savedHist) : [];
 
@@ -1812,6 +1824,11 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       document.getElementById("arsitektur-post-fields").style.display = isVfwo ? "none" : "block";
       document.getElementById("vfwo-extra-fields").style.display = isVfwo ? "block" : "none";
 
+      if (isVfwo) {
+        const demoInput = document.getElementById("input-vfwo-demo");
+        if (demoInput) demoInput.value = getSavedDemoBySubtype(state.vfwoSubtype);
+      }
+
       document.getElementById("create-kicker").textContent = isVfwo ? "FAST-CASH PIPELINE • RP350.000" : "HIGH-TICKET PIPELINE • ARSITEKTUR";
       document.getElementById("create-heading").textContent = isVfwo ? "VF / WO Pipeline" : "Arsitektur Pipeline";
       document.getElementById("create-sub").textContent = isVfwo
@@ -1832,6 +1849,8 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       state.vfwoSubtype = val;
       document.querySelectorAll("#vfwo-subtype-grid .choice-btn").forEach(b => b.classList.remove("selected"));
       btnEl.classList.add("selected");
+      const demoInput = document.getElementById("input-vfwo-demo");
+      if (demoInput) demoInput.value = getSavedDemoBySubtype(val);
     }
 
     function ensureSelectedTemplateForPipeline() {
@@ -1893,20 +1912,28 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       const bubble2 = fillPlaceholders(tplObj ? tplObj.body : "", data);
 
       if (pipeline === "vfwo") {
-        const rawDemo = (data.vfwoDemo || localStorage.getItem(STORAGE_KEYS.VFWO_DEMO) || "").trim();
-        const demoDisplay = rawDemo || "[tempel link demo landing page .vercel.app]";
+        const sub = data.vfwoSubtype === "vf" ? "vf" : "wo";
+        const rawDemo = (data.vfwoDemo || getSavedDemoBySubtype(sub)).trim();
+        const demoDisplay = rawDemo || (sub === "vf" ? DEFAULT_DEMOS.vf : DEFAULT_DEMOS.wo);
         const detailLine = data.vfwoDetail
           ? ` (termasuk penyajian layanan seperti ${data.vfwoDetail})`
           : "";
 
-        const bubble3 = `baik bapak/ibu tim ${data.biro}, ini dia contoh tampilan website profil dan katalog yang sudah kami siapkan sebagai bahan referensi:\n\n${demoDisplay}\n\ndi dalamnya bapak/ibu bisa melihat gambaran bagaimana profil usaha, galeri hasil kerja${detailLine}, rincian paket layanan, hingga tombol konsultasi langsung ke WhatsApp tersusun rapi dalam satu halaman.\n\nnantinya seluruh tampilan, foto, dan daftar paket akan kami sesuaikan 100% dengan identitas ${data.biro} dalam waktu 24-48 jam (biaya terima beres Rp350.000, aktif selamanya). apakah tampilannya sudah sesuai dengan gambaran yang bapak/ibu butuhkan?`;
+        const katalogHeading = sub === "vf"
+          ? "contoh tampilan website profil dan katalog furniture yang sudah kami siapkan sebagai bahan referensi:"
+          : "contoh tampilan website profil dan katalog yang sudah kami siapkan sebagai bahan referensi:";
+        const profilLabel = sub === "vf" ? "profil workshop" : "profil usaha";
+        const rincianLabel = sub === "vf" ? "rincian katalog layanan" : "rincian paket layanan";
+        const daftarLabel = sub === "vf" ? "daftar layanan" : "daftar paket";
+
+        const bubble3 = `baik bapak/ibu tim ${data.biro}, ini dia ${katalogHeading}\n\n${demoDisplay}\n\ndi dalamnya bapak/ibu bisa melihat gambaran bagaimana ${profilLabel}, galeri hasil kerja${detailLine}, ${rincianLabel}, hingga tombol konsultasi langsung ke WhatsApp tersusun rapi dalam satu halaman.\n\nnantinya seluruh tampilan, foto, dan ${daftarLabel} akan kami sesuaikan 100% dengan identitas ${data.biro} dalam waktu 24-48 jam (biaya terima beres Rp350.000, aktif selamanya). apakah tampilannya sudah sesuai dengan gambaran yang bapak/ibu butuhkan?`;
 
         const bubble4 = `selamat ${data.time} bapak/ibu tim ${data.biro}, izin menyapa kembali secara singkat agar pesan kami kemarin tidak tertimbun chat masuk. terkait referensi website profil dan katalog paket yang kami sampaikan kemarin, apakah boleh kami kirimkan contoh tampilannya untuk bapak/ibu tinjau sebentar? terima kasih.`;
 
         return [
           { title: "Bubble 1 — Pembuka (Ketuk Pintu)", text: bubble1 },
           { title: `Bubble 2 — Penawaran Singkat (${tplObj ? tplObj.label : "VF/WO"})`, text: bubble2 },
-          { title: "Bubble 3 — Kirim Website Demo & Paket Rp350rb", text: bubble3 },
+          { title: `Bubble 3 — Kirim Website Demo ${sub === "vf" ? "Furniture" : "WO"} & Paket Rp350rb`, text: bubble3 },
           { title: "Bubble 4 — Follow Up Singkat (H+1)", text: bubble4 }
         ];
       }
@@ -1931,7 +1958,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       const postDate = document.getElementById("input-post-date").value.trim();
       const postTopic = document.getElementById("input-post-topic").value.trim();
       const vfwoDetail = document.getElementById("input-vfwo-detail").value.trim();
-      const vfwoDemo = document.getElementById("input-vfwo-demo").value.trim();
+      const vfwoDemo = (document.getElementById("input-vfwo-demo").value.trim() || getSavedDemoBySubtype(state.vfwoSubtype));
 
       if (!biro) {
         alert(isVfwo ? "Isi Nama Wedding Organizer / Vendor Furniture terlebih dahulu." : "Isi Nama Biro Arsitektur terlebih dahulu.");
