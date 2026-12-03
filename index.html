@@ -42,7 +42,7 @@
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       line-height: 1.5;
-      min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
     }
 
@@ -56,7 +56,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s ease;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
     }
 
     #zigft-loader.hidden {
@@ -142,7 +142,7 @@
       height: 100%;
       background: linear-gradient(90deg, #71717A, #F4F4F5);
       border-radius: 99px;
-      animation: loadSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: loadSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes spinLuxury { to { transform: rotate(360deg); } }
@@ -153,7 +153,7 @@
     .app-shell {
       max-width: 720px;
       margin: 0 auto;
-      padding: 18px 18px 90px;
+      padding: 18px 16px 120px;
     }
 
     .top-bar {
@@ -514,7 +514,7 @@
       color: var(--text-secondary);
     }
 
-    /* Zmindset Style Metric Cards */
+    /* Metric Cards */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -526,16 +526,16 @@
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .metric-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .metric-value {
@@ -547,7 +547,7 @@
     }
 
     .metric-foot {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 6px;
     }
@@ -593,7 +593,7 @@
       color: var(--text-primary);
     }
 
-    /* History Cards */
+    /* History Cards (FIXED: Zero Horizontal Overflow on Mobile) */
     .history-list {
       display: flex;
       flex-direction: column;
@@ -604,7 +604,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 16px;
+      overflow: hidden;
       transition: border-color 0.18s ease, background 0.18s ease;
     }
 
@@ -615,23 +616,27 @@
 
     .hc-top {
       display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .hc-studio {
       font-size: 16px;
       font-weight: 600;
       color: var(--text-primary);
+      width: 100%;
+      word-break: break-word;
+      line-height: 1.3;
     }
 
     .hc-badges-wrap {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: flex-start;
+      width: 100%;
     }
 
     .hc-badge {
@@ -642,7 +647,10 @@
       background: #2B2B2F;
       border: 1px solid #3B3B40;
       color: #D4D4D8;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.35;
+      max-width: 100%;
     }
 
     .hc-badge.vfwo {
@@ -655,12 +663,14 @@
       font-size: 12.5px;
       color: var(--text-secondary);
       margin-bottom: 14px;
+      word-break: break-word;
     }
 
     .hc-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Forms */
@@ -668,7 +678,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       margin-bottom: 20px;
     }
 
@@ -726,6 +736,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: left;
+      word-break: break-word;
     }
 
     .choice-btn:hover {
@@ -826,17 +837,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 10px;
       padding-bottom: 10px;
       border-bottom: 1px solid #2A2A2D;
     }
 
     .bubble-tag {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
     }
 
     .copy-btn {
@@ -851,6 +864,8 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -865,6 +880,7 @@
       font-size: 13.5px;
       color: #E4E4E7;
       white-space: pre-wrap;
+      word-break: break-word;
       line-height: 1.6;
       background: var(--bg-input);
       border: 1px solid #27272A;
@@ -900,7 +916,7 @@
     .overlay-sheet {
       width: 100%;
       max-width: 720px;
-      min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg-canvas);
       border-left: 1px solid var(--border-hairline);
       border-right: 1px solid var(--border-hairline);
@@ -916,7 +932,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 14px 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -947,7 +963,7 @@
     }
 
     .overlay-content {
-      padding: 16px 18px 80px;
+      padding: 16px 16px 110px;
     }
 
     /* Placeholder Helper Chips */
@@ -1501,9 +1517,10 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     ];
 
     /* =========================================================================
-       3. STATE MANAGEMENT & STORAGE ENGINE
+       3. STATE MANAGEMENT & STORAGE ENGINE (AUTO-RESCUE V1 + V2)
        ========================================================================= */
     const STORAGE_KEYS = {
+      TEMPLATES_V1: "zigft_outreach_templates_v1",
       TEMPLATES: "zigft_outreach_templates_v2",
       HISTORY: "zigft_outreach_history_v1",
       SB_CONFIG: "zigft_outreach_sb_v1",
@@ -1521,6 +1538,24 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       historyFilter: "all",
       storageMode: "local"
     };
+
+    function mergeTemplatesSafely(listA, listB) {
+      const map = new Map();
+      [...(listA || []), ...(listB || [])].forEach(item => {
+        if (item && item.id) {
+          map.set(item.id, {
+            ...item,
+            pipeline: item.pipeline || "arsitektur"
+          });
+        }
+      });
+      DEFAULT_TEMPLATES.forEach(def => {
+        if (!map.has(def.id)) {
+          map.set(def.id, { ...def });
+        }
+      });
+      return Array.from(map.values());
+    }
 
     function getSupabaseConfig() {
       const raw = localStorage.getItem(STORAGE_KEYS.SB_CONFIG);
@@ -1564,7 +1599,8 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     function loadState() {
-      const savedTpl = localStorage.getItem(STORAGE_KEYS.TEMPLATES);
+      const savedTplV1 = localStorage.getItem(STORAGE_KEYS.TEMPLATES_V1);
+      const savedTplV2 = localStorage.getItem(STORAGE_KEYS.TEMPLATES);
       const savedHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
       const savedDemo = localStorage.getItem(STORAGE_KEYS.VFWO_DEMO) || "";
 
@@ -1573,18 +1609,13 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
       state.history = savedHist ? JSON.parse(savedHist) : [];
 
-      if (!savedTpl) {
-        state.templates = [...DEFAULT_TEMPLATES];
-      } else {
-        const parsed = JSON.parse(savedTpl);
-        const defaultIds = new Set(DEFAULT_TEMPLATES.map(d => d.id));
-        const customUserTemplates = parsed
-          .filter(t => !defaultIds.has(t.id))
-          .map(t => ({ ...t, pipeline: t.pipeline || "arsitektur" }));
-        state.templates = [...DEFAULT_TEMPLATES, ...customUserTemplates];
-      }
+      const parsedV1 = savedTplV1 ? JSON.parse(savedTplV1) : [];
+      const parsedV2 = savedTplV2 ? JSON.parse(savedTplV2) : [];
+
+      state.templates = mergeTemplatesSafely(parsedV1, parsedV2);
 
       localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+      localStorage.setItem(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
       ensureSelectedTemplateForPipeline();
 
       const sb = getSupabaseConfig();
@@ -1600,6 +1631,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
     async function persistState() {
       localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+      localStorage.setItem(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
       localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
       renderAll();
 
@@ -1690,14 +1722,17 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
         if (rows && rows[0] && rows[0].payload) {
           if (rows[0].payload.templates) {
-            const defaultIds = new Set(DEFAULT_TEMPLATES.map(d => d.id));
-            const customCloud = rows[0].payload.templates
-              .filter(t => !defaultIds.has(t.id))
-              .map(t => ({ ...t, pipeline: t.pipeline || "arsitektur" }));
-            state.templates = [...DEFAULT_TEMPLATES, ...customCloud];
+            state.templates = mergeTemplatesSafely(state.templates, rows[0].payload.templates);
           }
-          state.history = rows[0].payload.history || state.history;
+          if (rows[0].payload.history && rows[0].payload.history.length > 0) {
+            const histMap = new Map();
+            [...rows[0].payload.history, ...state.history].forEach(h => {
+              if (h && h.id) histMap.set(h.id, h);
+            });
+            state.history = Array.from(histMap.values());
+          }
           localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+          localStorage.setItem(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
           localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
           renderAll();
           updateStorageIndicators("Supabase Synced", "#22C55E");
@@ -1934,6 +1969,14 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       renderBubblesToContainer("generated-bubbles-output", bubbles);
       document.getElementById("rendered-label-badge").textContent = `${biro} • Tersimpan`;
       document.getElementById("generated-output-wrapper").style.display = "block";
+
+      /* Bersihkan input prospek agar tidak terbawa ke target berikutnya */
+      document.getElementById("input-biro").value = "";
+      document.getElementById("input-website").value = "";
+      document.getElementById("input-post-date").value = "";
+      document.getElementById("input-post-topic").value = "";
+      document.getElementById("input-vfwo-detail").value = "";
+
       document.getElementById("generated-output-wrapper").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -2219,7 +2262,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed.templates) state.templates = parsed.templates;
+          if (parsed.templates) state.templates = mergeTemplatesSafely(state.templates, parsed.templates);
           if (parsed.history) state.history = parsed.history;
           persistState();
           alert("Data backup berhasil dipulihkan!");
@@ -2260,7 +2303,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
       setTimeout(() => {
         document.getElementById("zigft-loader").classList.add("hidden");
-      }, 1150);
+      }, 1050);
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
