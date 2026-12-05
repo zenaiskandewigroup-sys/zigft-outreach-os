@@ -27,6 +27,8 @@
       --accent-green-bg: rgba(34, 197, 94, 0.12);
       --accent-amber: #F59E0B;
       --accent-amber-bg: rgba(245, 158, 11, 0.12);
+      --accent-hot: #F97316;
+      --accent-hot-bg: rgba(249, 115, 22, 0.14);
       --danger: #EF4444;
     }
 
@@ -353,6 +355,16 @@
       border: 1px solid rgba(34, 197, 94, 0.3);
     }
 
+    .drawer-pill-hot {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-hot-bg);
+      color: var(--accent-hot);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
     .drawer-footer {
       border-top: 1px solid var(--border-hairline);
       padding-top: 14px;
@@ -445,6 +457,25 @@
     }
 
     .btn-primary:active { transform: scale(0.98); }
+
+    .btn-hot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-hot:active { transform: scale(0.98); }
 
     .btn-secondary {
       display: inline-flex;
@@ -593,7 +624,7 @@
       color: var(--text-primary);
     }
 
-    /* History Cards (FIXED: Zero Horizontal Overflow on Mobile) */
+    /* History Cards */
     .history-list {
       display: flex;
       flex-direction: column;
@@ -657,6 +688,12 @@
       background: var(--accent-green-bg);
       border-color: rgba(34, 197, 94, 0.35);
       color: var(--accent-green);
+    }
+
+    .hc-badge.hot {
+      background: var(--accent-hot-bg);
+      border-color: rgba(249, 115, 22, 0.4);
+      color: var(--accent-hot);
     }
 
     .hc-meta {
@@ -750,6 +787,18 @@
       color: var(--text-primary);
     }
 
+    /* Info Callout inside Closing Cepat */
+    .sprint-callout {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-hot-bg);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #FED7AA;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
     /* Storage Mode Cards in Settings */
     .storage-mode-grid {
       display: grid;
@@ -831,6 +880,10 @@
       border: 1px solid var(--border-hairline);
       border-radius: 16px;
       padding: 16px;
+    }
+
+    .bubble-card.highlight-bubble {
+      border-color: rgba(249, 115, 22, 0.45);
     }
 
     .bubble-head {
@@ -1041,7 +1094,17 @@
           </div>
         </button>
 
-        <div class="drawer-section-tag">Outreach Pipelines</div>
+        <div class="drawer-section-tag">Sprint Closing Target &lt; 10 Des</div>
+
+        <button type="button" class="drawer-item" data-view="closing-cepat" onclick="switchView('closing-cepat')">
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            <span>Closing Cepat</span>
+          </div>
+          <span class="drawer-pill-hot">PRIORITAS</span>
+        </button>
+
+        <div class="drawer-section-tag">Outreach Pipelines Standar</div>
 
         <button type="button" class="drawer-item" data-view="create-arsitektur" onclick="openPipelineCreator('arsitektur')">
           <div class="drawer-item-left">
@@ -1126,14 +1189,17 @@
         <div>
           <div class="date-kicker" id="live-date-kicker">TODAY</div>
           <h1 class="hero-title">Your pipeline starts here.</h1>
-          <p class="hero-sub">Kelola seluruh draf cold outreach ZIGFT Studio (Arsitektur & VF/WO Kilat).</p>
+          <p class="hero-sub">Kelola seluruh draf cold outreach ZIGFT Studio (Closing Cepat, Arsitektur, & VF/WO).</p>
         </div>
         <div class="hero-btn-row">
+          <button class="btn-hot" onclick="switchView('closing-cepat')">
+            <span>🔥 Closing Cepat</span>
+          </button>
+          <button class="btn-secondary" onclick="openPipelineCreator('vfwo')">
+            <span>⚡ + VF / WO</span>
+          </button>
           <button class="btn-secondary" onclick="openPipelineCreator('arsitektur')">
             <span>+ Arsitektur</span>
-          </button>
-          <button class="btn-primary" onclick="openPipelineCreator('vfwo')">
-            <span>⚡ + VF / WO Kilat</span>
           </button>
         </div>
       </div>
@@ -1161,19 +1227,91 @@
       <!-- History Section -->
       <div class="section-head">
         <span class="section-title">Riwayat Chat Tersimpan</span>
-        <button class="btn-secondary" style="font-size: 12px; padding: 6px 10px;" onclick="openPipelineCreator('vfwo')">+ Baru</button>
+        <button class="btn-secondary" style="font-size: 12px; padding: 6px 10px;" onclick="switchView('closing-cepat')">🔥 Closing Cepat</button>
       </div>
 
       <div class="filter-pills" id="history-filter-pills">
         <button type="button" class="filter-pill active" data-filter="all" onclick="setHistoryFilter('all', this)">Semua</button>
-        <button type="button" class="filter-pill" data-filter="arsitektur" onclick="setHistoryFilter('arsitektur', this)">Arsitektur</button>
+        <button type="button" class="filter-pill" data-filter="closing-cepat" onclick="setHistoryFilter('closing-cepat', this)">🔥 Closing Cepat</button>
         <button type="button" class="filter-pill" data-filter="vfwo" onclick="setHistoryFilter('vfwo', this)">VF / WO Kilat</button>
+        <button type="button" class="filter-pill" data-filter="arsitektur" onclick="setHistoryFilter('arsitektur', this)">Arsitektur</button>
       </div>
 
       <div id="history-list" class="history-list"></div>
     </section>
 
-    <!-- ================= VIEW 2: CREATE CHAT FORM (DUAL PIPELINE) ================= -->
+    <!-- ================= VIEW NEW: CLOSING CEPAT (DIRECT DEMO + ANTI-GHOSTING) ================= -->
+    <section id="view-closing-cepat" class="view-panel">
+      <div class="hero-section">
+        <div>
+          <div class="date-kicker" style="color: var(--accent-hot);">SPRINT TARGET • 1 CLIENT SEBELUM 10 DESEMBER</div>
+          <h1 class="hero-title">Closing Cepat</h1>
+          <p class="hero-sub">Langsung sodorkan link website demo di Bubble 2 (tanpa link IG, tanpa minta izin dua kali, + follow up pengunci DP/Lunas).</p>
+        </div>
+      </div>
+
+      <div class="sprint-callout">
+        <strong>Aturan Eksekusi Closing Cepat:</strong><br/>
+        1. <strong>Tanpa tautan Instagram</strong> agar prospek fokus menilai kualitas website demo, bukan angka followers.<br/>
+        2. <strong>Bubble 2 langsung kirim link demo + jangkar harga</strong> (Rp350.000 promo dari Rp2,5jt) agar admin tidak mengacangi pesan izin.<br/>
+        3. <strong>Bubble 3 (Follow-Up)</strong> membuka opsi DP 50% (Rp175.000) setelah draf awal jadi untuk menghilangkan keraguan transfer.
+      </div>
+
+      <div class="form-card">
+        <div class="form-group">
+          <label class="form-label">Kategori Target Closing</label>
+          <div class="choice-grid" id="cc-category-grid">
+            <button type="button" class="choice-btn selected" data-value="vf" onclick="selectCcCategory('vf', this)">Vendor Furniture / Kitchen Set</button>
+            <button type="button" class="choice-btn" data-value="wo" onclick="selectCcCategory('wo', this)">Wedding Organizer / Dekorasi</button>
+            <button type="button" class="choice-btn" data-value="interior" onclick="selectCcCategory('interior', this)">Kontraktor Interior Custom</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cc-input-biro">Nama Usaha / Biro Target</label>
+          <input type="text" id="cc-input-biro" class="form-input" placeholder="Contoh: BAIT ORGANIZER atau KayuJati Furniture" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Jam Chat Sekarang</label>
+          <div class="choice-grid" id="cc-time-grid">
+            <button type="button" class="choice-btn selected" data-value="pagi" onclick="selectCcTime('pagi', this)">Pagi</button>
+            <button type="button" class="choice-btn" data-value="siang" onclick="selectCcTime('siang', this)">Siang</button>
+            <button type="button" class="choice-btn" data-value="sore" onclick="selectCcTime('sore', this)">Sore</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Kondisi Bio Target (Otomatis Menyesuaikan Alasan Penawaran di Bubble 2)</label>
+          <div class="choice-grid" id="cc-condition-grid">
+            <button type="button" class="choice-btn selected" data-value="noweb" onclick="selectCcCondition('noweb', this)">Belum Ada Website (Hanya WA)</button>
+            <button type="button" class="choice-btn" data-value="biolink" onclick="selectCcCondition('biolink', this)">Pakai Linktree / Link.id / Desty / Beacons</button>
+            <button type="button" class="choice-btn" data-value="canva" onclick="selectCcCondition('canva', this)">Pricelist Masih Canva.com / PDF</button>
+            <button type="button" class="choice-btn" data-value="carrd" onclick="selectCcCondition('carrd', this)">Tampilan Masih Carrd.co / Google Maps</button>
+            <button type="button" class="choice-btn" data-value="followup" onclick="selectCcCondition('followup', this)">Follow-Up Chat Kemarin (Mengacangi Bubble 2)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cc-input-contact">Nama Admin / Catatan Khusus (Opsional)</label>
+          <input type="text" id="cc-input-contact" class="form-input" placeholder="Contoh: Admin Liza (diteruskan ke pak owner) atau kosongkan" />
+        </div>
+
+        <button type="button" class="btn-hot" style="width: 100%; padding: 14px;" onclick="generateClosingCepatChat()">
+          🔥 Render 4 Bubble Closing Cepat & Simpan
+        </button>
+      </div>
+
+      <div id="cc-output-wrapper" style="display:none;">
+        <div class="section-head">
+          <span class="section-title">Amunisi Closing Cepat (Siap Kirim)</span>
+          <span class="hc-badge hot" id="cc-rendered-badge">Tersimpan</span>
+        </div>
+        <div id="cc-bubbles-output" class="bubbles-container"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: CREATE CHAT FORM (DUAL PIPELINE STANDAR) ================= -->
     <section id="view-create" class="view-panel">
       <div class="hero-section">
         <div>
@@ -1443,7 +1581,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       2. DEFAULT MASTER TEMPLATES (BUBBLE 2+3 GABUNGAN SINGKAT & PADAT)
+       2. DEFAULT MASTER TEMPLATES (PIPELINE STANDAR)
        ========================================================================= */
     const DEFAULT_TEMPLATES = [
       /* --- PIPELINE 1: ARSITEKTUR & INTERIOR (3-7 HARI KERJA) --- */
@@ -1514,15 +1652,52 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         pipeline: "vfwo",
         label: "Sudah Ada Website / Link Tapi Kurang Rapi",
         body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] menyusun ulang tampilan profil, galeri proyek, dan tombol konsultasi WhatsApp ke dalam satu landing page yang lebih modern dan meyakinkan calon klien.\n\nkami bisa buatkan tampilan baru terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
+      },
+      {
+        id: "tpl_vfwo_canva",
+        pipeline: "vfwo",
+        label: "Katalog / Pricelist Masih Pakai Canva.com",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] merapikan profil, galeri hasil kerja, serta rincian paket harga ke dalam satu website resmi.\n\ntadi kami sempat melihat tautan informasi [nama biro] di bio masih menggunakan halaman canva.com yang tampilannya masih terbagi per slide dan belum memakai alamat website resmi sendiri, sehingga calon klien kurang leluasa saat meninjau detail layanan maupun pricelist lewat layar ponsel. kami bisa buatkan website profil dan katalog paket terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
+      },
+      {
+        id: "tpl_vfwo_beacons",
+        pipeline: "vfwo",
+        label: "Informasi Masih Pakai Beacons.ai",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] merapikan profil, galeri hasil kerja, serta rincian paket harga ke dalam satu website resmi.\n\ntadi kami sempat melihat bio profil [nama biro] masih memakai halaman beacons.ai yang tampilannya masih berupa daftar tombol tautan dan belum memiliki alamat website resmi sendiri, sehingga calon klien kurang leluasa saat meninjau katalog maupun detail layanan. kami bisa buatkan website profil dan katalog paket terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
+      },
+      {
+        id: "tpl_vfwo_carrd",
+        pipeline: "vfwo",
+        label: "Tampilan Profil Masih Pakai Carrd.co",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] merapikan profil, galeri hasil kerja, serta rincian paket harga ke dalam satu website resmi.\n\ntadi kami sempat melihat tautan bio [nama biro] masih menggunakan halaman carrd.co yang tampilannya masih cukup ringkas dan belum memakai alamat website resmi sendiri, sehingga ruang penyajian portofolio maupun detail paketnya masih terbatas. kami bisa buatkan website profil dan katalog paket terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
+      },
+      {
+        id: "tpl_vfwo_linkid",
+        pipeline: "vfwo",
+        label: "Informasi Masih Pakai Link.id",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] merapikan profil, galeri hasil kerja, serta rincian paket harga ke dalam satu website resmi.\n\ntadi kami sempat melihat bio profil [nama biro] masih memakai halaman link.id yang tampilannya masih berupa daftar tombol terpisah dan belum memiliki alamat website resmi sendiri, sehingga calon klien perlu berpindah tautan saat meninjau portofolio maupun pricelist. kami bisa buatkan website profil dan katalog paket terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
+      },
+      {
+        id: "tpl_vfwo_gmaps",
+        pipeline: "vfwo",
+        label: "Tautan Bio Hanya Google Maps (Tanpa Website)",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] merapikan profil usaha, galeri hasil pengerjaan, serta rincian layanan ke dalam satu website resmi.\n\ntadi kami sempat melihat tautan bio [nama biro] saat ini masih langsung mengarah ke lokasi Google Maps tanpa halaman website katalog resmi, sehingga calon klien yang melihat dari instagram belum bisa meninjau portofolio proyek maupun rincian layanan secara terstruktur sebelum berkunjung atau berkonsultasi. kami bisa buatkan website profil dan katalog terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan, termasuk penyematan titik lokasi Google Maps)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
+      },
+      {
+        id: "tpl_vfwo_desty",
+        pipeline: "vfwo",
+        label: "Katalog & Profil Masih Pakai Desty.page",
+        body: `terima kasih atas responsnya bapak/ibu tim [nama biro]. perkenalkan saya idris dari ZIGFT studio, kami membantu [jenis usaha] merapikan profil usaha, galeri hasil pengerjaan, serta rincian paket layanan ke dalam satu website resmi.\n\ntadi kami sempat melihat tautan bio [nama biro] masih menggunakan halaman desty.page yang tampilannya masih berupa susunan tautan agregator dan belum memakai halaman website portofolio resmi sendiri, sehingga calon klien kurang leluasa saat meninjau detail proyek maupun spesifikasi layanan secara menyeluruh. kami bisa buatkan website profil dan katalog terima beres dalam 24-48 jam dengan biaya hemat Rp350.000 (aktif selamanya tanpa biaya bulanan)—boleh saya tunjukkan contoh tampilannya terlebih dahulu?`
       }
     ];
 
     /* =========================================================================
-       3. STATE MANAGEMENT & STORAGE ENGINE (AUTO-RESCUE V1 + V2 + DUAL DEMO)
+       3. STATE MANAGEMENT & STORAGE ENGINE
        ========================================================================= */
     const DEFAULT_DEMOS = {
       wo: "https://senaya-sandy.vercel.app/",
-      vf: "https://spandawa.vercel.app/"
+      vf: "https://spandawa.vercel.app/",
+      interior: "https://spandawa.vercel.app/"
     };
 
     const STORAGE_KEYS = {
@@ -1543,7 +1718,10 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       selectedTemplateId: "",
       tplFormPipeline: "arsitektur",
       historyFilter: "all",
-      storageMode: "local"
+      storageMode: "local",
+      ccCategory: "vf",
+      ccTime: "pagi",
+      ccCondition: "noweb"
     };
 
     function mergeTemplatesSafely(listA, listB) {
@@ -1574,9 +1752,10 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     function getSavedDemoBySubtype(subtype) {
-      const key = subtype === "vf" ? STORAGE_KEYS.VF_DEMO : STORAGE_KEYS.WO_DEMO;
-      const fallback = subtype === "vf" ? DEFAULT_DEMOS.vf : DEFAULT_DEMOS.wo;
-      return (localStorage.getItem(key) || fallback).trim();
+      if (subtype === "wo") {
+        return (localStorage.getItem(STORAGE_KEYS.WO_DEMO) || DEFAULT_DEMOS.wo).trim();
+      }
+      return (localStorage.getItem(STORAGE_KEYS.VF_DEMO) || DEFAULT_DEMOS.vf).trim();
     }
 
     function saveVfwoDemoUrl(val) {
@@ -1862,7 +2041,119 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       5. CHAT RENDER ENGINE (4 BUBBLE SINGKAT — FIXED PLACEHOLDER REGEX)
+       5. ENGINE BARU: CLOSING CEPAT (DIRECT DEMO DROP + ANTI-GHOSTING)
+       ========================================================================= */
+    function selectCcCategory(val, btnEl) {
+      state.ccCategory = val;
+      document.querySelectorAll("#cc-category-grid .choice-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function selectCcTime(val, btnEl) {
+      state.ccTime = val;
+      document.querySelectorAll("#cc-time-grid .choice-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function selectCcCondition(val, btnEl) {
+      state.ccCondition = val;
+      document.querySelectorAll("#cc-condition-grid .choice-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function getCcConditionLabel(cond) {
+      const map = {
+        noweb: "Belum Ada Website (Hanya WA)",
+        biolink: "Pakai Linktree / Link.id / Desty / Beacons",
+        canva: "Pricelist Masih Canva.com / PDF",
+        carrd: "Tampilan Masih Carrd.co / Google Maps",
+        followup: "Follow-Up Chat Kemarin (Mengacangi Bubble 2)"
+      };
+      return map[cond] || "Direct Demo Drop";
+    }
+
+    function buildClosingCepatBubbles(data) {
+      const cat = data.ccCategory || "vf";
+      const cond = data.ccCondition || "noweb";
+      const timeWord = data.time || "pagi";
+      const biro = data.biro || "";
+      const contactNote = (data.ccContact || "").trim();
+
+      const demoLink = cat === "wo" ? DEFAULT_DEMOS.wo : DEFAULT_DEMOS.vf;
+      const jenisUsaha = cat === "wo"
+        ? "vendor pernikahan dan wedding organizer"
+        : (cat === "interior" ? "kontraktor interior dan pengerjaan custom" : "vendor furniture dan interior custom");
+
+      const sapaanKhusus = contactNote
+        ? `bapak/ibu ${contactNote} tim ${biro}`
+        : `bapak/ibu tim ${biro}`;
+
+      let alasanBio = "";
+      if (cond === "biolink") {
+        alasanBio = `tadi kami lihat informasi ${biro} di bio masih terpecah ke tautan pihak ketiga dan belum memakai halaman website resmi sendiri, sehingga calon klien kurang leluasa melihat katalog layanan secara utuh.`;
+      } else if (cond === "canva") {
+        alasanBio = `tadi kami lihat rincian paket ${biro} masih menggunakan file/tautan terpisah (Canva/PDF), sehingga calon klien di HP harus menggeser atau mengunduh file dulu sebelum konsultasi.`;
+      } else if (cond === "carrd") {
+        alasanBio = `tadi kami lihat tautan bio ${biro} masih berupa halaman ringkas/titik lokasi saja tanpa katalog portofolio lengkap, sehingga calon klien dari instagram belum bisa meninjau detail proyek secara terstruktur.`;
+      } else if (cond === "followup") {
+        alasanBio = `izin menyusulkan langsung contoh tampilan website katalog yang sempat kami sampaikan kemarin agar lebih mudah ditinjau tanpa perlu menunggu lagi.`;
+      } else {
+        alasanBio = `tadi kami lihat akun instagram ${biro} menampilkan banyak karya yang rapi, namun belum memiliki halaman website katalog resmi sehingga calon klien yang ingin melihat portofolio dan pricelist masih harus bertanya satu per satu.`;
+      }
+
+      const bubble1 = `selamat ${timeWord} ${sapaanKhusus}, saya idris dari ZIGFT studio. apakah saya terhubung dengan admin atau bagian management ${biro}?`;
+
+      const bubble2 = `terima kasih atas responsnya ${sapaanKhusus}. perkenalkan saya idris dari ZIGFT studio, kami membantu ${jenisUsaha} merapikan galeri hasil kerja dan daftar paket ke dalam satu website resmi.\n\n${alasanBio}\n\ncontoh tampilan website katalognya bisa langsung dilihat di sini:\n${demoLink}\n\nuntuk paket katalog kilat 24-48 jam saat ini tersedia di biaya promo Rp350.000 (dari harga normal paket custom Rp2,5 juta, sekali bayar aktif selamanya tanpa biaya bulanan). apakah model tampilan seperti ini sudah sesuai dengan kebutuhan ${biro}?`;
+
+      const bubble3 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa kembali secara singkat agar tautan contoh website tadi tidak tertimbun chat masuk.\n\nkebetulan minggu ini masih tersedia 1 slot pengerjaan kilat 24-48 jam di harga promo Rp350.000. agar tim ${biro} merasa aman dan tanpa risiko di awal, kami bisa susunkan dulu draf tampilan awalnya—pembayaran DP 50% (Rp175.000) cukup dilakukan setelah draf awal kami kirimkan dan disetujui. apakah boleh kami bantu buatkan draf awalnya untuk ${biro}?`;
+
+      const bubble4 = `siap ${sapaanKhusus}, terima kasih atas kepercayaannya. untuk langsung kami susunkan tampilan website resmi ${biro} dalam 24-48 jam ke depan, kami hanya membutuhkan 3 data awal berikut:\n\n1. logo ${biro} (jika ada)\n2. rincian layanan / daftar paket harga\n3. 6-10 foto hasil pengerjaan terbaik\n\nuntuk pengamanan jadwal pengerjaan hari ini, pembayaran bisa melalui transfer penuh Rp350.000 atau DP 50% (Rp175.000) setelah draf awal ditinjau. apakah bahan-bahannya sudah siap untuk kami susunkan hari ini?`;
+
+      return [
+        { title: "Bubble 1 — Ketuk Pintu (Lewati Jika Sudah Dibalas)", text: bubble1, highlight: false },
+        { title: "Bubble 2 — Direct Demo Drop + Harga Promo Rp350rb (Tanpa Link IG)", text: bubble2, highlight: true },
+        { title: "Bubble 3 — Follow-Up Anti-Ghosting (Opsi Draf Awal / DP Rp175rb)", text: bubble3, highlight: true },
+        { title: "Bubble 4 — Skrip Kunci Closing & Pengumpulan 3 Data Awal", text: bubble4, highlight: false }
+      ];
+    }
+
+    function generateClosingCepatChat() {
+      const biro = document.getElementById("cc-input-biro").value.trim();
+      const ccContact = document.getElementById("cc-input-contact").value.trim();
+
+      if (!biro) {
+        alert("Isi Nama Usaha / Biro Target terlebih dahulu.");
+        return;
+      }
+
+      const condLabel = getCcConditionLabel(state.ccCondition);
+      const entry = {
+        id: "chat_" + Date.now(),
+        pipeline: "closing-cepat",
+        ccCategory: state.ccCategory,
+        ccCondition: state.ccCondition,
+        ccContact,
+        biro,
+        time: state.ccTime,
+        studyCaseLabel: condLabel,
+        createdAt: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+      };
+
+      state.history.unshift(entry);
+      persistState();
+
+      const bubbles = buildClosingCepatBubbles(entry);
+      renderBubblesToContainer("cc-bubbles-output", bubbles);
+      document.getElementById("cc-rendered-badge").textContent = `${biro} • Siap Closing`;
+      document.getElementById("cc-output-wrapper").style.display = "block";
+
+      document.getElementById("cc-input-biro").value = "";
+      document.getElementById("cc-input-contact").value = "";
+      document.getElementById("cc-output-wrapper").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       6. CHAT RENDER ENGINE (PIPELINE STANDAR)
        ========================================================================= */
     function selectTime(val, btnEl) {
       state.selectedTime = val;
@@ -1905,6 +2196,10 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     function buildFourBubbles(data) {
+      if (data.pipeline === "closing-cepat") {
+        return buildClosingCepatBubbles(data);
+      }
+
       const pipeline = data.pipeline || "arsitektur";
       const matchingTemplates = state.templates.filter(t => (t.pipeline || "arsitektur") === pipeline);
       const tplObj = state.templates.find(t => t.id === data.templateId) || matchingTemplates[0] || state.templates[0];
@@ -1998,7 +2293,6 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       document.getElementById("rendered-label-badge").textContent = `${biro} • Tersimpan`;
       document.getElementById("generated-output-wrapper").style.display = "block";
 
-      /* Bersihkan input prospek agar tidak terbawa ke target berikutnya */
       document.getElementById("input-biro").value = "";
       document.getElementById("input-website").value = "";
       document.getElementById("input-post-date").value = "";
@@ -2014,7 +2308,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         const uid = `${containerId}_b_${idx}`;
         BUBBLE_TEXT_MAP[uid] = b.text;
         return `
-          <div class="bubble-card">
+          <div class="bubble-card ${b.highlight ? "highlight-bubble" : ""}">
             <div class="bubble-head">
               <span class="bubble-tag">${escapeHtml(b.title)}</span>
               <button type="button" class="copy-btn" onclick="copyBubbleText('${uid}', this)">
@@ -2086,7 +2380,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       6. DASHBOARD HISTORY & TEMPLATE CRUD
+       7. DASHBOARD HISTORY & TEMPLATE CRUD
        ========================================================================= */
     function setHistoryFilter(filter, btnEl) {
       state.historyFilter = filter;
@@ -2107,18 +2401,28 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       });
 
       if (filteredHistory.length === 0) {
-        list.innerHTML = `<div class="empty-state">Belum ada riwayat chat pada kategori ini. Klik tombol <strong>+ Arsitektur</strong> atau <strong>⚡ + VF / WO Kilat</strong> untuk mulai membuat outreach.</div>`;
+        list.innerHTML = `<div class="empty-state">Belum ada riwayat chat pada kategori ini. Klik tombol <strong>🔥 Closing Cepat</strong> untuk langsung merender amunisi closing sebelum 10 Desember.</div>`;
         return;
       }
 
       list.innerHTML = filteredHistory.map(item => {
-        const isVfwo = (item.pipeline || "arsitektur") === "vfwo";
-        const pipeBadge = isVfwo
-          ? `<span class="hc-badge vfwo">VF / WO Kilat</span>`
-          : `<span class="hc-badge">Arsitektur</span>`;
-        const metaLine = isVfwo
-          ? `${item.vfwoSubtype === "vf" ? "Vendor Furniture" : "Wedding Organizer"}${item.vfwoDetail ? " • " + escapeHtml(item.vfwoDetail) : ""} • Dibuat ${escapeHtml(item.createdAt)}`
-          : `Post: ${escapeHtml(item.postDate)} (${escapeHtml(item.postTopic)}) • Dibuat ${escapeHtml(item.createdAt)}`;
+        const pipe = item.pipeline || "arsitektur";
+        const isClosingCepat = pipe === "closing-cepat";
+        const isVfwo = pipe === "vfwo";
+
+        let pipeBadge = `<span class="hc-badge">Arsitektur</span>`;
+        if (isClosingCepat) pipeBadge = `<span class="hc-badge hot">🔥 Closing Cepat</span>`;
+        else if (isVfwo) pipeBadge = `<span class="hc-badge vfwo">VF / WO Kilat</span>`;
+
+        let metaLine = "";
+        if (isClosingCepat) {
+          const catLabel = item.ccCategory === "wo" ? "Wedding Organizer" : (item.ccCategory === "interior" ? "Kontraktor Interior" : "Vendor Furniture");
+          metaLine = `${catLabel}${item.ccContact ? " • " + escapeHtml(item.ccContact) : ""} • Dibuat ${escapeHtml(item.createdAt)}`;
+        } else if (isVfwo) {
+          metaLine = `${item.vfwoSubtype === "vf" ? "Vendor Furniture" : "Wedding Organizer"}${item.vfwoDetail ? " • " + escapeHtml(item.vfwoDetail) : ""} • Dibuat ${escapeHtml(item.createdAt)}`;
+        } else {
+          metaLine = `Post: ${escapeHtml(item.postDate)} (${escapeHtml(item.postTopic)}) • Dibuat ${escapeHtml(item.createdAt)}`;
+        }
 
         return `
           <div class="history-card">
@@ -2316,7 +2620,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       7. INIT & PWA SERVICE WORKER REGISTRATION
+       8. INIT & PWA SERVICE WORKER REGISTRATION
        ========================================================================= */
     window.addEventListener("DOMContentLoaded", () => {
       mountBrandLogos();
