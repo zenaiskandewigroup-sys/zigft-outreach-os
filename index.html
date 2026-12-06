@@ -24,7 +24,7 @@
       --text-secondary: #9A9AA0;
       --text-muted: #6E6E75;
       --accent-green: #22C55E;
-      --accent-green-bg: rgba(34, 197, 94, 0.12);
+      --accent-green-bg: rgba(34, 197, 94, 0.14);
       --accent-amber: #F59E0B;
       --accent-amber-bg: rgba(245, 158, 11, 0.12);
       --accent-hot: #F97316;
@@ -499,6 +499,40 @@
       border-color: var(--border-focus);
     }
 
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: var(--accent-green-bg);
+      color: #4ADE80;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-wa:hover {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: var(--accent-green);
+    }
+
+    .btn-wa:active {
+      transform: scale(0.97);
+    }
+
+    .btn-wa.compact {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
     .btn-danger {
       color: #FCA5A5;
       border-color: rgba(239, 68, 68, 0.25);
@@ -731,6 +765,12 @@
       margin-bottom: 8px;
     }
 
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
     .form-input, .form-textarea {
       width: 100%;
       background: var(--bg-input);
@@ -890,7 +930,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 10px;
       border-bottom: 1px solid #2A2A2D;
@@ -903,13 +944,21 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       line-height: 1.35;
+      flex: 1 1 180px;
+    }
+
+    .bubble-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .copy-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid #36363A;
       background: #28282C;
@@ -1017,6 +1066,34 @@
 
     .overlay-content {
       padding: 16px 16px 110px;
+    }
+
+    .detail-wa-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-wa-bar input {
+      flex: 1 1 160px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .detail-wa-bar input:focus {
+      border-color: var(--accent-green);
     }
 
     /* Placeholder Helper Chips */
@@ -1163,6 +1240,12 @@
         </div>
       </div>
       <div class="overlay-content">
+        <!-- Quick WA Number Editor Bar for Closing Cepat -->
+        <div id="detail-wa-bar" class="detail-wa-bar" style="display:none;">
+          <input type="tel" id="detail-wa-input" placeholder="Masukkan Nomor WA (Contoh: 081234567890)" />
+          <button type="button" class="btn-wa compact" onclick="saveDetailWaNumber()">💾 Simpan WA</button>
+        </div>
+
         <div id="history-bubbles-output" class="bubbles-container" style="margin-top: 4px;"></div>
       </div>
     </div>
@@ -1240,21 +1323,21 @@
       <div id="history-list" class="history-list"></div>
     </section>
 
-    <!-- ================= VIEW NEW: CLOSING CEPAT (DIRECT DEMO + ANTI-GHOSTING) ================= -->
+    <!-- ================= VIEW NEW: CLOSING CEPAT (DIRECT DEMO + 1-KLIK KIRIM WA) ================= -->
     <section id="view-closing-cepat" class="view-panel">
       <div class="hero-section">
         <div>
           <div class="date-kicker" style="color: var(--accent-hot);">SPRINT TARGET • 1 CLIENT SEBELUM 10 DESEMBER</div>
           <h1 class="hero-title">Closing Cepat</h1>
-          <p class="hero-sub">Langsung sodorkan link website demo di Bubble 2 (tanpa link IG, tanpa mengulang intro jika follow-up, + pengunci DP/Lunas).</p>
+          <p class="hero-sub">Simpan nomor WhatsApp target & langsung sodorkan link website demo (1-klik Kirim WA dari riwayat chat).</p>
         </div>
       </div>
 
       <div class="sprint-callout">
         <strong>Aturan Eksekusi Closing Cepat:</strong><br/>
-        1. <strong>Tanpa tautan Instagram</strong> agar prospek fokus menilai kualitas website demo, bukan angka followers.<br/>
-        2. <strong>Pilih "Follow-Up Chat Kemarin"</strong> jika prospek sudah membaca pesan perkenalan kemarin namun belum membalas—Bubble 2 otomatis menyusulkan link demo tanpa mengulang intro.<br/>
-        3. <strong>Bubble 3 (Opsi Draf Awal / DP Rp175rb)</strong> dipakai 4–6 jam setelah link demo dikirim namun belum direspons.
+        1. <strong>Masukkan Nomor WhatsApp Target</strong> agar di riwayat chat tinggal klik tombol hijau <strong>💬 Kirim WA</strong> (pesan langsung terketik otomatis di WhatsApp).<br/>
+        2. <strong>Tanpa tautan Instagram</strong> agar prospek fokus menilai kualitas website demo, bukan angka followers.<br/>
+        3. <strong>Pilih "Follow-Up Chat Kemarin"</strong> jika prospek sudah membaca pesan perkenalan kemarin namun belum membalas.
       </div>
 
       <div class="form-card">
@@ -1270,6 +1353,12 @@
         <div class="form-group">
           <label class="form-label" for="cc-input-biro">Nama Usaha / Biro Target</label>
           <input type="text" id="cc-input-biro" class="form-input" placeholder="Contoh: Aneka Interior atau BAIT ORGANIZER" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cc-input-wa">Masukkan Nomor WhatsApp Target</label>
+          <input type="tel" id="cc-input-wa" class="form-input" placeholder="Contoh: 081234567890 atau +62 812-3456-7890" />
+          <div class="form-hint">Otomatis diformat ke 62... untuk tombol langsung <strong>Kirim WA</strong> di riwayat chat.</div>
         </div>
 
         <div class="form-group">
@@ -1721,8 +1810,20 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       storageMode: "local",
       ccCategory: "vf",
       ccTime: "pagi",
-      ccCondition: "followup"
+      ccCondition: "followup",
+      activeDetailId: null
     };
+
+    function normalizeWaNumber(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) {
+        digits = "62" + digits.replace(/^0+/, "");
+      } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
+      }
+      return digits;
+    }
 
     function mergeTemplatesSafely(listA, listB) {
       const map = new Map();
@@ -2041,7 +2142,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       5. ENGINE BARU: CLOSING CEPAT (DIRECT DEMO DROP + ANTI-GHOSTING)
+       5. ENGINE BARU: CLOSING CEPAT (DIRECT DEMO DROP + 1-KLIK KIRIM WA)
        ========================================================================= */
     function selectCcCategory(val, btnEl) {
       state.ccCategory = val;
@@ -2078,6 +2179,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       const timeWord = data.time || "pagi";
       const biro = data.biro || "";
       const contactNote = (data.ccContact || "").trim();
+      const waNumber = normalizeWaNumber(data.waNumber || "");
 
       const demoLink = cat === "wo" ? DEFAULT_DEMOS.wo : DEFAULT_DEMOS.vf;
       const jenisUsaha = cat === "wo"
@@ -2090,13 +2192,15 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
       let bubble1Title = "Bubble 1 — Ketuk Pintu (Untuk Prospek Baru)";
       let bubble1 = `selamat ${timeWord} ${sapaanKhusus}, saya idris dari ZIGFT studio. apakah saya terhubung dengan admin atau bagian management ${biro}?`;
+      let skipWaBubble1 = false;
 
       let bubble2Title = "Bubble 2 — Direct Demo Drop + Harga Promo Rp350rb (Tanpa Link IG)";
       let bubble2 = "";
 
       if (cond === "followup") {
         bubble1Title = "Bubble 1 — Lewati (Sudah Ketuk Pintu Kemarin)";
-        bubble1 = `[LEWATI BUBBLE 1 — LANGSUNG KIRIM BUBBLE 2]\nKarena tim ${biro} sudah dibalas/diketuk pintunya kemarin, langsung salin dan kirim Bubble 2 di bawah ini tanpa mengulang perkenalan.`;
+        bubble1 = `[LEWATI BUBBLE 1 — LANGSUNG KIRIM BUBBLE 2]\nKarena tim ${biro} sudah dibalas/diketuk pintunya kemarin, langsung klik Kirim WA pada Bubble 2 di bawah ini tanpa mengulang perkenalan.`;
+        skipWaBubble1 = true;
 
         bubble2Title = "Bubble 2 — Penyambung Chat Kemarin + Link Demo Langsung (Tanpa Ulang Intro)";
         bubble2 = `selamat ${timeWord} ${sapaanKhusus}, izin menyusulkan langsung contoh tampilan website katalog yang sempat kami sampaikan kemarin agar lebih mudah ditinjau tanpa perlu menunggu lagi:\n\n${demoLink}\n\nuntuk paket katalog kilat 24-48 jam saat ini masih tersedia di biaya promo Rp350.000 (dari harga normal paket custom Rp2,5 juta, sekali bayar aktif selamanya tanpa biaya bulanan). apakah model tampilan seperti ini sudah sesuai dengan kebutuhan ${biro}?`;
@@ -2120,15 +2224,16 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       const bubble4 = `siap ${sapaanKhusus}, terima kasih atas kepercayaannya. untuk langsung kami susunkan tampilan website resmi ${biro} dalam 24-48 jam ke depan, kami hanya membutuhkan 3 data awal berikut:\n\n1. logo ${biro} (jika ada)\n2. rincian layanan / daftar paket harga\n3. 6-10 foto hasil pengerjaan terbaik\n\nuntuk pengamanan jadwal pengerjaan hari ini, pembayaran bisa melalui transfer penuh Rp350.000 atau DP 50% (Rp175.000) setelah draf awal ditinjau. apakah bahan-bahannya sudah siap untuk kami susunkan hari ini?`;
 
       return [
-        { title: bubble1Title, text: bubble1, highlight: false },
-        { title: bubble2Title, text: bubble2, highlight: true },
-        { title: "Bubble 3 — Follow-Up Anti-Ghosting (Opsi Draf Awal / DP Rp175rb)", text: bubble3, highlight: true },
-        { title: "Bubble 4 — Skrip Kunci Closing & Pengumpulan 3 Data Awal", text: bubble4, highlight: false }
+        { title: bubble1Title, text: bubble1, highlight: false, waNumber: skipWaBubble1 ? "" : waNumber },
+        { title: bubble2Title, text: bubble2, highlight: true, waNumber },
+        { title: "Bubble 3 — Follow-Up Anti-Ghosting (Opsi Draf Awal / DP Rp175rb)", text: bubble3, highlight: true, waNumber },
+        { title: "Bubble 4 — Skrip Kunci Closing & Pengumpulan 3 Data Awal", text: bubble4, highlight: false, waNumber }
       ];
     }
 
     function generateClosingCepatChat() {
       const biro = document.getElementById("cc-input-biro").value.trim();
+      const rawWa = document.getElementById("cc-input-wa").value.trim();
       const ccContact = document.getElementById("cc-input-contact").value.trim();
 
       if (!biro) {
@@ -2136,6 +2241,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         return;
       }
 
+      const waNumber = normalizeWaNumber(rawWa);
       const condLabel = getCcConditionLabel(state.ccCondition);
       const entry = {
         id: "chat_" + Date.now(),
@@ -2143,6 +2249,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         ccCategory: state.ccCategory,
         ccCondition: state.ccCondition,
         ccContact,
+        waNumber,
         biro,
         time: state.ccTime,
         studyCaseLabel: condLabel,
@@ -2154,10 +2261,11 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
       const bubbles = buildClosingCepatBubbles(entry);
       renderBubblesToContainer("cc-bubbles-output", bubbles);
-      document.getElementById("cc-rendered-badge").textContent = `${biro} • Siap Closing`;
+      document.getElementById("cc-rendered-badge").textContent = waNumber ? `${biro} • WA Siap` : `${biro} • Tersimpan`;
       document.getElementById("cc-output-wrapper").style.display = "block";
 
       document.getElementById("cc-input-biro").value = "";
+      document.getElementById("cc-input-wa").value = "";
       document.getElementById("cc-input-contact").value = "";
       document.getElementById("cc-output-wrapper").scrollIntoView({ behavior: "smooth" });
     }
@@ -2317,13 +2425,19 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       box.innerHTML = bubbles.map((b, idx) => {
         const uid = `${containerId}_b_${idx}`;
         BUBBLE_TEXT_MAP[uid] = b.text;
+        const waBtnHtml = b.waNumber
+          ? `<button type="button" class="btn-wa compact" onclick="openWhatsAppDirect('${escapeHtml(b.waNumber)}', '${uid}', this)">Kirim WA</button>`
+          : "";
         return `
           <div class="bubble-card ${b.highlight ? "highlight-bubble" : ""}">
             <div class="bubble-head">
               <span class="bubble-tag">${escapeHtml(b.title)}</span>
-              <button type="button" class="copy-btn" onclick="copyBubbleText('${uid}', this)">
-                Copy Text
-              </button>
+              <div class="bubble-actions">
+                <button type="button" class="copy-btn" onclick="copyBubbleText('${uid}', this)">
+                  Copy Text
+                </button>
+                ${waBtnHtml}
+              </div>
             </div>
             <div class="bubble-body" id="${uid}">${escapeHtml(b.text)}</div>
           </div>
@@ -2332,7 +2446,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
     }
 
     /* =========================================================================
-       DUAL-LAYER COPY ENGINE (100% ANTI-GAGAL DI ANDROID CHROME & WEBVIEW)
+       DUAL-LAYER COPY & DIRECT WHATSAPP LAUNCHER
        ========================================================================= */
     function syncTextareaCopy(text) {
       const ta = document.createElement("textarea");
@@ -2358,12 +2472,13 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       return copied;
     }
 
-    function animateCopiedButton(btn) {
+    function animateCopiedButton(btn, labelText = "✓ Copied") {
+      if (!btn) return;
       if (!btn.dataset.origLabel) {
         btn.dataset.origLabel = btn.textContent.trim();
       }
       btn.classList.add("copied");
-      btn.textContent = "✓ Copied";
+      btn.textContent = labelText;
       clearTimeout(btn._copyTimer);
       btn._copyTimer = setTimeout(() => {
         btn.classList.remove("copied");
@@ -2389,6 +2504,40 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       }
     }
 
+    function launchWaUrl(waNumber, messageText) {
+      const cleanWa = normalizeWaNumber(waNumber);
+      if (!cleanWa) {
+        alert("Nomor WhatsApp belum diisi untuk prospek ini.");
+        return;
+      }
+      syncTextareaCopy(messageText);
+      const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(messageText)}`;
+      const popup = window.open(waUrl, "_blank", "noopener");
+      if (!popup) {
+        window.location.href = waUrl;
+      }
+    }
+
+    function openWhatsAppDirect(waNumber, uid, btn) {
+      const text = BUBBLE_TEXT_MAP[uid];
+      if (!text) return;
+      animateCopiedButton(btn, "✓ Membuka WA");
+      launchWaUrl(waNumber, text);
+    }
+
+    function quickSendWaFromCard(id) {
+      const item = state.history.find(h => h.id === id);
+      if (!item || !item.waNumber) return;
+
+      const bubbles = buildFourBubbles(item);
+      const primaryBubble = item.ccCondition === "followup" ? bubbles[1] : bubbles[0];
+
+      openHistoryDetail(id);
+      if (primaryBubble && primaryBubble.text) {
+        launchWaUrl(item.waNumber, primaryBubble.text);
+      }
+    }
+
     /* =========================================================================
        7. DASHBOARD HISTORY & TEMPLATE CRUD
        ========================================================================= */
@@ -2411,7 +2560,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       });
 
       if (filteredHistory.length === 0) {
-        list.innerHTML = `<div class="empty-state">Belum ada riwayat chat pada kategori ini. Klik tombol <strong>🔥 Closing Cepat</strong> untuk langsung merender amunisi closing sebelum 10 Desember.</div>`;
+        list.innerHTML = `<div class="empty-state">Belum ada riwayat chat pada kategori ini. Klik tombol <strong>🔥 Closing Cepat</strong> untuk menyimpan nomor WA dan langsung merender amunisi closing sebelum 10 Desember.</div>`;
         return;
       }
 
@@ -2419,10 +2568,15 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         const pipe = item.pipeline || "arsitektur";
         const isClosingCepat = pipe === "closing-cepat";
         const isVfwo = pipe === "vfwo";
+        const waClean = normalizeWaNumber(item.waNumber || "");
 
         let pipeBadge = `<span class="hc-badge">Arsitektur</span>`;
         if (isClosingCepat) pipeBadge = `<span class="hc-badge hot">🔥 Closing Cepat</span>`;
         else if (isVfwo) pipeBadge = `<span class="hc-badge vfwo">VF / WO Kilat</span>`;
+
+        const waBadge = (isClosingCepat && waClean)
+          ? `<span class="hc-badge vfwo">WA: +${escapeHtml(waClean)}</span>`
+          : "";
 
         let metaLine = "";
         if (isClosingCepat) {
@@ -2434,17 +2588,23 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
           metaLine = `Post: ${escapeHtml(item.postDate)} (${escapeHtml(item.postTopic)}) • Dibuat ${escapeHtml(item.createdAt)}`;
         }
 
+        const quickWaBtn = (isClosingCepat && waClean)
+          ? `<button type="button" class="btn-wa" onclick="quickSendWaFromCard('${item.id}')">💬 Kirim WA</button>`
+          : "";
+
         return `
           <div class="history-card">
             <div class="hc-top">
               <div class="hc-studio">${escapeHtml(item.biro)}</div>
               <div class="hc-badges-wrap">
                 ${pipeBadge}
+                ${waBadge}
                 <span class="hc-badge">${escapeHtml(item.studyCaseLabel)}</span>
               </div>
             </div>
             <div class="hc-meta">${metaLine}</div>
             <div class="hc-actions">
+              ${quickWaBtn}
               <button type="button" class="btn-secondary" onclick="openHistoryDetail('${item.id}')">Lihat 4 Bubble</button>
               <button type="button" class="btn-secondary btn-danger" onclick="deleteHistory('${item.id}')">Hapus</button>
             </div>
@@ -2457,8 +2617,20 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       const item = state.history.find(h => h.id === id);
       if (!item) return;
 
+      state.activeDetailId = id;
       document.getElementById("detail-studio-heading").textContent = item.biro;
       document.getElementById("detail-studio-sub").textContent = `${item.studyCaseLabel} • ${item.createdAt}`;
+
+      const waBar = document.getElementById("detail-wa-bar");
+      const waInput = document.getElementById("detail-wa-input");
+      if ((item.pipeline || "arsitektur") === "closing-cepat") {
+        waBar.style.display = "flex";
+        waInput.value = item.waNumber || "";
+      } else {
+        waBar.style.display = "none";
+        waInput.value = "";
+      }
+
       renderBubblesToContainer("history-bubbles-output", buildFourBubbles(item));
 
       const overlay = document.getElementById("history-overlay");
@@ -2467,9 +2639,25 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       document.body.style.overflow = "hidden";
     }
 
+    function saveDetailWaNumber() {
+      if (!state.activeDetailId) return;
+      const idx = state.history.findIndex(h => h.id === state.activeDetailId);
+      if (idx === -1) return;
+
+      const rawVal = document.getElementById("detail-wa-input").value.trim();
+      const normalized = normalizeWaNumber(rawVal);
+      state.history[idx].waNumber = normalized;
+      document.getElementById("detail-wa-input").value = normalized;
+
+      persistState();
+      renderBubblesToContainer("history-bubbles-output", buildFourBubbles(state.history[idx]));
+      alert(normalized ? `Nomor WA +${normalized} tersimpan! Tombol Kirim WA sudah aktif.` : "Nomor WA dikosongkan.");
+    }
+
     function closeHistoryDetail() {
       const overlay = document.getElementById("history-overlay");
       if (!overlay) return;
+      state.activeDetailId = null;
       overlay.classList.remove("open");
       document.body.style.overflow = "";
     }
