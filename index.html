@@ -1246,15 +1246,15 @@
         <div>
           <div class="date-kicker" style="color: var(--accent-hot);">SPRINT TARGET • 1 CLIENT SEBELUM 10 DESEMBER</div>
           <h1 class="hero-title">Closing Cepat</h1>
-          <p class="hero-sub">Langsung sodorkan link website demo di Bubble 2 (tanpa link IG, tanpa minta izin dua kali, + follow up pengunci DP/Lunas).</p>
+          <p class="hero-sub">Langsung sodorkan link website demo di Bubble 2 (tanpa link IG, tanpa mengulang intro jika follow-up, + pengunci DP/Lunas).</p>
         </div>
       </div>
 
       <div class="sprint-callout">
         <strong>Aturan Eksekusi Closing Cepat:</strong><br/>
         1. <strong>Tanpa tautan Instagram</strong> agar prospek fokus menilai kualitas website demo, bukan angka followers.<br/>
-        2. <strong>Bubble 2 langsung kirim link demo + jangkar harga</strong> (Rp350.000 promo dari Rp2,5jt) agar admin tidak mengacangi pesan izin.<br/>
-        3. <strong>Bubble 3 (Follow-Up)</strong> membuka opsi DP 50% (Rp175.000) setelah draf awal jadi untuk menghilangkan keraguan transfer.
+        2. <strong>Pilih "Follow-Up Chat Kemarin"</strong> jika prospek sudah membaca pesan perkenalan kemarin namun belum membalas—Bubble 2 otomatis menyusulkan link demo tanpa mengulang intro.<br/>
+        3. <strong>Bubble 3 (Opsi Draf Awal / DP Rp175rb)</strong> dipakai 4–6 jam setelah link demo dikirim namun belum direspons.
       </div>
 
       <div class="form-card">
@@ -1269,7 +1269,7 @@
 
         <div class="form-group">
           <label class="form-label" for="cc-input-biro">Nama Usaha / Biro Target</label>
-          <input type="text" id="cc-input-biro" class="form-input" placeholder="Contoh: BAIT ORGANIZER atau KayuJati Furniture" />
+          <input type="text" id="cc-input-biro" class="form-input" placeholder="Contoh: Aneka Interior atau BAIT ORGANIZER" />
         </div>
 
         <div class="form-group">
@@ -1282,19 +1282,19 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Kondisi Bio Target (Otomatis Menyesuaikan Alasan Penawaran di Bubble 2)</label>
+          <label class="form-label">Kondisi Prospek (Otomatis Menyesuaikan Teks Bubble 2 & 3)</label>
           <div class="choice-grid" id="cc-condition-grid">
-            <button type="button" class="choice-btn selected" data-value="noweb" onclick="selectCcCondition('noweb', this)">Belum Ada Website (Hanya WA)</button>
-            <button type="button" class="choice-btn" data-value="biolink" onclick="selectCcCondition('biolink', this)">Pakai Linktree / Link.id / Desty / Beacons</button>
-            <button type="button" class="choice-btn" data-value="canva" onclick="selectCcCondition('canva', this)">Pricelist Masih Canva.com / PDF</button>
-            <button type="button" class="choice-btn" data-value="carrd" onclick="selectCcCondition('carrd', this)">Tampilan Masih Carrd.co / Google Maps</button>
-            <button type="button" class="choice-btn" data-value="followup" onclick="selectCcCondition('followup', this)">Follow-Up Chat Kemarin (Mengacangi Bubble 2)</button>
+            <button type="button" class="choice-btn selected" data-value="followup" onclick="selectCcCondition('followup', this)">Follow-Up Chat Kemarin (Mengacangi Bubble 2)</button>
+            <button type="button" class="choice-btn" data-value="noweb" onclick="selectCcCondition('noweb', this)">Prospek Baru — Belum Ada Website (Hanya WA)</button>
+            <button type="button" class="choice-btn" data-value="biolink" onclick="selectCcCondition('biolink', this)">Prospek Baru — Pakai Linktree / Link.id / Desty / Beacons</button>
+            <button type="button" class="choice-btn" data-value="canva" onclick="selectCcCondition('canva', this)">Prospek Baru — Pricelist Masih Canva.com / PDF</button>
+            <button type="button" class="choice-btn" data-value="carrd" onclick="selectCcCondition('carrd', this)">Prospek Baru — Masih Carrd.co / Google Maps</button>
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="cc-input-contact">Nama Admin / Catatan Khusus (Opsional)</label>
-          <input type="text" id="cc-input-contact" class="form-input" placeholder="Contoh: Admin Liza (diteruskan ke pak owner) atau kosongkan" />
+          <input type="text" id="cc-input-contact" class="form-input" placeholder="Contoh: Admin Liza atau kosongkan" />
         </div>
 
         <button type="button" class="btn-hot" style="width: 100%; padding: 14px;" onclick="generateClosingCepatChat()">
@@ -1721,7 +1721,7 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
       storageMode: "local",
       ccCategory: "vf",
       ccTime: "pagi",
-      ccCondition: "noweb"
+      ccCondition: "followup"
     };
 
     function mergeTemplatesSafely(listA, listB) {
@@ -2063,18 +2063,18 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
 
     function getCcConditionLabel(cond) {
       const map = {
-        noweb: "Belum Ada Website (Hanya WA)",
-        biolink: "Pakai Linktree / Link.id / Desty / Beacons",
-        canva: "Pricelist Masih Canva.com / PDF",
-        carrd: "Tampilan Masih Carrd.co / Google Maps",
-        followup: "Follow-Up Chat Kemarin (Mengacangi Bubble 2)"
+        followup: "Follow-Up Chat Kemarin (Mengacangi Bubble 2)",
+        noweb: "Prospek Baru — Belum Ada Website (Hanya WA)",
+        biolink: "Prospek Baru — Pakai Linktree / Link.id / Desty / Beacons",
+        canva: "Prospek Baru — Pricelist Masih Canva.com / PDF",
+        carrd: "Prospek Baru — Masih Carrd.co / Google Maps"
       };
       return map[cond] || "Direct Demo Drop";
     }
 
     function buildClosingCepatBubbles(data) {
       const cat = data.ccCategory || "vf";
-      const cond = data.ccCondition || "noweb";
+      const cond = data.ccCondition || "followup";
       const timeWord = data.time || "pagi";
       const biro = data.biro || "";
       const contactNote = (data.ccContact || "").trim();
@@ -2085,33 +2085,43 @@ ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
         : (cat === "interior" ? "kontraktor interior dan pengerjaan custom" : "vendor furniture dan interior custom");
 
       const sapaanKhusus = contactNote
-        ? `bapak/ibu ${contactNote} tim ${biro}`
+        ? (/^(admin|pak|bapak|bu|ibu)\b/i.test(contactNote) ? `${contactNote} tim ${biro}` : `bapak/ibu ${contactNote} tim ${biro}`)
         : `bapak/ibu tim ${biro}`;
 
-      let alasanBio = "";
-      if (cond === "biolink") {
-        alasanBio = `tadi kami lihat informasi ${biro} di bio masih terpecah ke tautan pihak ketiga dan belum memakai halaman website resmi sendiri, sehingga calon klien kurang leluasa melihat katalog layanan secara utuh.`;
-      } else if (cond === "canva") {
-        alasanBio = `tadi kami lihat rincian paket ${biro} masih menggunakan file/tautan terpisah (Canva/PDF), sehingga calon klien di HP harus menggeser atau mengunduh file dulu sebelum konsultasi.`;
-      } else if (cond === "carrd") {
-        alasanBio = `tadi kami lihat tautan bio ${biro} masih berupa halaman ringkas/titik lokasi saja tanpa katalog portofolio lengkap, sehingga calon klien dari instagram belum bisa meninjau detail proyek secara terstruktur.`;
-      } else if (cond === "followup") {
-        alasanBio = `izin menyusulkan langsung contoh tampilan website katalog yang sempat kami sampaikan kemarin agar lebih mudah ditinjau tanpa perlu menunggu lagi.`;
+      let bubble1Title = "Bubble 1 — Ketuk Pintu (Untuk Prospek Baru)";
+      let bubble1 = `selamat ${timeWord} ${sapaanKhusus}, saya idris dari ZIGFT studio. apakah saya terhubung dengan admin atau bagian management ${biro}?`;
+
+      let bubble2Title = "Bubble 2 — Direct Demo Drop + Harga Promo Rp350rb (Tanpa Link IG)";
+      let bubble2 = "";
+
+      if (cond === "followup") {
+        bubble1Title = "Bubble 1 — Lewati (Sudah Ketuk Pintu Kemarin)";
+        bubble1 = `[LEWATI BUBBLE 1 — LANGSUNG KIRIM BUBBLE 2]\nKarena tim ${biro} sudah dibalas/diketuk pintunya kemarin, langsung salin dan kirim Bubble 2 di bawah ini tanpa mengulang perkenalan.`;
+
+        bubble2Title = "Bubble 2 — Penyambung Chat Kemarin + Link Demo Langsung (Tanpa Ulang Intro)";
+        bubble2 = `selamat ${timeWord} ${sapaanKhusus}, izin menyusulkan langsung contoh tampilan website katalog yang sempat kami sampaikan kemarin agar lebih mudah ditinjau tanpa perlu menunggu lagi:\n\n${demoLink}\n\nuntuk paket katalog kilat 24-48 jam saat ini masih tersedia di biaya promo Rp350.000 (dari harga normal paket custom Rp2,5 juta, sekali bayar aktif selamanya tanpa biaya bulanan). apakah model tampilan seperti ini sudah sesuai dengan kebutuhan ${biro}?`;
       } else {
-        alasanBio = `tadi kami lihat akun instagram ${biro} menampilkan banyak karya yang rapi, namun belum memiliki halaman website katalog resmi sehingga calon klien yang ingin melihat portofolio dan pricelist masih harus bertanya satu per satu.`;
+        let alasanBio = "";
+        if (cond === "biolink") {
+          alasanBio = `tadi kami lihat informasi ${biro} di bio masih terpecah ke tautan pihak ketiga dan belum memakai halaman website resmi sendiri, sehingga calon klien kurang leluasa melihat katalog layanan secara utuh.`;
+        } else if (cond === "canva") {
+          alasanBio = `tadi kami lihat rincian paket ${biro} masih menggunakan file/tautan terpisah (Canva/PDF), sehingga calon klien di HP harus menggeser atau mengunduh file dulu sebelum konsultasi.`;
+        } else if (cond === "carrd") {
+          alasanBio = `tadi kami lihat tautan bio ${biro} masih berupa halaman ringkas/titik lokasi saja tanpa katalog portofolio lengkap, sehingga calon klien dari instagram belum bisa meninjau detail proyek secara terstruktur.`;
+        } else {
+          alasanBio = `tadi kami lihat akun instagram ${biro} menampilkan banyak karya yang rapi, namun belum memiliki halaman website katalog resmi sehingga calon klien yang ingin melihat portofolio dan pricelist masih harus bertanya satu per satu.`;
+        }
+
+        bubble2 = `terima kasih atas responsnya ${sapaanKhusus}. perkenalkan saya idris dari ZIGFT studio, kami membantu ${jenisUsaha} merapikan galeri hasil kerja dan daftar paket ke dalam satu website resmi.\n\n${alasanBio}\n\ncontoh tampilan website katalognya bisa langsung dilihat di sini:\n${demoLink}\n\nuntuk paket katalog kilat 24-48 jam saat ini tersedia di biaya promo Rp350.000 (dari harga normal paket custom Rp2,5 juta, sekali bayar aktif selamanya tanpa biaya bulanan). apakah model tampilan seperti ini sudah sesuai dengan kebutuhan ${biro}?`;
       }
 
-      const bubble1 = `selamat ${timeWord} ${sapaanKhusus}, saya idris dari ZIGFT studio. apakah saya terhubung dengan admin atau bagian management ${biro}?`;
-
-      const bubble2 = `terima kasih atas responsnya ${sapaanKhusus}. perkenalkan saya idris dari ZIGFT studio, kami membantu ${jenisUsaha} merapikan galeri hasil kerja dan daftar paket ke dalam satu website resmi.\n\n${alasanBio}\n\ncontoh tampilan website katalognya bisa langsung dilihat di sini:\n${demoLink}\n\nuntuk paket katalog kilat 24-48 jam saat ini tersedia di biaya promo Rp350.000 (dari harga normal paket custom Rp2,5 juta, sekali bayar aktif selamanya tanpa biaya bulanan). apakah model tampilan seperti ini sudah sesuai dengan kebutuhan ${biro}?`;
-
-      const bubble3 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa kembali secara singkat agar tautan contoh website tadi tidak tertimbun chat masuk.\n\nkebetulan minggu ini masih tersedia 1 slot pengerjaan kilat 24-48 jam di harga promo Rp350.000. agar tim ${biro} merasa aman dan tanpa risiko di awal, kami bisa susunkan dulu draf tampilan awalnya—pembayaran DP 50% (Rp175.000) cukup dilakukan setelah draf awal kami kirimkan dan disetujui. apakah boleh kami bantu buatkan draf awalnya untuk ${biro}?`;
+      const bubble3 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa kembali secara singkat agar tautan contoh website yang kami kirimkan tadi tidak tertimbun chat masuk.\n\nkebetulan minggu ini masih tersedia 1 slot pengerjaan kilat 24-48 jam di harga promo Rp350.000. agar tim ${biro} merasa aman dan tanpa risiko di awal, kami bisa susunkan dulu draf tampilan awalnya—pembayaran DP 50% (Rp175.000) cukup dilakukan setelah draf awal kami kirimkan dan disetujui. apakah boleh kami bantu buatkan draf awalnya untuk ${biro}?`;
 
       const bubble4 = `siap ${sapaanKhusus}, terima kasih atas kepercayaannya. untuk langsung kami susunkan tampilan website resmi ${biro} dalam 24-48 jam ke depan, kami hanya membutuhkan 3 data awal berikut:\n\n1. logo ${biro} (jika ada)\n2. rincian layanan / daftar paket harga\n3. 6-10 foto hasil pengerjaan terbaik\n\nuntuk pengamanan jadwal pengerjaan hari ini, pembayaran bisa melalui transfer penuh Rp350.000 atau DP 50% (Rp175.000) setelah draf awal ditinjau. apakah bahan-bahannya sudah siap untuk kami susunkan hari ini?`;
 
       return [
-        { title: "Bubble 1 — Ketuk Pintu (Lewati Jika Sudah Dibalas)", text: bubble1, highlight: false },
-        { title: "Bubble 2 — Direct Demo Drop + Harga Promo Rp350rb (Tanpa Link IG)", text: bubble2, highlight: true },
+        { title: bubble1Title, text: bubble1, highlight: false },
+        { title: bubble2Title, text: bubble2, highlight: true },
         { title: "Bubble 3 — Follow-Up Anti-Ghosting (Opsi Draf Awal / DP Rp175rb)", text: bubble3, highlight: true },
         { title: "Bubble 4 — Skrip Kunci Closing & Pengumpulan 3 Data Awal", text: bubble4, highlight: false }
       ];
