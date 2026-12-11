@@ -1,6 +1,6 @@
 /* =========================================================================
    ZIGFT OUTREACH OS — MESIN PEMBANGUN SCRIPT BUBBLE
-   (Restorasi Bubble 2 + Bubble 3 Old Script 18–25 Nov untuk Biro Arsitek)
+   (Restorasi Bubble 2 + Bubble 3 Old Script + Pricelist Resmi Rp2,5jt-Rp9,5jt)
    ========================================================================= */
 function sanitizeDomain(rawUrl) {
   return (rawUrl || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
@@ -42,7 +42,7 @@ function buildClosingCepatBubbles(data) {
   const contactNote = (data.ccContact || "").trim();
   const waNumber = normalizeWaNumber(data.waNumber || "");
   const demoLink = DEFAULT_DEMOS[cat] || DEFAULT_DEMOS.vf;
-  
+
   const sapaanKhusus = contactNote
     ? (/^(admin|pak|bapak|bu|ibu)\b/i.test(contactNote) ? `${contactNote} tim ${biro}` : `bapak/ibu ${contactNote} tim ${biro}`)
     : `bapak/ibu tim ${biro}`;
@@ -61,14 +61,15 @@ function buildClosingCepatBubbles(data) {
 
     const bubble3Ars = `baik ${sapaanKhusus}, ini dia contoh website demo yang sudah kami siapkan sebagai bahan referensi dan pertimbangan:\n\n${demoLink}\n\nkami menggunakan nama studio fiktif yaitu Sena studio sebagai tema utama dari demo website ini. di dalamnya bapak/ibu bisa melihat gambaran bagaimana pengantar profil studio, penyajian karya portofolio, hingga rincian layanan tersusun rapi dalam satu website resmi.\n\nuntuk pembuatan website resmi ${biro} nantinya, tentu akan kami rancang ulang menyesuaikan identitas visual dan ciri khas dari ${biro}. kira-kira bagian atau gaya penyajian seperti apa yang paling sesuai dengan kebutuhan saat ini?`;
 
+    const bubble3bArs = `untuk gambaran investasinya, berikut 3 pilihan skala paket resmi pembuatan website portofolio dari ZIGFT studio (estimasi pengerjaan 3-7 hari kerja, aktif selamanya):\n\n1. Paket 1 Halaman Eksklusif — Rp2.500.000\n• Desain eksklusif 1 halaman menyesuaikan identitas visual ${biro}\n• Pengantar profil firma, kurasi portofolio proyek, & rincian layanan\n• Mobile-friendly + integrasi tombol konsultasi langsung ke WhatsApp\n• Gratis domain resmi (.com atau .id) selama 1 tahun & server cepat\n\n2. Paket Multi-Page (Hingga 5 Halaman) — Rp5.500.000\n• Seluruh fasilitas paket utama dengan pemisahan halaman khusus (Beranda, Profil Firma, Portofolio Detail per Kategori, Layanan, & Kontak)\n\n3. Paket Full Catalog (Hingga 8 Halaman) — Rp9.500.000\n• Seluruh fasilitas paket 5 halaman ditambah sistem katalog proyek lengkap, halaman studi kasus proyek mendalam, serta optimasi kecepatan akses penuh\n\nseluruh paket menggunakan skema pembayaran aman: DP 50% baru dibayarkan setelah pratinjau draf awal ${biro} kami kirimkan dan disetujui, lalu pelunasan 50% setelah website resmi siap tayang. kira-kira skala paket mana yang paling sesuai dengan kebutuhan ${biro} saat ini?`;
+
     const bubble4Ars = `selamat ${timeWord} ${sapaanKhusus}, izin menindaklanjuti pesan kami sebelumnya agar tidak tertimbun chat masuk. apakah ${sapaanKhusus} bersedia meninjau contoh website demo khusus biro arsitektur yang sudah kami siapkan? terima kasih.`;
-    const bubble5bArs = `untuk gambaran investasinya, berikut 3 pilihan skala paket resmi pembuatan website portofolio dari ZIGFT studio (estimasi pengerjaan 3-7 hari kerja, aktif selamanya):\n\n1. Paket 1 Halaman Eksklusif — Rp2.500.000\n• Desain eksklusif 1 halaman menyesuaikan identitas visual ${data.biro}\n• Pengantar profil firma, kurasi portofolio proyek, & rincian layanan\n• Mobile-friendly + integrasi tombol konsultasi langsung ke WhatsApp\n• Gratis domain resmi (.com atau .id) selama 1 tahun & server cepat\n\n2. Paket Multi-Page (Hingga 5 Halaman) — Rp5.500.000\n• Seluruh fasilitas paket utama dengan pemisahan halaman khusus (Beranda, Profil Firma, Portofolio Detail per Kategori, Layanan, & Kontak)\n\n3. Paket Full Catalog (Hingga 8 Halaman) — Rp9.500.000\n• Seluruh fasilitas paket 5 halaman ditambah sistem katalog proyek lengkap, halaman studi kasus proyek mendalam, serta optimasi kecepatan akses penuh\n\nseluruh paket menggunakan skema pembayaran aman: DP 50% baru dibayarkan setelah pratinjau draf awal ${data.biro} kami kirimkan dan disetujui, lalu pelunasan 50% setelah website resmi siap tayang. kira-kira skala paket mana yang paling sesuai dengan kebutuhan ${data.biro} saat ini?`;
-    const bubble6bArs = `untuk gambaran investasinya, berikut 3 pilihan skala paket resmi pembuatan website portofolio dari ZIGFT studio (estimasi pengerjaan 3-7 hari kerja, aktif selamanya):\n\n1. Paket 1 Halaman Eksklusif — Rp2.500.000\n• Desain eksklusif 1 halaman menyesuaikan identitas visual ${data.biro}\n• Pengantar profil firma, kurasi portofolio proyek, & rincian layanan\n• Mobile-friendly + integrasi tombol konsultasi langsung ke WhatsApp\n• Gratis domain resmi (.com atau .id) selama 1 tahun & server cepat\n\n2. Paket Multi-Page (Hingga 5 Halaman) — Rp5.500.000\n• Seluruh fasilitas paket utama dengan pemisahan halaman khusus (Beranda, Profil Firma, Portofolio Detail per Kategori, Layanan, & Kontak)\n\n3. Paket Full Catalog (Hingga 8 Halaman) — Rp9.500.000\n• Seluruh fasilitas paket 5 halaman ditambah sistem katalog proyek lengkap, halaman studi kasus proyek mendalam, serta optimasi kecepatan akses penuh\n\nseluruh paket menggunakan skema pembayaran aman: DP 50% baru dibayarkan setelah pratinjau draf awal ${data.biro} kami kirimkan dan disetujui, lalu pelunasan 50% setelah website resmi siap tayang. kira-kira skala paket mana yang paling sesuai dengan kebutuhan ${data.biro} saat ini?`;
 
     return [
       { title: bubble1Title, text: bubble1, highlight: false, waNumber },
       { title: bubble2Title, text: bubble2, highlight: true, waNumber },
       { title: "Bubble 3 — Kirim Website Demo Arsitektur", text: bubble3Ars, highlight: true, waNumber },
+      { title: "Bubble 3B — Pricelist Resmi Agensi (Rp2,5 Jt – Rp9,5 Jt)", text: bubble3bArs, highlight: true, waNumber },
       { title: "Bubble 4 — Follow Up Sopan (H+1)", text: bubble4Ars, highlight: false, waNumber }
     ];
   }
@@ -147,7 +148,7 @@ function buildOutreachBubbles(data) {
   }
 
   /* =========================================================================
-     PIPELINE ARSITEKTUR — 5 BUBBLE FULL OLD SCRIPT RESTORATION (18–25 NOV)
+     PIPELINE ARSITEKTUR — 6 BUBBLE FULL OLD SCRIPT + PRICELIST RESMI
      ========================================================================= */
   const bubble2Ars = `terima kasih atas responsnya bapak/ibu tim ${data.biro}. sebelum pembicaraan berlanjut, izinkan saya memperkenalkan diri terlebih dahulu. saya idris dari ZIGFT studio, agensi digital yang berfokus pada pengembangan website portofolio untuk biro arsitektur dan interior design studio guna meningkatkan kredibilitas serta memperkuat kepercayaan calon klien.\n\njadi tadi kami melihat salah satu postingan dari ${data.biro} pada ${data.postDate} tentang ${data.postTopic}, yang memberikan kesan bahwa ${data.biro} sangat kompeten, profesional, dan detail dalam mengerjakan setiap proyek. dari sana kami juga melakukan observasi ke profil instagram ${data.biro} untuk melihat bagaimana penyajian portofolionya disusun untuk calon klien.`;
 
@@ -156,6 +157,8 @@ function buildOutreachBubbles(data) {
 
   const bubble4Ars = `baik bapak/ibu tim ${data.biro}, ini dia contoh website demo yang sudah kami siapkan sebagai bahan referensi dan pertimbangan:\n\nhttps://v0-sena-studio.vercel.app/\n\nkami menggunakan nama studio fiktif yaitu Sena studio sebagai tema utama dari demo website ini. di dalamnya bapak/ibu bisa melihat gambaran bagaimana pengantar profil studio, penyajian karya portofolio, hingga rincian layanan tersusun rapi dalam satu website resmi.\n\nuntuk pembuatan website resmi ${data.biro} nantinya, tentu akan kami rancang ulang menyesuaikan identitas visual dan ciri khas dari ${data.biro}. setelah tim ${data.biro} sempat meninjau contoh website demo tersebut, kira-kira bagian atau gaya penyajian seperti apa yang paling sesuai dengan kebutuhan saat ini?`;
 
+  const bubble4bArs = `untuk gambaran investasinya, berikut 3 pilihan skala paket resmi pembuatan website portofolio dari ZIGFT studio (estimasi pengerjaan 3-7 hari kerja, aktif selamanya):\n\n1. Paket 1 Halaman Eksklusif — Rp2.500.000\n• Desain eksklusif 1 halaman menyesuaikan identitas visual ${data.biro}\n• Pengantar profil firma, kurasi portofolio proyek, & rincian layanan\n• Mobile-friendly + integrasi tombol konsultasi langsung ke WhatsApp\n• Gratis domain resmi (.com atau .id) selama 1 tahun & server cepat\n\n2. Paket Multi-Page (Hingga 5 Halaman) — Rp5.500.000\n• Seluruh fasilitas paket utama dengan pemisahan halaman khusus (Beranda, Profil Firma, Portofolio Detail per Kategori, Layanan, & Kontak)\n\n3. Paket Full Catalog (Hingga 8 Halaman) — Rp9.500.000\n• Seluruh fasilitas paket 5 halaman ditambah sistem katalog proyek lengkap, halaman studi kasus proyek mendalam, serta optimasi kecepatan akses penuh\n\nseluruh paket menggunakan skema pembayaran aman: DP 50% baru dibayarkan setelah pratinjau draf awal ${data.biro} kami kirimkan dan disetujui, lalu pelunasan 50% setelah website resmi siap tayang. kira-kira skala paket mana yang paling sesuai dengan kebutuhan ${data.biro} saat ini?`;
+
   const bubble5Ars = `selamat ${data.time} bapak/ibu tim ${data.biro}, izin menindaklanjuti pesan kami sebelumnya agar tidak tertimbun chat masuk. apakah bapak/ibu dari tim ${data.biro} bersedia melihat contoh website demo yang sudah kami siapkan? terima kasih.`;
 
   return [
@@ -163,6 +166,7 @@ function buildOutreachBubbles(data) {
     { title: "Bubble 2 — Intro Agensi, Apresiasi Karya & Observasi IG (Old Script)", text: bubble2Ars, waNumber },
     { title: `Bubble 3 — Study Case & Solusi Lengkap (${tplObj ? tplObj.label : "Arsitektur"})`, text: bubble3Ars, waNumber },
     { title: "Bubble 4 — Kirim Website Demo", text: bubble4Ars, waNumber },
+    { title: "Bubble 4B — Pricelist Resmi Agensi (Rp2,5 Jt – Rp9,5 Jt)", text: bubble4bArs, waNumber },
     { title: "Bubble 5 — Follow Up (H+1)", text: bubble5Ars, waNumber }
   ];
 }
