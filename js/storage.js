@@ -1,5 +1,5 @@
 /* =========================================================================
-   ZIGFT OUTREACH OS — STORAGE ENGINE, NORMALISASI KONTAK, & SUPABASE SYNC
+   ZIGFT OUTREACH OS — STORAGE ENGINE + LEGACY LOCALSTORAGE RECOVERY
    ========================================================================= */
 function normalizeWaNumber(raw) {
   let digits = String(raw || "").replace(/\D/g, "");
@@ -105,6 +105,64 @@ function selectStorageMode(mode) {
   }
 }
 
+/* Sapu jagat: memindai seluruh key localStorage jika ada riwayat dengan nama key lama */
+function recoverLegacyLocalStorage(existingHistory) {
+  const recovered = [...(existingHistory || [])];
+  const seenKeys = new Set(
+    recovered.map(item => `${(item.biro || "").toLowerCase().trim()}_${normalizeWaNumber(item.waNumber || "")}`)
+  );
+  let foundNew = false;
+
+  for (let i = 0; i < localStorage.length; i++) {
+    const storageKey = localStorage.key(i);
+    if (!storageKey || Object.values(STORAGE_KEYS).includes(storageKey)) continue;
+
+    try {
+      const parsed = JSON.parse(localStorage.getItem(storageKey));
+      const candidateList = Array.isArray(parsed)
+        ? parsed
+        : (parsed && Array.isArray(parsed.history) ? parsed.history : null);
+
+      if (!candidateList) continue;
+
+      candidateList.forEach((rawItem, idx) => {
+        if (!rawItem || typeof rawItem !== "object") return;
+        const name = (rawItem.biro || rawItem.nama || rawItem.name || rawItem.studio || "").trim();
+        const wa = normalizeWaNumber(rawItem.waNumber || rawItem.wa || rawItem.phone || rawItem.nomor || "");
+        if (!name && !wa) return;
+
+        const dedupSig = `${name.toLowerCase()}_${wa}`;
+        if (seenKeys.has(dedupSig)) return;
+        seenKeys.add(dedupSig);
+        foundNew = true;
+
+        recovered.push({
+          id: rawItem.id || `recovered_${Date.now()}_${idx}`,
+          pipeline: rawItem.pipeline || "arsitektur",
+          category: rawItem.category || "arsitektur",
+          arsitekturSubtype: rawItem.arsitekturSubtype || "arsitektur",
+          vfwoSubtype: rawItem.vfwoSubtype || "wo",
+          waNumber: wa,
+          igUrl: normalizeIgUrl(rawItem.igUrl || rawItem.ig || rawItem.instagram || ""),
+          biro: name || `Prospek ${wa}`,
+          time: rawItem.time || "siang",
+          templateId: rawItem.templateId || "tpl_no_web",
+          studyCaseLabel: rawItem.studyCaseLabel || "Tidak Ada Website",
+          website: rawItem.website || "",
+          postDate: rawItem.postDate || "kemarin",
+          postTopic: rawItem.postTopic || "karya desain arsitektur",
+          sentBubbles: rawItem.sentBubbles && typeof rawItem.sentBubbles === "object" ? rawItem.sentBubbles : {},
+          createdAt: rawItem.createdAt || "Dipulihkan Otomatis"
+        });
+      });
+    } catch (e) {
+      // Abaikan key non-JSON
+    }
+  }
+
+  return { list: recovered, foundNew };
+}
+
 function loadState() {
   const savedTplV1 = localStorage.getItem(STORAGE_KEYS.TEMPLATES_V1);
   const savedTplV2 = localStorage.getItem(STORAGE_KEYS.TEMPLATES);
@@ -114,10 +172,16 @@ function loadState() {
   if (demoInput) demoInput.value = getSavedDemoBySubtype(state.vfwoSubtype);
 
   const rawHistory = savedHist ? JSON.parse(savedHist) : [];
-  state.history = rawHistory.map(item => ({
+  const normalizedHistory = rawHistory.map(item => ({
     ...item,
     sentBubbles: item && typeof item.sentBubbles === "object" && item.sentBubbles !== null ? item.sentBubbles : {}
   }));
+
+  const recovery = recoverLegacyLocalStorage(normalizedHistory);
+  state.history = recovery.list;
+  if (recovery.foundNew) {
+    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+  }
 
   const parsedV1 = savedTplV1 ? JSON.parse(savedTplV1) : [];
   const parsedV2 = savedTplV2 ? JSON.parse(savedTplV2) : [];
