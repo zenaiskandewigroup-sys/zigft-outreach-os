@@ -1,34 +1,43 @@
-const CACHE_NAME = "zigft-outreach-v4-network-first";
+const CACHE_NAME = "zigft-outreach-os-v3";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./logo.png",
+  "./css/styles.css",
+  "./js/config.js",
+  "./js/templates.js",
+  "./js/scripts-engine.js",
+  "./js/storage.js",
+  "./js/ui.js",
+  "./js/app.js"
+];
 
 self.addEventListener("install", (event) => {
-  // Paksa Service Worker baru langsung aktif tanpa menunggu tab ditutup
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
   );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-
-  // Selalu ambil versi terbaru dari jaringan (Vercel) terlebih dahulu
   event.respondWith(
     fetch(event.request)
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return networkResponse;
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
       })
       .catch(() => caches.match(event.request))
   );
 });
-
