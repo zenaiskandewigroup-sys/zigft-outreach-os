@@ -42,7 +42,7 @@ function buildClosingCepatBubbles(data) {
   const contactNote = (data.ccContact || "").trim();
   const waNumber = normalizeWaNumber(data.waNumber || "");
   const demoLink = DEFAULT_DEMOS[cat] || DEFAULT_DEMOS.vf;
-
+  
   const sapaanKhusus = contactNote
     ? (/^(admin|pak|bapak|bu|ibu)\b/i.test(contactNote) ? `${contactNote} tim ${biro}` : `bapak/ibu ${contactNote} tim ${biro}`)
     : `bapak/ibu tim ${biro}`;
@@ -62,6 +62,7 @@ function buildClosingCepatBubbles(data) {
     const bubble3Ars = `baik ${sapaanKhusus}, ini dia contoh website demo yang sudah kami siapkan sebagai bahan referensi dan pertimbangan:\n\n${demoLink}\n\nkami menggunakan nama studio fiktif yaitu Sena studio sebagai tema utama dari demo website ini. di dalamnya bapak/ibu bisa melihat gambaran bagaimana pengantar profil studio, penyajian karya portofolio, hingga rincian layanan tersusun rapi dalam satu website resmi.\n\nuntuk pembuatan website resmi ${biro} nantinya, tentu akan kami rancang ulang menyesuaikan identitas visual dan ciri khas dari ${biro}. kira-kira bagian atau gaya penyajian seperti apa yang paling sesuai dengan kebutuhan saat ini?`;
 
     const bubble4Ars = `selamat ${timeWord} ${sapaanKhusus}, izin menindaklanjuti pesan kami sebelumnya agar tidak tertimbun chat masuk. apakah ${sapaanKhusus} bersedia meninjau contoh website demo khusus biro arsitektur yang sudah kami siapkan? terima kasih.`;
+    const bubble5bArs = `untuk gambaran investasinya, berikut 3 pilihan skala paket resmi pembuatan website portofolio dari ZIGFT studio (estimasi pengerjaan 3-7 hari kerja, aktif selamanya):\n\n1. Paket 1 Halaman Eksklusif — Rp2.500.000\n• Desain eksklusif 1 halaman menyesuaikan identitas visual ${data.biro}\n• Pengantar profil firma, kurasi portofolio proyek, & rincian layanan\n• Mobile-friendly + integrasi tombol konsultasi langsung ke WhatsApp\n• Gratis domain resmi (.com atau .id) selama 1 tahun & server cepat\n\n2. Paket Multi-Page (Hingga 5 Halaman) — Rp5.500.000\n• Seluruh fasilitas paket utama dengan pemisahan halaman khusus (Beranda, Profil Firma, Portofolio Detail per Kategori, Layanan, & Kontak)\n\n3. Paket Full Catalog (Hingga 8 Halaman) — Rp9.500.000\n• Seluruh fasilitas paket 5 halaman ditambah sistem katalog proyek lengkap, halaman studi kasus proyek mendalam, serta optimasi kecepatan akses penuh\n\nseluruh paket menggunakan skema pembayaran aman: DP 50% baru dibayarkan setelah pratinjau draf awal ${data.biro} kami kirimkan dan disetujui, lalu pelunasan 50% setelah website resmi siap tayang. kira-kira skala paket mana yang paling sesuai dengan kebutuhan ${data.biro} saat ini?`;
 
     return [
       { title: bubble1Title, text: bubble1, highlight: false, waNumber },
