@@ -1,62 +1,62 @@
 /* =========================================================================
    ZIGFT OUTREACH OS — DATABASE TEMPLATE & STUDY CASE
-   (Arsitektur: Ketikan Panjang Terstruktur 3 Paragraf diawali "namun...")
+   (Restorasi 9 Template Old Script Biro Arsitek 18–25 Nov — Versi Bersih)
    ========================================================================= */
 const DEFAULT_TEMPLATES = [
-  /* --- PIPELINE 1: ARSITEKTUR & INTERIOR (BUBBLE 3 — KETIKAN PANJANG AGENSI) --- */
+  /* --- PIPELINE 1: ARSITEKTUR & INTERIOR (9 TEMPLATE OLD SCRIPT) --- */
   {
     id: "tpl_no_web",
     pipeline: "arsitektur",
     label: "Tidak Ada Website",
-    body: `namun kami perhatikan [nama biro] belum memiliki website resmi sebagai pusat portofolio studio. saat ini calon klien yang datang dari instagram harus menggulir banyak unggahan untuk melihat detail karya, sehingga proyek-proyek unggulan sulit dipilah berdasarkan kategori maupun skala pengerjaan.\n\nmelalui website resmi yang terstruktur, setiap karya [nama biro] dapat dikurasi rapi lengkap dengan narasi konsep desain, spesifikasi proyek, profil tim, serta alur konsultasi yang lebih meyakinkan bagi calon klien residensial maupun komersial.\n\nkami dapat merancang website resmi eksklusif khusus untuk [nama biro] dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi, kami melihat ada peluang besar yang bisa dimaksimalkan, yaitu belum tersedianya website resmi dari [nama biro]. padahal bagi biro arsitektur sebesar [nama biro], website resmi merupakan elemen krusial dalam membangun kredibilitas serta kepercayaan calon klien sekaligus menjadi tempat memamerkan portofolio secara terstruktur.\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk merancang website resmi eksklusif yang menampilkan pengantar profil studio, kurasi berbagai karya terbaik [nama biro], serta rincian layanan yang disediakan secara rapi dan profesional dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_parked_domain",
     pipeline: "arsitektur",
     label: "Domain Belum Terhubung",
-    body: `namun saat kami mengecek domain [link website] yang tercantum, alamat tersebut masih belum terhubung ke halaman portofolio aktif. bagi calon klien bernilai tinggi yang melakukan riset latar belakang studio sebelum menghubungi, domain yang belum aktif sering kali mengurangi tingkat keyakinan awal.\n\npadahal dengan mengaktifkan [link website] menjadi rumah portofolio resmi, seluruh karya terbaik [nama biro] dapat tersusun rapi per kategori proyek beserta profil firma dan standar layanan secara profesional.\n\nkami dapat merancang sekaligus menghubungkan website resmi [nama biro] dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi pada tautan [link website], kami mendapati domain tersebut masih belum terhubung ke halaman portofolio aktif sehingga calon klien belum dapat mengakses profil maupun rekam jejak karya [nama biro] secara resmi.\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk merancang sekaligus mengaktifkan website resmi yang menyesuaikan tema serta ciri khas [nama biro], lengkap dengan pengantar profil studio, kurasi portofolio terstruktur, dan rincian layanan yang disediakan dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_linktree_no_web",
     pipeline: "arsitektur",
     label: "Panel Terpisah di Linktree, Tidak Ada Website",
-    body: `namun kami perhatikan informasi layanan [nama biro] masih terpecah ke beberapa tombol linktree tanpa website portofolio resmi. format daftar tautan seperti itu membuat calon klien harus berpindah-pindah halaman dan belum bisa menikmati penyajian karya arsitektur secara menyeluruh dalam satu ruang yang representatif.\n\ndengan menyatukan seluruh portofolio, tahapan kerja, profil studio, dan jalur konsultasi ke dalam satu website resmi, pengalaman calon klien saat meninjau kapabilitas [nama biro] akan terasa jauh lebih terarah dan berkelas.\n\nkami dapat membangun website resmi eksklusif tersebut dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi, kami menemukan beberapa peluang yang bisa dimaksimalkan, terutama dalam hal kepraktisan calon klien dalam mengakses berbagai fitur serta informasi yang dibutuhkan karena masih terpecah ke beberapa panel atau tombol di dalam linktree, ditambah belum tersedianya portofolio yang disajikan secara terstruktur.\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk membuatkan website resmi bagi [nama biro] yang menyatukan seluruh informasi penting dari linktree ke dalam satu platform terpadu—lengkap dengan pengantar profil studio, kurasi portofolio rapi, dan rincian layanan dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_linktree_has_web",
     pipeline: "arsitektur",
     label: "Panel Terpisah di Linktree Tapi Ada Website",
-    body: `namun saat kami meninjau [link website] beserta tautan di bio profil, alur informasi untuk calon klien masih terpecah ke beberapa panel terpisah sehingga pengunjung tidak langsung diarahkan pada kurasi karya terbaik [nama biro].\n\nkami dapat merapikan struktur navigasi serta tampilan [link website] agar seluruh portofolio proyek, profil firma, dan jalur konsultasi terpusat dalam satu pengalaman menjelajah yang lebih bersih dan meyakinkan calon klien besar.\n\npembenahan menyeluruh ini dapat kami selesaikan dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi pada [link website] beserta tautan di bio profil, kami melihat alur akses informasi bagi calon klien masih terpecah ke beberapa tombol linktree sehingga pengalaman meninjau profil studio dan kurasi karya [nama biro] belum terpusat dalam satu alur yang ringkas.\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk merapikan dan menyatukan seluruh informasi layanan dari linktree ke dalam website resmi [nama biro], sehingga calon klien langsung disambut pengantar studio, portofolio terstruktur, serta detail layanan dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_simple_web",
     pipeline: "arsitektur",
     label: "Website Terlalu Sederhana / Polos",
-    body: `namun saat kami meninjau [link website], tampilan visual serta struktur halamannya masih terasa cukup polos sehingga karakter desain dan kualitas karya [nama biro] yang sebenarnya matang belum terepresentasi secara maksimal.\n\nuntuk biro arsitektur, tampilan website merupakan kesan pertama sebelum calon klien memutuskan berdiskusi lebih jauh—kurasi galeri proyek yang proporsional, tipografi bersih, dan narasi setiap karya akan sangat meningkatkan bobot kredibilitas firma.\n\nkami dapat merancang ulang tampilan website resmi [nama biro] agar jauh lebih modern dan terstruktur dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi pada website [link website], kami menemukan ada beberapa peluang yang bisa dimaksimalkan, terutama dalam hal tampilan halaman utama dan penyajian karya yang masih terbilang cukup polos sehingga belum menampilkan secara penuh kemewahan serta karakter eksklusif dari [nama biro], ditambah belum adanya pengantar profil maupun penjelasan detail terkait layanan yang disediakan.\n\njadi kami memberikan solusi berupa merancang ulang tampilan website tersebut menjadi platform yang lebih modern dan terstruktur—tempat calon klien langsung disambut pengantar studio, melihat berbagai karya indah dari [nama biro] secara eksklusif, sekaligus memahami layanan yang disediakan dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_outdated_web",
     pipeline: "arsitektur",
     label: "Website Desain Terlihat Jadul",
-    body: `namun tata letak visual pada [link website] terlihat kurang selaras dengan standar estetika karya terbaru yang ditampilkan [nama biro]. kesenjangan antara kualitas desain di media sosial dengan tampilan website resmi sering kali membuat calon klien ragu menilai kapasitas studio saat ini.\n\ndengan memperbarui arsitektur tampilan dan sistem kurasi portofolio pada [link website], calon klien dapat meninjau setiap proyek dengan pengalaman visual yang setara dengan kualitas rancangan [nama biro].\n\nkami dapat merancang ulang website resmi tersebut dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi pada website [link website], tata letak visual dan struktur halamannya terlihat masih terlalu konvensional sehingga belum mencerminkan kualitas desain serta karakter eksklusif dari karya-karya terbaru [nama biro], ditambah belum tersedianya penyajian layanan yang terstruktur.\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk merancang ulang website resmi [nama biro] menjadi platform yang lebih modern, bersih, dan representatif—memuat pengantar profil studio, kurasi karya unggulan, serta penjelasan layanan secara lengkap dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_unresponsive_web",
     pipeline: "arsitektur",
     label: "Website Kurang Responsif di Layar HP",
-    body: `namun saat kami membuka [link website] melalui perangkat ponsel, tata letak gambar dan navigasinya masih kurang responsif. mengingat mayoritas calon klien menelusuri profil [nama biro] pertama kali lewat tautan instagram di ponsel, tampilan yang terpotong dapat menghambat mereka meninjau detail portofolio.\n\nkami dapat merapikan struktur tampilan agar setiap galeri proyek, profil firma, dan tombol konsultasi tampil proporsional serta ringan diakses baik dari layar ponsel maupun desktop.\n\npembenahan website resmi [nama biro] ini dapat kami selesaikan dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi pada website [link website], tata letak halaman dan penyajian galerinya masih kurang responsif saat diakses melalui layar ponsel—padahal sebagian besar calon klien menelusuri tautan profil [nama biro] pertama kali lewat perangkat seluler dari instagram.\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk merancang ulang tampilan [link website] menjadi platform yang modern, responsif di seluruh perangkat, dan terstruktur rapi mulai dari pengantar profil studio, kurasi karya [nama biro], hingga rincian layanan dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_error_web",
     pipeline: "arsitektur",
     label: "Website Error / Tidak Dapat Diakses",
-    body: `namun saat kami menelusuri tautan [link website] yang tercantum di profil, halaman tersebut sedang mengalami kendala teknis sehingga tidak dapat diakses sama sekali. ketika calon klien potensial hendak mengecek portofolio resmi dan menemukan halaman error, peluang konsultasi sering kali langsung berpindah ke biro lain.\n\nkami dapat membangun ulang website portofolio resmi [nama biro] dengan infrastruktur yang cepat, stabil, dan tersusun rapi untuk menampilkan seluruh karya unggulan serta profil studio.\n\npengerjaan website resmi baru ini dapat kami selesaikan dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    body: `namun setelah kami melakukan observasi pada tautan [link website], kami menemukan bahwa website tersebut sedang tidak dapat diakses sehingga calon klien yang hendak meninjau profil resmi mengalami kendala pada salah satu elemen paling krusial bagi biro arsitektur, yaitu tempat penyajian portofolio.\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk membangun ulang website baru yang menyesuaikan tema serta ciri khas dari [nama biro], menampilkan secara lengkap dan terstruktur berbagai karya terbaik serta layanan yang disediakan dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
   {
     id: "tpl_outdated_unresponsive_web",
     pipeline: "arsitektur",
-    label: "Website Usang & Kurang Responsif",
-    body: `namun saat kami meninjau [link website], tampilan visualnya terlihat kurang modern sekaligus belum responsif ketika dibuka melalui layar ponsel. hal tersebut membuat penyajian portofolio karya [nama biro] belum tampil optimal di hadapan calon klien yang mengakses dari perangkat seluler maupun komputer.\n\nkami dapat merancang ulang website resmi [nama biro] secara menyeluruh agar kurasi proyek, profil firma, dan alur konsultasi tampil bersih, cepat, dan berkelas di seluruh ukuran layar.\n\npembuatan ulang website resmi ini dapat kami selesaikan dalam 3-7 hari kerja dengan akses penuh seumur hidup—boleh saya tunjukkan contoh website demonya terlebih dahulu?`
+    label: "Website Usang / Linktree & Kredibilitas Firma",
+    body: `namun setelah kami melakukan observasi, kami menemukan beberapa peluang yang bisa dimaksimalkan, terutama dalam hal kepraktisan calon klien mengakses informasi karena masih terpecah ke beberapa panel linktree serta tampilan website [link website] yang masih konvensional sehingga belum memancarkan karakter karya eksklusif dari [nama biro] [rekam jejak].\n\nmaka dari itu, kami dari ZIGFT studio menawarkan solusi untuk menyatukan seluruh informasi penting ke dalam satu website resmi [nama biro] yang modern dan responsif—menampilkan pengantar profil studio, kurasi portofolio secara rapi, serta penjelasan layanan yang disediakan dalam waktu pengerjaan sekitar 3-7 hari kerja. boleh saya tunjukkan contoh website demonya?`
   },
 
   /* --- PIPELINE 2: VENDOR FURNITURE (VF) & WEDDING ORGANIZER (WO) KILAT --- */
@@ -125,10 +125,12 @@ function mergeTemplatesSafely(listA, listB) {
   const defaultIds = new Set(DEFAULT_TEMPLATES.map(d => d.id));
   const map = new Map();
 
+  /* Selalu muat 9 template Old Script Arsitektur + 8 template VF/WO terbaru */
   DEFAULT_TEMPLATES.forEach(def => {
     map.set(def.id, { ...def });
   });
 
+  /* Pertahankan template kustom tambahan buatanmu sendiri jika ada */
   [...(listA || []), ...(listB || [])].forEach(item => {
     if (item && item.id && !defaultIds.has(item.id)) {
       const pipe = item.pipeline || "arsitektur";
