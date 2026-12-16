@@ -76,7 +76,7 @@ function buildClosingCepatBubbles(data) {
 
   if (cond === "followup") {
     bubble2Title = "Bubble 2 — Follow-Up Singkat Kemarin + Link Demo";
-    bubble2 = `selamat ${timeWord} ${sapaanKhusus}, izin menyusulkan contoh tampilan website katalog yang sempat kami sampaikan kemarin agar lebih mudah ditinjau:\n\n${demoLink}\n\nkami biasa bantu buatkan website katalog terima beres dalam 24-48 jam dengan biaya Rp350.000 (sekali bayar, aktif selamanya). kira-kira model tampilan seperti ini sudah sesuai untuk ${biro}?`;
+    bubble2 = `selamat ${timeWord} ${sapaanKhusus}, izin menyusulkan contoh tampilan website katalog yang sempat kami sampaikan kemarin agar lebih mudah ditinjau:\n\n${demoLink}\n\nkami biasa bantu buatkan website katalog terima beres dalam 24-48 jam dengan biaya Rp800.000 (sekali bayar, aktif selamanya). kira-kira model tampilan seperti ini sudah sesuai untuk ${biro}?`;
   } else {
     let gapObservation = "tapi belum ada halaman katalog webnya";
     if (cond === "biolink") {
@@ -94,14 +94,14 @@ function buildClosingCepatBubbles(data) {
     }
   }
 
-  const bubble3 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa kembali secara singkat agar tautan contoh website yang kami kirimkan tadi tidak tertimbun chat masuk.\n\nkebetulan minggu ini masih tersedia 1 slot pengerjaan kilat 24-48 jam di biaya Rp350.000 (sekali bayar, aktif selamanya). agar tim ${biro} merasa aman di awal, kami bisa susunkan dulu draf tampilan awalnya—pembayaran DP 50% (Rp175.000) cukup dilakukan setelah draf awal kami kirimkan dan disetujui. apakah boleh kami bantu buatkan draf awalnya untuk ${biro}?`;
+  const bubble3 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa kembali secara singkat agar tautan contoh website yang kami kirimkan tadi tidak tertimbun chat masuk.\n\nkebetulan minggu ini masih tersedia 1 slot pengerjaan kilat 24-48 jam di biaya Rp800.000 (sekali bayar, aktif selamanya). agar tim ${biro} merasa aman di awal, kami bisa susunkan dulu draf tampilan awalnya—pembayaran DP 50% (Rp400.000) cukup dilakukan setelah draf awal kami kirimkan dan disetujui. apakah boleh kami bantu buatkan draf awalnya untuk ${biro}?`;
 
-  const bubble4 = `siap ${sapaanKhusus}, terima kasih atas kepercayaannya. langsung kami susunkan pratinjau draf awalnya menggunakan identitas dan beberapa contoh karya ${biro} dalam 24-48 jam ke depan.\n\nuntuk pengamanan jadwal pengerjaan hari ini, kami hanya membutuhkan 3 data awal berikut:\n1. logo ${biro} (jika ada)\n2. rincian layanan / daftar paket harga\n3. 6-10 foto hasil pengerjaan terbaik\n\npembayaran dapat dilakukan melalui transfer penuh Rp350.000 atau DP 50% (Rp175.000) setelah draf awal ditinjau. apakah bahan-bahannya sudah siap untuk kami susunkan hari ini?`;
+  const bubble4 = `siap ${sapaanKhusus}, terima kasih atas kepercayaannya. langsung kami susunkan pratinjau draf awalnya menggunakan identitas dan beberapa contoh karya ${biro} dalam 24-48 jam ke depan.\n\nuntuk pengamanan jadwal pengerjaan hari ini, kami hanya membutuhkan 3 data awal berikut:\n1. logo ${biro} (jika ada)\n2. rincian layanan / daftar paket harga\n3. 6-10 foto hasil pengerjaan terbaik\n\npembayaran dapat dilakukan melalui transfer penuh Rp800.000 atau DP 50% (Rp400.000) setelah draf awal ditinjau. apakah bahan-bahannya sudah siap untuk kami susunkan hari ini?`;
 
   return [
     { title: bubble1Title, text: bubble1, highlight: false, waNumber },
     { title: bubble2Title, text: bubble2, highlight: true, waNumber },
-    { title: "Bubble 3 — Sapuan Sore / Anti-Ghosting (Opsi Draf Awal / DP Rp175rb)", text: bubble3, highlight: true, waNumber },
+    { title: "Bubble 3 — Sapuan Sore / Anti-Ghosting (Opsi Draf Awal / DP Rp400rb)", text: bubble3, highlight: true, waNumber },
     { title: "Bubble 4 — Skrip Kunci Closing & Pengumpulan 3 Data Awal", text: bubble4, highlight: false, waNumber }
   ];
 }
@@ -135,14 +135,14 @@ function buildOutreachBubbles(data) {
     const rincianLabel = sub === "wo" ? "rincian paket layanan" : "rincian katalog layanan";
     const daftarLabel = sub === "wo" ? "daftar paket" : "daftar layanan";
 
-    const bubble3Vfwo = `baik bapak/ibu tim ${data.biro}, ini dia ${katalogHeading}\n\n${demoDisplay}\n\ndi dalamnya bapak/ibu bisa melihat gambaran bagaimana ${profilLabel}, galeri hasil kerja${detailLine}, ${rincianLabel}, hingga tombol konsultasi langsung ke WhatsApp tersusun rapi dalam satu halaman.\n\nnantinya seluruh tampilan, foto, dan ${daftarLabel} akan kami sesuaikan 100% dengan identitas ${data.biro} dalam waktu 24-48 jam (biaya terima beres Rp350.000, aktif selamanya). apakah tampilannya sudah sesuai dengan gambaran yang bapak/ibu butuhkan?`;
+    const bubble3Vfwo = `baik bapak/ibu tim ${data.biro}, ini dia ${katalogHeading}\n\n${demoDisplay}\n\ndi dalamnya bapak/ibu bisa melihat gambaran bagaimana ${profilLabel}, galeri hasil kerja${detailLine}, ${rincianLabel}, hingga tombol konsultasi langsung ke WhatsApp tersusun rapi dalam satu halaman.\n\nnantinya seluruh tampilan, foto, dan ${daftarLabel} akan kami sesuaikan 100% dengan identitas ${data.biro} dalam waktu 24-48 jam (biaya terima beres Rp800.000, aktif selamanya). apakah tampilannya sudah sesuai dengan gambaran yang bapak/ibu butuhkan?`;
 
     const bubble4Vfwo = `selamat ${data.time} bapak/ibu tim ${data.biro}, izin menyapa kembali secara singkat agar pesan kami kemarin tidak tertimbun chat masuk. terkait referensi website profil dan katalog paket yang kami sampaikan kemarin, apakah boleh kami kirimkan contoh tampilannya untuk bapak/ibu tinjau sebentar? terima kasih.`;
 
     return [
       { title: "Bubble 1 — Pembuka (Ketuk Pintu)", text: bubble1, waNumber },
       { title: `Bubble 2 — Penawaran Singkat (${tplObj ? tplObj.label : "VF/WO"})`, text: bubble2Vfwo, waNumber },
-      { title: "Bubble 3 — Kirim Website Demo & Paket Rp350rb", text: bubble3Vfwo, waNumber },
+      { title: "Bubble 3 — Kirim Website Demo & Paket Rp800rb", text: bubble3Vfwo, waNumber },
       { title: "Bubble 4 — Follow Up Singkat (H+1)", text: bubble4Vfwo, waNumber }
     ];
   }
