@@ -88,9 +88,9 @@ function buildClosingCepatBubbles(data) {
     }
 
     if (cat === "wo") {
-      bubble2 = `terima kasih responsnya ${sapaanKhusus}. saya idris dari ZIGFT studio, tadi sempat lihat IG ${biro} portofolionya bagus ${gapObservation} sehingga admin masih harus kirim foto dan pricelist satu per satu ke calon pengantin.\n\nkami biasa bantu buatkan website katalog terima beres dalam 24-48 jam dengan biaya Rp350.000 (sekali bayar, aktif selamanya). contoh tampilannya seperti ini:\n${demoLink}\n\nkira-kira model tampilan seperti ini sudah sesuai untuk ${biro}?`;
+      bubble2 = `terima kasih responsnya ${sapaanKhusus}. saya idris dari ZIGFT studio, tadi sempat lihat IG ${biro} portofolionya bagus ${gapObservation} sehingga admin masih harus kirim foto dan pricelist satu per satu ke calon pengantin.\n\nkami biasa bantu buatkan website katalog terima beres dalam 24-48 jam dengan biaya Rp800.000 (sekali bayar, aktif selamanya). contoh tampilannya seperti ini:\n${demoLink}\n\nkira-kira model tampilan seperti ini sudah sesuai untuk ${biro}?`;
     } else {
-      bubble2 = `terima kasih responsnya ${sapaanKhusus}. saya idris dari ZIGFT studio, tadi sempat lihat IG ${biro} karyanya rapi ${gapObservation} sehingga admin masih harus kirim foto satu per satu ke penanya baru.\n\nkami biasa bantu buatkan website katalog terima beres dalam 24-48 jam dengan biaya Rp350.000 (sekali bayar, aktif selamanya). contoh tampilannya seperti ini:\n${demoLink}\n\nkira-kira model tampilan seperti ini sudah sesuai untuk ${biro}?`;
+      bubble2 = `terima kasih responsnya ${sapaanKhusus}. saya idris dari ZIGFT studio, tadi sempat lihat IG ${biro} karyanya rapi ${gapObservation} sehingga admin masih harus kirim foto satu per satu ke penanya baru.\n\nkami biasa bantu buatkan website katalog terima beres dalam 24-48 jam dengan biaya Rp800.000 (sekali bayar, aktif selamanya). contoh tampilannya seperti ini:\n${demoLink}\n\nkira-kira model tampilan seperti ini sudah sesuai untuk ${biro}?`;
     }
   }
 
