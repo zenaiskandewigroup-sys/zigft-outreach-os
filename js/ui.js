@@ -1,5 +1,5 @@
 /* =========================================================================
-   ZIGFT OUTREACH OS — UI RENDERING, BUBBLE CHECKMARK TRACKER, & NAVIGATION
+   ZIGFT OUTREACH OS — UI RENDERING, BUBBLE TRACKER, BACKUP PANEL & NAVIGATION
    ========================================================================= */
 function escapeHtml(str) {
   return String(str)
@@ -55,6 +55,129 @@ function switchView(viewName) {
   const activeBtn = document.querySelector(`.drawer-item[data-view="${viewName}"]`);
   if (activeBtn) activeBtn.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchSettingsTab(tabName) {
+  state.settingsTab = tabName === "backup" ? "backup" : "storage";
+  const isBackup = state.settingsTab === "backup";
+
+  const tabStorage = document.getElementById("settings-tab-storage");
+  const tabBackup = document.getElementById("settings-tab-backup");
+  const panelStorage = document.getElementById("settings-panel-storage");
+  const panelBackup = document.getElementById("settings-panel-backup");
+
+  if (tabStorage) tabStorage.classList.toggle("active", !isBackup);
+  if (tabBackup) tabBackup.classList.toggle("active", isBackup);
+  if (panelStorage) panelStorage.style.display = isBackup ? "none" : "block";
+  if (panelBackup) panelBackup.style.display = isBackup ? "block" : "none";
+
+  document.querySelectorAll(".drawer-item").forEach(el => el.classList.remove("active"));
+  const navKey = isBackup ? "database-backup" : "settings";
+  const activeBtn = document.querySelector(`.drawer-item[data-view="${navKey}"]`);
+  if (activeBtn) activeBtn.classList.add("active");
+
+  if (isBackup) renderDatabaseBackupView();
+}
+
+function openSettingsStorage() {
+  switchView("settings");
+  switchSettingsTab("storage");
+}
+
+function openDatabaseBackup() {
+  switchView("settings");
+  switchSettingsTab("backup");
+}
+
+function dismissArchiveBanner() {
+  state.archiveMeta.bannerDismissedFor = state.archiveMeta.lastArchivedCycle;
+  saveArchiveStateLocal();
+  renderArchiveBanner();
+  const sb = getSupabaseConfig();
+  if (state.storageMode === "supabase" && sb.url && sb.key) {
+    persistState();
+  }
+}
+
+function renderArchiveBanner() {
+  const banner = document.getElementById("archive-notice-banner");
+  const textEl = document.getElementById("archive-notice-text");
+  if (!banner || !textEl) return;
+
+  const meta = state.archiveMeta || {};
+  const shouldShow = Boolean(
+    meta.lastArchivedCycle &&
+    meta.lastArchivedCount > 0 &&
+    meta.bannerDismissedFor !== meta.lastArchivedCycle
+  );
+
+  if (!shouldShow) {
+    banner.style.display = "none";
+    return;
+  }
+
+  textEl.innerHTML = `<strong>Auto-Archive Tanggal 24:</strong> ${meta.lastArchivedCount} prospek periode sebelumnya sudah diarsipkan ke <strong>Database Backup</strong> dan semua kategori di-reset ke 0 (${escapeHtml(meta.lastArchivedAt || "")}).`;
+  banner.style.display = "flex";
+}
+
+function renderDatabaseBackupView() {
+  const cycle = getCycleInfo(Date.now());
+  const activeRangeEl = document.getElementById("backup-active-range");
+  const activeCountEl = document.getElementById("backup-active-count");
+  const nextDateEl = document.getElementById("backup-next-date");
+  const countdownEl = document.getElementById("backup-countdown-pill");
+  const totalArchEl = document.getElementById("backup-total-archives");
+  const listEl = document.getElementById("archive-backup-list");
+
+  if (activeRangeEl) activeRangeEl.textContent = cycle.activeRangeLabel;
+  if (activeCountEl) activeCountEl.textContent = `${state.history.length} prospek aktif`;
+  if (nextDateEl) nextDateEl.textContent = cycle.nextDateLabel;
+  if (countdownEl) {
+    countdownEl.textContent = cycle.daysUntilNext === 0
+      ? "Hari Reset (< 24 jam)"
+      : `${cycle.daysUntilNext} hari lagi`;
+  }
+
+  const totalArchivedItems = (state.archives || []).reduce((sum, a) => sum + (a.count || 0), 0);
+  if (totalArchEl) {
+    totalArchEl.textContent = `${state.archives.length} arsip tersimpan (${totalArchivedItems} prospek)`;
+  }
+
+  if (!listEl) return;
+  if (!state.archives || state.archives.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">Belum ada arsip bulanan tersimpan. Saat tanggal <strong>24</strong> berikutnya tiba (atau kamu klik <strong>Arsipkan &amp; Reset Sekarang</strong>), seluruh riwayat aktif akan otomatis dipindahkan ke sini dan siap di-download dalam format <strong>.json</strong> maupun <strong>.csv</strong>.</div>`;
+    return;
+  }
+
+  const catOrder = ["arsitektur", "interior", "kontraktor", "developer", "wo", "vf"];
+  listEl.innerHTML = state.archives.map(arch => {
+    const isAuto = arch.type === "auto";
+    const bd = arch.breakdown || {};
+    const chips = catOrder
+      .filter(k => (bd[k] || 0) > 0)
+      .map(k => `<span class="archive-cat-chip">${escapeHtml(CATEGORY_META[k].shortTitle)}: <strong>${bd[k]}</strong></span>`)
+      .join("");
+
+    return `
+      <div class="history-card">
+        <div class="hc-top">
+          <div class="hc-studio">${escapeHtml(arch.label)}</div>
+          <div class="hc-badges-wrap">
+            <span class="hc-badge ${isAuto ? "vfwo" : "hot"}">${isAuto ? "AUTO TGL 24" : "MANUAL"}</span>
+            <span class="hc-badge">${arch.count} prospek</span>
+          </div>
+        </div>
+        <div class="hc-meta">Diarsipkan pada ${escapeHtml(arch.archivedAt || "-")} WIB</div>
+        ${chips ? `<div class="archive-cat-chips">${chips}</div>` : ""}
+        <div class="hc-actions">
+          <button type="button" class="btn-primary" style="padding: 8px 14px; font-size: 12px;" onclick="downloadArchiveJSON('${escapeHtml(arch.id)}')">⬇ JSON</button>
+          <button type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 12px;" onclick="downloadArchiveCSV('${escapeHtml(arch.id)}')">⬇ CSV</button>
+          <button type="button" class="btn-secondary" style="padding: 8px 13px; font-size: 12px;" onclick="restoreArchiveToActive('${escapeHtml(arch.id)}')">↺ Restore</button>
+          <button type="button" class="btn-secondary btn-danger" style="padding: 8px 13px; font-size: 12px;" onclick="deleteArchive('${escapeHtml(arch.id)}')">Hapus</button>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function openCategoryHistory(catKey) {
@@ -226,12 +349,14 @@ function generateClosingCepatChat() {
     return;
   }
 
+  const nowMs = Date.now();
   const waNumber = normalizeWaNumber(rawWa);
   const igUrl = normalizeIgUrl(rawIg);
   const condLabel = getCcConditionLabel(state.ccCondition);
 
   const entry = {
-    id: "chat_" + Date.now(),
+    id: "chat_" + nowMs,
+    createdAtMs: nowMs,
     pipeline: "closing-cepat",
     category: state.ccCategory,
     ccCategory: state.ccCategory,
@@ -243,7 +368,7 @@ function generateClosingCepatChat() {
     time: state.ccTime,
     studyCaseLabel: condLabel,
     sentBubbles: {},
-    createdAt: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+    createdAt: new Date(nowMs).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
   };
 
   state.history.unshift(entry);
@@ -308,12 +433,14 @@ function generateAndSaveChat() {
     return;
   }
 
+  const nowMs = Date.now();
   const matchingTemplates = state.templates.filter(t => (t.pipeline || "arsitektur") === state.activePipeline);
   const tplObj = state.templates.find(t => t.id === state.selectedTemplateId) || matchingTemplates[0];
   const assignedCategory = isVfwo ? state.vfwoSubtype : state.arsitekturSubtype;
 
   const entry = {
-    id: "chat_" + Date.now(),
+    id: "chat_" + nowMs,
+    createdAtMs: nowMs,
     pipeline: state.activePipeline,
     category: assignedCategory,
     arsitekturSubtype: state.arsitekturSubtype,
@@ -330,7 +457,7 @@ function generateAndSaveChat() {
     vfwoDetail,
     vfwoDemo,
     sentBubbles: {},
-    createdAt: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+    createdAt: new Date(nowMs).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
   };
 
   state.history.unshift(entry);
@@ -548,6 +675,9 @@ function updateOverviewAndMenuCounts() {
   document.getElementById("stat-total-chats").textContent = state.history.length;
   document.getElementById("stat-total-templates").textContent = state.templates.length;
 
+  const navArch = document.getElementById("nav-count-archives");
+  if (navArch) navArch.textContent = (state.archives || []).length;
+
   ["arsitektur", "interior", "kontraktor", "developer", "wo", "vf"].forEach(catKey => {
     const items = state.history.filter(item => getItemCategory(item) === catKey);
     const waReadyCount = items.filter(item => Boolean(normalizeWaNumber(item.waNumber))).length;
@@ -605,7 +735,7 @@ function renderCategoryHistoryList() {
   });
 
   if (filteredHistory.length === 0) {
-    list.innerHTML = `<div class="empty-state">Belum ada riwayat chat pada kategori <strong>${escapeHtml(meta.shortTitle)}</strong>. Klik tombol <strong>+ Tambah Target</strong> di kanan atas untuk membuat dan menyimpan draf baru.</div>`;
+    list.innerHTML = `<div class="empty-state">Belum ada riwayat chat pada kategori <strong>${escapeHtml(meta.shortTitle)}</strong> di siklus aktif ini. Klik tombol <strong>+ Tambah Target</strong> di kanan atas untuk membuat draf baru.</div>`;
     return;
   }
 
@@ -613,10 +743,7 @@ function renderCategoryHistoryList() {
     const pipe = item.pipeline || "arsitektur";
     const isClosingCepat = pipe === "closing-cepat";
     const isVfwo = pipe === "vfwo";
-    const itemCat = getItemCategory(item);
-    const totalBubbles = pipe === "arsitektur"
-      ? 5
-      : (isClosingCepat && ["arsitektur", "kontraktor", "developer"].includes(itemCat) ? 5 : 4);
+    const totalBubbles = getItemTotalBubbles(item);
     const waClean = normalizeWaNumber(item.waNumber || "");
     const igHref = normalizeIgUrl(item.igUrl || "");
     const igLabel = formatIgHandle(item.igUrl || "");
@@ -903,8 +1030,10 @@ function renderTemplateList() {
 
 function renderAll() {
   updateOverviewAndMenuCounts();
+  renderArchiveBanner();
   renderCategoryHistoryList();
   renderStudyCaseChoices();
   renderTemplateList();
   renderDemoLinksManager();
+  renderDatabaseBackupView();
 }
