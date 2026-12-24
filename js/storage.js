@@ -36,9 +36,7 @@ function getItemCategory(item) {
   }
   const pipe = item.pipeline || "arsitektur";
   if (pipe === "closing-cepat") {
-    if (item.ccCategory === "wo") return "wo";
-    if (item.ccCategory === "interior") return "interior";
-    if (item.ccCategory === "arsitektur") return "arsitektur";
+    if (item.ccCategory && CATEGORY_META[item.ccCategory]) return item.ccCategory;
     return "vf";
   }
   if (pipe === "vfwo") {
@@ -46,7 +44,45 @@ function getItemCategory(item) {
     if (item.vfwoSubtype === "interior") return "interior";
     return "wo";
   }
-  return item.arsitekturSubtype === "interior" ? "interior" : "arsitektur";
+  if (item.arsitekturSubtype && CATEGORY_META[item.arsitekturSubtype]) {
+    return item.arsitekturSubtype;
+  }
+  return "arsitektur";
+}
+
+function getDemoLinksMap() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.DEMO_LINKS);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return {
+      ...DEFAULT_DEMOS,
+      ...parsed
+    };
+  } catch (e) {
+    return { ...DEFAULT_DEMOS };
+  }
+}
+
+function getDemoLink(cat) {
+  const map = getDemoLinksMap();
+  if (cat === "wo" && !localStorage.getItem(STORAGE_KEYS.DEMO_LINKS)) {
+    const legacyWo = localStorage.getItem(STORAGE_KEYS.WO_DEMO);
+    if (legacyWo && legacyWo.trim()) return legacyWo.trim();
+  }
+  if (cat === "vf" && !localStorage.getItem(STORAGE_KEYS.DEMO_LINKS)) {
+    const legacyVf = localStorage.getItem(STORAGE_KEYS.VF_DEMO);
+    if (legacyVf && legacyVf.trim()) return legacyVf.trim();
+  }
+  return (map[cat] || "").trim();
+}
+
+function saveDemoLink(cat, url) {
+  const clean = (url || "").trim();
+  const map = getDemoLinksMap();
+  map[cat] = clean;
+  localStorage.setItem(STORAGE_KEYS.DEMO_LINKS, JSON.stringify(map));
+  if (cat === "wo") localStorage.setItem(STORAGE_KEYS.WO_DEMO, clean);
+  if (cat === "vf") localStorage.setItem(STORAGE_KEYS.VF_DEMO, clean);
 }
 
 function getSupabaseConfig() {
@@ -59,15 +95,11 @@ function saveStorageMeta(mode, url, key) {
 }
 
 function getSavedDemoBySubtype(subtype) {
-  if (subtype === "wo") {
-    return (localStorage.getItem(STORAGE_KEYS.WO_DEMO) || DEFAULT_DEMOS.wo).trim();
-  }
-  return (localStorage.getItem(STORAGE_KEYS.VF_DEMO) || DEFAULT_DEMOS.vf).trim();
+  return getDemoLink(subtype);
 }
 
 function saveVfwoDemoUrl(val) {
-  const key = state.vfwoSubtype === "wo" ? STORAGE_KEYS.WO_DEMO : STORAGE_KEYS.VF_DEMO;
-  localStorage.setItem(key, (val || "").trim());
+  saveDemoLink(state.vfwoSubtype, val);
 }
 
 function updateStorageIndicators(label, colorHex) {
