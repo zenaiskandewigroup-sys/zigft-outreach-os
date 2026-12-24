@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#181818" />
+  <meta name="theme-color" content="#111214" />
   <title>ZIGFT Outreach — Agency OS</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
@@ -110,7 +110,7 @@
         <button type="button" class="drawer-item" data-view="create-arsitektur" onclick="openPipelineCreator('arsitektur')">
           <div class="drawer-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
-            <span>Arsitektur / Kontraktor / Dev (6 Bubble)</span>
+            <span>Arsitektur / Kontraktor / Dev (5 Bubble)</span>
           </div>
         </button>
 
@@ -122,7 +122,7 @@
           <span class="drawer-pill-fast">KILAT</span>
         </button>
 
-        <div class="drawer-section-tag">Sistem & Database</div>
+        <div class="drawer-section-tag">Sistem &amp; Database</div>
 
         <button type="button" class="drawer-item" data-view="demos" onclick="switchView('demos')">
           <div class="drawer-item-left">
@@ -138,17 +138,25 @@
           </div>
         </button>
 
-        <button type="button" class="drawer-item" data-view="settings" onclick="switchView('settings')">
+        <button type="button" class="drawer-item" data-view="database-backup" onclick="openDatabaseBackup()">
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+            <span>Database Backup</span>
+          </div>
+          <span class="drawer-pill-count" id="nav-count-archives">0</span>
+        </button>
+
+        <button type="button" class="drawer-item" data-view="settings" onclick="openSettingsStorage()">
           <div class="drawer-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Settings & Storage</span>
+            <span>Settings &amp; Storage</span>
           </div>
         </button>
       </nav>
     </div>
 
     <div class="drawer-footer">
-      <div class="storage-pill-indicator" onclick="switchView('settings')">
+      <div class="storage-pill-indicator" onclick="openSettingsStorage()">
         <div class="storage-dot-wrap">
           <span class="sync-dot" id="drawer-sync-dot"></span>
           <span id="drawer-storage-label">Local Storage</span>
@@ -162,7 +170,7 @@
   <div id="history-overlay" onclick="handleOverlayBackdrop(event)">
     <div class="overlay-sheet">
       <div class="overlay-sticky-header">
-        <button type="button" class="btn-secondary" style="padding: 8px 12px;" onclick="closeHistoryDetail()">
+        <button type="button" class="btn-secondary" style="padding: 8px 14px;" onclick="closeHistoryDetail()">
           ← Kembali
         </button>
         <div class="overlay-title-wrap" style="text-align: right;">
@@ -198,26 +206,39 @@
         </svg>
       </button>
 
+      <div class="top-brand-center">
+        <span class="top-brand-name">ZIGFT STUDIO</span>
+        <span class="top-brand-sub">AGENCY OS</span>
+      </div>
+
       <button type="button" class="top-logo-btn" id="header-logo-container" onclick="switchView('overview')" title="Overview"></button>
     </header>
 
     <!-- ================= VIEW 1: OVERVIEW DASHBOARD ================= -->
     <section id="view-overview" class="view-panel active">
+      <div id="archive-notice-banner" class="archive-banner" style="display:none;">
+        <div class="archive-banner-text" id="archive-notice-text"></div>
+        <div class="archive-banner-actions">
+          <button type="button" class="btn-primary" style="padding: 8px 13px; font-size: 12px;" onclick="openDatabaseBackup()">Buka Backup ›</button>
+          <button type="button" class="btn-secondary" style="padding: 8px 11px; font-size: 12px;" onclick="dismissArchiveBanner()" aria-label="Tutup pemberitahuan">✕</button>
+        </div>
+      </div>
+
       <div class="hero-section">
         <div>
           <div class="date-kicker" id="live-date-kicker">TODAY</div>
-          <h1 class="hero-title">Your pipeline starts here.</h1>
-          <p class="hero-sub">Kelola seluruh draf cold outreach ZIGFT Studio (Arsitektur, Kontraktor, Developer 6 Bubble, Closing Cepat, & VF/WO).</p>
+          <h1 class="hero-title">Your pipeline <span class="hero-accent">starts here.</span></h1>
+          <p class="hero-sub">Kelola seluruh draf cold outreach ZIGFT Studio — Arsitektur, Kontraktor, Developer Rumah (5 Bubble), Closing Cepat, &amp; VF/WO.</p>
         </div>
         <div class="hero-btn-row">
           <button class="btn-primary" onclick="openPipelineCreator('arsitektur')">
-            <span>🏛️ + High-Ticket (6 Bubble)</span>
+            <span>+ High-Ticket (5 Bubble)</span>
           </button>
           <button class="btn-hot" onclick="switchView('closing-cepat')">
-            <span>🔥 Closing Cepat</span>
+            <span>Closing Cepat</span>
           </button>
           <button class="btn-secondary" onclick="openPipelineCreator('vfwo')">
-            <span>⚡ + VF / WO</span>
+            <span>+ VF / WO</span>
           </button>
         </div>
       </div>
@@ -229,7 +250,7 @@
             <span>✓</span>
           </div>
           <div class="metric-value" id="stat-total-chats">0</div>
-          <div class="metric-foot">Total prospek diarsipkan</div>
+          <div class="metric-foot">Prospek siklus aktif saat ini</div>
         </div>
         <div class="metric-card">
           <div class="metric-header">
@@ -243,7 +264,7 @@
 
       <div class="section-head">
         <span class="section-title">Riwayat Chat per Kategori</span>
-        <button class="btn-secondary" style="font-size: 12px; padding: 6px 10px;" onclick="switchView('closing-cepat')">🔥 Closing Cepat</button>
+        <button class="btn-secondary" style="font-size: 11.5px; padding: 6px 12px;" onclick="switchView('demos')">Link Demo ↗</button>
       </div>
 
       <div class="category-cards-grid">
@@ -254,7 +275,7 @@
               <span class="cnc-arrow">›</span>
             </div>
             <div class="cnc-title">Biro Arsitek</div>
-            <div class="cnc-sub">Studio & Konsultan Arsitektur (6 Bubble)</div>
+            <div class="cnc-sub">Studio &amp; Konsultan Arsitektur (5 Bubble)</div>
           </div>
           <div class="cnc-foot">
             <span id="card-count-arsitektur">0 chat</span>
@@ -269,7 +290,7 @@
               <span class="cnc-arrow">›</span>
             </div>
             <div class="cnc-title">Design Interior</div>
-            <div class="cnc-sub">Kontraktor & Studio Interior</div>
+            <div class="cnc-sub">Kontraktor &amp; Studio Interior</div>
           </div>
           <div class="cnc-foot">
             <span id="card-count-interior">0 chat</span>
@@ -284,7 +305,7 @@
               <span class="cnc-arrow">›</span>
             </div>
             <div class="cnc-title">Kontraktor</div>
-            <div class="cnc-sub">Kontraktor & Jasa Bangun (6 Bubble)</div>
+            <div class="cnc-sub">Kontraktor &amp; Jasa Bangun (5 Bubble)</div>
           </div>
           <div class="cnc-foot">
             <span id="card-count-kontraktor">0 chat</span>
@@ -299,7 +320,7 @@
               <span class="cnc-arrow">›</span>
             </div>
             <div class="cnc-title">Developer Rumah</div>
-            <div class="cnc-sub">Pengembang Perumahan (6 Bubble)</div>
+            <div class="cnc-sub">Pengembang Perumahan (5 Bubble)</div>
           </div>
           <div class="cnc-foot">
             <span id="card-count-developer">0 chat</span>
@@ -314,7 +335,7 @@
               <span class="cnc-arrow">›</span>
             </div>
             <div class="cnc-title">WO</div>
-            <div class="cnc-sub">Wedding Organizer & Dekorasi</div>
+            <div class="cnc-sub">Wedding Organizer &amp; Dekorasi</div>
           </div>
           <div class="cnc-foot">
             <span id="card-count-wo">0 chat</span>
@@ -329,7 +350,7 @@
               <span class="cnc-arrow">›</span>
             </div>
             <div class="cnc-title">VF</div>
-            <div class="cnc-sub">Vendor Furniture & Kitchen Set</div>
+            <div class="cnc-sub">Vendor Furniture &amp; Kitchen Set</div>
           </div>
           <div class="cnc-foot">
             <span id="card-count-vf">0 chat</span>
@@ -355,28 +376,28 @@
 
       <div class="filter-pills" id="cat-pipeline-pills">
         <button type="button" class="filter-pill active" data-filter="all" onclick="setCategoryPipeFilter('all', this)">Semua Pipeline</button>
-        <button type="button" class="filter-pill" data-filter="arsitektur" onclick="setCategoryPipeFilter('arsitektur', this)">🏛️ High-Ticket (6 Bubble)</button>
-        <button type="button" class="filter-pill" data-filter="closing-cepat" onclick="setCategoryPipeFilter('closing-cepat', this)">🔥 Closing Cepat</button>
+        <button type="button" class="filter-pill" data-filter="arsitektur" onclick="setCategoryPipeFilter('arsitektur', this)">High-Ticket (5 Bubble)</button>
+        <button type="button" class="filter-pill" data-filter="closing-cepat" onclick="setCategoryPipeFilter('closing-cepat', this)">Closing Cepat</button>
         <button type="button" class="filter-pill" data-filter="vfwo" onclick="setCategoryPipeFilter('vfwo', this)">VF / WO Kilat</button>
       </div>
 
       <div id="category-history-list" class="history-list"></div>
     </section>
 
-    <!-- ================= VIEW NEW: CLOSING CEPAT ================= -->
+    <!-- ================= VIEW: CLOSING CEPAT ================= -->
     <section id="view-closing-cepat" class="view-panel">
       <div class="hero-section">
         <div>
-          <div class="date-kicker" style="color: var(--accent-hot);">SPRINT TARGET • CLOSING CEPAT</div>
-          <h1 class="hero-title">Closing Cepat</h1>
-          <p class="hero-sub">Simpan nomor WA & IG target, lalu kirim skrip langsung ke WhatsApp dengan pelacak bubble otomatis.</p>
+          <div class="date-kicker" style="color: var(--accent-hot); background: var(--accent-hot-bg); border-color: var(--accent-hot-border);">SPRINT TARGET • CLOSING CEPAT</div>
+          <h1 class="hero-title">Closing <span style="color: var(--accent-hot);">Cepat</span></h1>
+          <p class="hero-sub">Simpan nomor WA &amp; IG target, lalu kirim skrip langsung ke WhatsApp dengan pelacak bubble otomatis.</p>
         </div>
       </div>
 
       <div class="sprint-callout">
         <strong>Aturan Eksekusi Closing Cepat:</strong><br/>
-        1. <strong>Isi Nomor WhatsApp & Username IG</strong> agar tombol <strong>💬 Kirim WA</strong> & <strong>📸 Lihat IG</strong> aktif langsung.<br/>
-        2. <strong>Otomatis Tercentang:</strong> Setiap klik <strong>💬 Kirim WA</strong> atau <strong>Copy Text</strong> akan menandai bubble terkait sebagai terkirim di Riwayat Chat.<br/>
+        1. <strong>Isi Nomor WhatsApp &amp; Username IG</strong> agar tombol <strong>Kirim WA</strong> &amp; <strong>Lihat IG</strong> aktif langsung.<br/>
+        2. <strong>Otomatis Tercentang:</strong> Setiap klik <strong>Kirim WA</strong> atau <strong>Copy Text</strong> akan menandai bubble terkait sebagai terkirim di Riwayat Chat.<br/>
         3. <strong>Tautan IG hanya untuk tombol inspeksi internal</strong> (tidak ikut terkirim ke chat WhatsApp prospek).
       </div>
 
@@ -402,13 +423,13 @@
           <div class="form-group">
             <label class="form-label" for="cc-input-wa">Nomor WhatsApp Target</label>
             <input type="tel" id="cc-input-wa" class="form-input" placeholder="Contoh: 081234567890" />
-            <div class="form-hint">Otomatis diformat ke 62... untuk tombol <strong>💬 Kirim WA</strong>.</div>
+            <div class="form-hint">Otomatis diformat ke 62... untuk tombol <strong>Kirim WA</strong>.</div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="cc-input-ig">Username / Link IG Target</label>
             <input type="text" id="cc-input-ig" class="form-input" placeholder="Contoh: @anekainterior" />
-            <div class="form-hint">Mengaktifkan tombol <strong>📸 Lihat IG</strong> di kartu riwayat.</div>
+            <div class="form-hint">Mengaktifkan tombol <strong>Lihat IG</strong> di kartu riwayat.</div>
           </div>
         </div>
 
@@ -438,7 +459,7 @@
         </div>
 
         <button type="button" class="btn-hot" style="width: 100%; padding: 14px;" onclick="generateClosingCepatChat()">
-          🔥 Render Bubble Closing Cepat & Simpan
+          Render Bubble Closing Cepat &amp; Simpan
         </button>
       </div>
 
@@ -451,13 +472,13 @@
       </div>
     </section>
 
-    <!-- ================= VIEW 2: CREATE CHAT FORM (DUAL PIPELINE STANDAR) ================= -->
+    <!-- ================= VIEW: CREATE CHAT FORM (DUAL PIPELINE STANDAR) ================= -->
     <section id="view-create" class="view-panel">
       <div class="hero-section">
         <div>
           <div class="date-kicker" id="create-kicker">OUTREACH GENERATOR</div>
-          <h1 class="hero-title" id="create-heading">Arsitektur Pipeline</h1>
-          <p class="hero-sub" id="create-sub">Render lengkap 6 Bubble High-Ticket (Bubble 2 Apresiasi + Bubble 3 Study Case + Demo + Pricelist + Follow Up).</p>
+          <h1 class="hero-title" id="create-heading">High-Ticket Pipeline</h1>
+          <p class="hero-sub" id="create-sub">Render lengkap 5 Bubble soft non-sales (Sapaan, Observasi+Solusi+Transisi, Demo+Tanya, Harga Resmi, Follow Up).</p>
         </div>
       </div>
 
@@ -467,7 +488,7 @@
             <span>Arsitektur / Kontraktor / Dev</span>
             <span>🏛️</span>
           </div>
-          <div class="pt-sub">6 Bubble Lengkap • 3–7 Hari</div>
+          <div class="pt-sub">5 Bubble Soft • 3–7 Hari</div>
         </button>
 
         <button type="button" class="pipeline-tab" id="tab-pipe-vfwo" onclick="setActivePipeline('vfwo')">
@@ -500,21 +521,21 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" id="label-target-name" for="input-biro">Nama Biro Arsitektur / Kontraktor / Developer</label>
-          <input type="text" id="input-biro" class="form-input" placeholder="Contoh: Natabumi Studio" />
+          <label class="form-label" id="label-target-name" for="input-biro">Nama Biro Arsitektur / Interior / Kontraktor / Developer</label>
+          <input type="text" id="input-biro" class="form-input" placeholder="Contoh: Natabumi Studio / PT Putra Bangun Indah" />
         </div>
 
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label" for="input-wa">Nomor WhatsApp Target</label>
             <input type="tel" id="input-wa" class="form-input" placeholder="Contoh: 081234567890" />
-            <div class="form-hint">Mengaktifkan tombol <strong>💬 Kirim WA</strong> & centang otomatis.</div>
+            <div class="form-hint">Mengaktifkan tombol <strong>Kirim WA</strong> &amp; centang otomatis.</div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="input-ig">Username / Link IG Target</label>
             <input type="text" id="input-ig" class="form-input" placeholder="Contoh: @natabumistudio" />
-            <div class="form-hint">Mengaktifkan tombol <strong>📸 Lihat IG</strong> di riwayat.</div>
+            <div class="form-hint">Mengaktifkan tombol <strong>Lihat IG</strong> di riwayat.</div>
           </div>
         </div>
 
@@ -528,12 +549,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" id="label-study-case">Study Case (Teks Bubble 3 "namun...")</label>
+          <label class="form-label" id="label-study-case">Study Case (Diagnosa &amp; Solusi Bubble 2)</label>
           <div class="choice-grid" id="studycase-choice-grid"></div>
         </div>
 
         <div class="form-group" id="website-link-group">
-          <label class="form-label" id="label-website" for="input-website">Link Website / Domain Biro (Jika Ada)</label>
+          <label class="form-label" id="label-website" for="input-website">Link Website / Domain Target (Jika Ada)</label>
           <input type="text" id="input-website" class="form-input" placeholder="Contoh: natabumistudio.com" />
         </div>
 
@@ -561,27 +582,27 @@
           </div>
         </div>
 
-        <button type="button" class="btn-primary" id="btn-generate-standard" style="width: 100%; padding: 13px;" onclick="generateAndSaveChat()">
-          Create Chat & Render 6 Bubbles
+        <button type="button" class="btn-primary" id="btn-generate-standard" style="width: 100%; padding: 14px;" onclick="generateAndSaveChat()">
+          Create Chat &amp; Render 5 Bubbles
         </button>
       </div>
 
       <div id="generated-output-wrapper" style="display:none;">
         <div class="section-head">
-          <span class="section-title" id="generated-output-title">Hasil Render Chat (6 Bubble Lengkap)</span>
+          <span class="section-title" id="generated-output-title">Hasil Render Chat (5 Bubble Lengkap)</span>
           <span class="hc-badge" id="rendered-label-badge">Tersimpan</span>
         </div>
         <div id="generated-bubbles-output" class="bubbles-container"></div>
       </div>
     </section>
 
-    <!-- ================= VIEW 3: TAMBAH & KELOLA TEMPLATE ================= -->
+    <!-- ================= VIEW: TAMBAH & KELOLA TEMPLATE ================= -->
     <section id="view-templates" class="view-panel">
       <div class="hero-section">
         <div>
           <div class="date-kicker">TEMPLATE DATABASE</div>
-          <h1 class="hero-title">Tambah Template</h1>
-          <p class="hero-sub">Simpan studi kasus baru (Bubble 3 "namun..." untuk Arsitektur/Kontraktor/Dev, atau Bubble 2 untuk VF/WO).</p>
+          <h1 class="hero-title">Tambah <span class="hero-accent">Template</span></h1>
+          <p class="hero-sub">Simpan studi kasus baru (Diagnosa &amp; Solusi Bubble 2 untuk High-Ticket, atau Bubble 2 untuk VF/WO).</p>
         </div>
       </div>
 
@@ -591,7 +612,7 @@
         <div class="form-group">
           <label class="form-label">Pipeline Tujuan Template</label>
           <div class="choice-grid" id="tpl-pipeline-grid">
-            <button type="button" class="choice-btn selected" data-value="arsitektur" onclick="selectTplPipeline('arsitektur', this)">Arsitektur / Kontraktor / Dev (Bubble 3 "namun...")</button>
+            <button type="button" class="choice-btn selected" data-value="arsitektur" onclick="selectTplPipeline('arsitektur', this)">Arsitektur / Kontraktor / Dev (Bubble 2)</button>
             <button type="button" class="choice-btn" data-value="vfwo" onclick="selectTplPipeline('vfwo', this)">VF / WO Kilat (Bubble 2)</button>
           </div>
         </div>
@@ -602,15 +623,16 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="tpl-body">Teks Template (Arsitektur diawali kata "namun...")</label>
+          <label class="form-label" for="tpl-body">Teks Template Diagnosa &amp; Solusi</label>
           <div class="chip-row">
             <button type="button" class="token-chip" onclick="insertToken('[nama biro]')">+ [nama biro]</button>
             <button type="button" class="token-chip" onclick="insertToken('[link website]')">+ [link website]</button>
-            <button type="button" class="token-chip" onclick="insertToken('[tanggal posting]')">+ [tanggal posting]</button>
-            <button type="button" class="token-chip" onclick="insertToken('[isi postingan]')">+ [isi postingan]</button>
+            <button type="button" class="token-chip" onclick="insertToken('[bidang usaha]')">+ [bidang usaha]</button>
+            <button type="button" class="token-chip" onclick="insertToken('[karya proyek]')">+ [karya proyek]</button>
+            <button type="button" class="token-chip" onclick="insertToken('[tujuan klien]')">+ [tujuan klien]</button>
             <button type="button" class="token-chip" onclick="insertToken('[jenis usaha]')">+ [jenis usaha]</button>
           </div>
-          <textarea id="tpl-body" class="form-textarea" placeholder="Untuk Arsitektur, mulai dengan kata 'namun...' tanpa kata 'kak'..."></textarea>
+          <textarea id="tpl-body" class="form-textarea" placeholder="Tulis diagnosa dan solusi dengan gaya santai natural tanpa terdengar seperti sales..."></textarea>
         </div>
 
         <div style="display:flex; gap:10px;">
@@ -625,93 +647,139 @@
       <div id="template-list" class="history-list"></div>
     </section>
 
-    <!-- ================= VIEW 4: UBAH / TAMBAH LINK DEMO ================= -->
+    <!-- ================= VIEW: UBAH / TAMBAH LINK DEMO ================= -->
     <section id="view-demos" class="view-panel">
       <div class="hero-section">
         <div>
           <div class="date-kicker">DEMO LINK MANAGER</div>
-          <h1 class="hero-title">Ubah / Tambah Link Demo</h1>
-          <p class="hero-sub">Atur link demo website tiap kategori tanpa edit kode. Jika kosong (seperti Developer Rumah), tombol kirim & salin otomatis diblokir.</p>
+          <h1 class="hero-title">Ubah / Tambah <span class="hero-accent">Link Demo</span></h1>
+          <p class="hero-sub">Atur link demo website tiap kategori tanpa edit kode. Jika kosong (seperti Developer Rumah), tombol kirim &amp; salin otomatis diblokir.</p>
         </div>
       </div>
 
       <div id="demo-links-form-list" class="history-list"></div>
     </section>
 
-    <!-- ================= VIEW 5: SETTINGS & STORAGE ENGINE ================= -->
+    <!-- ================= VIEW: SETTINGS & DATABASE BACKUP ================= -->
     <section id="view-settings" class="view-panel">
       <div class="hero-section">
         <div>
-          <div class="date-kicker">STORAGE & SYSTEM ENGINE</div>
+          <div class="date-kicker">STORAGE, CLOUD &amp; BACKUP</div>
           <h1 class="hero-title">Settings</h1>
-          <p class="hero-sub">Pilih mesin penyimpanan data dan hubungkan langsung ke Supabase Cloud.</p>
+          <p class="hero-sub">Atur mesin penyimpanan Supabase dan kelola arsip otomatis setiap tanggal 24.</p>
         </div>
       </div>
 
-      <div class="form-card">
-        <div class="section-title" style="margin-bottom: 10px;">Pilih Mesin Penyimpanan Utama</div>
-        <div class="storage-mode-grid">
-          <button type="button" class="storage-mode-card active" id="mode-card-local" onclick="selectStorageMode('local')">
-            <div class="sm-title">
-              <span>Local Storage</span>
-              <span>📱</span>
+      <div class="settings-tabs">
+        <button type="button" class="settings-tab active" id="settings-tab-storage" onclick="switchSettingsTab('storage')">Storage &amp; Cloud</button>
+        <button type="button" class="settings-tab" id="settings-tab-backup" onclick="switchSettingsTab('backup')">Database Backup</button>
+      </div>
+
+      <!-- TAB 1: STORAGE & CLOUD -->
+      <div id="settings-panel-storage">
+        <div class="form-card">
+          <div class="section-title" style="margin-bottom: 10px;">Pilih Mesin Penyimpanan Utama</div>
+          <div class="storage-mode-grid">
+            <button type="button" class="storage-mode-card active" id="mode-card-local" onclick="selectStorageMode('local')">
+              <div class="sm-title">
+                <span>Local Storage</span>
+                <span>📱</span>
+              </div>
+              <div class="sm-desc">Simpan instan di memori perangkat ini tanpa internet.</div>
+            </button>
+
+            <button type="button" class="storage-mode-card" id="mode-card-supabase" onclick="selectStorageMode('supabase')">
+              <div class="sm-title">
+                <span>Supabase Cloud</span>
+                <span>☁️</span>
+              </div>
+              <div class="sm-desc">Sinkronisasi real-time lintas HP &amp; PC Warnet.</div>
+            </button>
+          </div>
+
+          <div class="conn-banner">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="sync-dot" id="settings-conn-dot"></span>
+              <span id="settings-conn-text">Mode Aktif: Local Browser Storage</span>
             </div>
-            <div class="sm-desc">Simpan instan di memori perangkat ini tanpa internet.</div>
-          </button>
+          </div>
 
-          <button type="button" class="storage-mode-card" id="mode-card-supabase" onclick="selectStorageMode('supabase')">
-            <div class="sm-title">
-              <span>Supabase Cloud</span>
-              <span>☁️</span>
+          <div id="supabase-panel">
+            <div class="form-group">
+              <label class="form-label" for="sb-url">Supabase Project URL</label>
+              <input type="url" id="sb-url" class="form-input" placeholder="https://xxxxxxxxxxxx.supabase.co" />
             </div>
-            <div class="sm-desc">Sinkronisasi real-time lintas HP & PC Warnet.</div>
-          </button>
-        </div>
+            <div class="form-group">
+              <label class="form-label" for="sb-key">Supabase Anon Public Key</label>
+              <input type="password" id="sb-key" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+            </div>
 
-        <div class="conn-banner">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="sync-dot" id="settings-conn-dot"></span>
-            <span id="settings-conn-text">Mode Aktif: Local Browser Storage</span>
-          </div>
-        </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 12px;">
+              <button type="button" class="btn-primary" style="flex:1;" onclick="connectAndTestSupabase()">Connect &amp; Sync Sekarang</button>
+              <button type="button" class="btn-secondary" onclick="pullFromSupabase()">Tarik Data Cloud</button>
+              <button type="button" class="btn-secondary btn-danger" onclick="disconnectSupabase()">Putus</button>
+            </div>
 
-        <div id="supabase-panel">
-          <div class="form-group">
-            <label class="form-label" for="sb-url">Supabase Project URL</label>
-            <input type="url" id="sb-url" class="form-input" placeholder="https://xxxxxxxxxxxx.supabase.co" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="sb-key">Supabase Anon Public Key</label>
-            <input type="password" id="sb-key" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 12px;">
-            <button type="button" class="btn-primary" style="flex:1;" onclick="connectAndTestSupabase()">Connect & Sync Sekarang</button>
-            <button type="button" class="btn-secondary" onclick="pullFromSupabase()">Tarik Data Cloud</button>
-            <button type="button" class="btn-secondary btn-danger" onclick="disconnectSupabase()">Putus</button>
-          </div>
-
-          <details style="margin-top: 10px;">
-            <summary style="font-size: 12px; color: var(--text-secondary); cursor: pointer;">Lihat Perintah SQL Tabel Supabase (Jika Belum Dibuat)</summary>
-            <div class="sql-box" id="sb-sql-snippet">CREATE TABLE IF NOT EXISTS zigft_kv (
+            <details style="margin-top: 10px;">
+              <summary style="font-size: 12px; color: var(--text-secondary); cursor: pointer;">Lihat Perintah SQL Tabel Supabase (Jika Belum Dibuat)</summary>
+              <div class="sql-box" id="sb-sql-snippet">CREATE TABLE IF NOT EXISTS zigft_kv (
   id text PRIMARY KEY,
   payload jsonb NOT NULL
 );
 ALTER TABLE zigft_kv DISABLE ROW LEVEL SECURITY;</div>
-            <button type="button" class="btn-secondary" style="margin-top: 8px; font-size: 11.5px; padding: 6px 10px;" onclick="copySqlSnippet(this)">Copy SQL</button>
-          </details>
+              <button type="button" class="btn-secondary" style="margin-top: 8px; font-size: 11.5px; padding: 6px 12px;" onclick="copySqlSnippet(this)">Copy SQL</button>
+            </details>
+          </div>
         </div>
       </div>
 
-      <div class="form-card">
-        <div class="section-title" style="margin-bottom: 6px;">Backup & Restore Manual (.json)</div>
-        <p class="hero-sub" style="margin-bottom: 14px;">Ekspor seluruh riwayat chat, progress bubble, dan template ke file JSON atau impor kembali kapan saja.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" onclick="exportBackupJSON()">⬇ Export Data (.json)</button>
-          <label class="btn-secondary" style="cursor:pointer;">
-            ⬆ Import Data (.json)
-            <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
-          </label>
+      <!-- TAB 2: DATABASE BACKUP (AUTO-ARCHIVE TANGGAL 24) -->
+      <div id="settings-panel-backup" style="display:none;">
+        <div class="form-card">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <span class="section-title">Auto-Archive Bulanan (Setiap Tanggal 24)</span>
+            <span class="hc-badge" id="backup-countdown-pill">Menghitung...</span>
+          </div>
+
+          <div class="archive-status-grid">
+            <div class="archive-stat-box">
+              <div class="asb-label">Siklus Aktif Saat Ini</div>
+              <div class="asb-value" id="backup-active-range">-</div>
+              <div class="asb-sub" id="backup-active-count">0 prospek aktif</div>
+            </div>
+            <div class="archive-stat-box">
+              <div class="asb-label">Auto-Archive Berikutnya</div>
+              <div class="asb-value" id="backup-next-date">-</div>
+              <div class="asb-sub" id="backup-total-archives">0 arsip tersimpan (0 prospek)</div>
+            </div>
+          </div>
+
+          <p class="hero-sub" style="margin-top: 0; margin-bottom: 14px; font-size: 12.5px;">
+            Setiap tanggal 24 pukul 00:00 WIB saat aplikasi dibuka, seluruh prospek siklus sebelumnya otomatis dipindahkan ke daftar arsip di bawah dan semua card kategori kembali ke <strong>0</strong>. Template study case, link demo, dan koneksi Supabase tetap aman.
+          </p>
+
+          <button type="button" class="btn-hot" style="width: 100%;" onclick="archiveAndResetManual()">
+            Arsipkan &amp; Reset Aktif Sekarang (Manual)
+          </button>
+        </div>
+
+        <div class="section-head">
+          <span class="section-title">Daftar Arsip Tersimpan</span>
+        </div>
+        <div id="archive-backup-list" class="history-list" style="margin-bottom: 22px;"></div>
+
+        <div class="form-card">
+          <div class="section-title" style="margin-bottom: 6px;">Backup &amp; Restore Keseluruhan (.json)</div>
+          <p class="hero-sub" style="margin-top: 0; margin-bottom: 14px; font-size: 12.5px;">
+            Ekspor seluruh template, prospek aktif, dan seluruh arsip bulanan dalam satu file `.json` atau pulihkan dari backup lama.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" onclick="exportBackupJSON()">⬇ Export Full Backup (.json)</button>
+            <label class="btn-secondary" style="cursor:pointer;">
+              ⬆ Import Backup (.json)
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
         </div>
       </div>
     </section>
