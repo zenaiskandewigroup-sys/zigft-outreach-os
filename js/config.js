@@ -10,7 +10,7 @@ const CATEGORY_META = {
     key: "arsitektur",
     shortTitle: "Biro Arsitek",
     fullTitle: "Biro Arsitek",
-    subtitle: "Riwayat prospek Studio & Konsultan Biro Arsitek (5 Bubble)",
+    subtitle: "Riwayat prospek Studio & Konsultan Biro Arsitek (6 Bubble)",
     icon: "🏛️"
   },
   interior: {
@@ -19,6 +19,20 @@ const CATEGORY_META = {
     fullTitle: "Design Interior",
     subtitle: "Riwayat prospek Kontraktor & Studio Design Interior",
     icon: "🛋️"
+  },
+  kontraktor: {
+    key: "kontraktor",
+    shortTitle: "Kontraktor",
+    fullTitle: "Kontraktor & Konstruksi",
+    subtitle: "Riwayat prospek Perusahaan Kontraktor & Jasa Bangun (6 Bubble)",
+    icon: "🏗️"
+  },
+  developer: {
+    key: "developer",
+    shortTitle: "Developer Rumah",
+    fullTitle: "Developer Perumahan / Real Estate",
+    subtitle: "Riwayat prospek Pengembang Perumahan & Properti (6 Bubble)",
+    icon: "🏘️"
   },
   wo: {
     key: "wo",
@@ -39,8 +53,10 @@ const CATEGORY_META = {
 const DEFAULT_DEMOS = {
   wo: "https://senaya-sandy.vercel.app/",
   vf: "https://spandawa.vercel.app/",
-  interior: "https://spandawa.vercel.app/",
-  arsitektur: "https://v0-sena-studio.vercel.app/"
+  interior: "https://dnt-interior.vercel.app/",
+  arsitektur: "https://v0-sena-studio.vercel.app/",
+  kontraktor: "https://ptputra-bangun-indah.vercel.app/",
+  developer: ""
 };
 
 const STORAGE_KEYS = {
@@ -49,7 +65,8 @@ const STORAGE_KEYS = {
   HISTORY: "zigft_outreach_history_v1",
   SB_CONFIG: "zigft_outreach_sb_v1",
   WO_DEMO: "zigft_wo_demo_url_v1",
-  VF_DEMO: "zigft_vf_demo_url_v1"
+  VF_DEMO: "zigft_vf_demo_url_v1",
+  DEMO_LINKS: "zigft_demo_links_v1"
 };
 
 const BUBBLE_TEXT_MAP = {};
