@@ -12,8 +12,8 @@ function escapeHtml(str) {
 function mountBrandLogos() {
   const fallbackSVG = `
     <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-      <circle cx="16" cy="16" r="14" stroke="#F4F4F5" stroke-width="1.5" stroke-opacity="0.35"/>
-      <path d="M10 11H22L10 21H22" stroke="#F4F4F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="16" r="14" stroke="#C8A96B" stroke-width="1.5" stroke-opacity="0.55"/>
+      <path d="M10 11H22L10 21H22" stroke="#F3F2EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
 
   ["loader-logo-container", "header-logo-container"].forEach((id) => {
@@ -131,11 +131,11 @@ function setActivePipeline(pipeline) {
 
   document.getElementById("create-kicker").textContent = isVfwo
     ? "FAST-CASH PIPELINE • RP800.000"
-    : "AGENCY PIPELINE • 6 BUBBLE LENGKAP";
+    : "AGENCY PIPELINE • 5 BUBBLE SOFT";
   document.getElementById("create-heading").textContent = isVfwo ? "VF / WO Pipeline" : "High-Ticket Pipeline";
   document.getElementById("create-sub").textContent = isVfwo
     ? "Penawaran landing page & katalog kilat 24-48 jam (4 Bubble, tombol Kirim WA aktif)."
-    : "Render penuh 6 Bubble (Arsitektur, Interior, Kontraktor, & Developer Rumah).";
+    : "Render penuh 5 Bubble soft non-sales (Sapaan, Observasi+Solusi+Transisi, Demo+Tanya, Harga Resmi, Follow Up).";
 
   document.getElementById("label-target-name").textContent = isVfwo
     ? "Nama Wedding Organizer / Vendor Furniture"
@@ -145,7 +145,7 @@ function setActivePipeline(pipeline) {
     : "Contoh: Natabumi Studio / PT Putra Bangun Indah";
   document.getElementById("label-study-case").textContent = isVfwo
     ? "Study Case (Pilih Template Bubble 2)"
-    : "Study Case (Teks Bubble 3 diawali 'namun...')";
+    : "Study Case (Diagnosa & Solusi Bubble 2)";
   document.getElementById("label-website").textContent = isVfwo
     ? "Link Website / Linktree Target (Opsional)"
     : "Link Website / Domain Target (Jika Ada)";
@@ -154,10 +154,10 @@ function setActivePipeline(pipeline) {
     : "Contoh: natabumistudio.com";
 
   const genBtn = document.getElementById("btn-generate-standard");
-  if (genBtn) genBtn.textContent = isVfwo ? "Create Chat & Render 4 Bubbles" : "Create Chat & Render 6 Bubbles";
+  if (genBtn) genBtn.textContent = isVfwo ? "Create Chat & Render 4 Bubbles" : "Create Chat & Render 5 Bubbles";
 
   const outTitle = document.getElementById("generated-output-title");
-  if (outTitle) outTitle.textContent = isVfwo ? "Hasil Render Chat (4 Bubble Kilat)" : "Hasil Render Chat (6 Bubble Lengkap)";
+  if (outTitle) outTitle.textContent = isVfwo ? "Hasil Render Chat (4 Bubble Kilat)" : "Hasil Render Chat (5 Bubble Lengkap)";
 
   document.getElementById("generated-output-wrapper").style.display = "none";
   ensureSelectedTemplateForPipeline();
@@ -406,12 +406,12 @@ function renderBubblesToContainer(containerId, bubbles, historyId = "") {
       : "";
 
     const copyBtnHtml = isBlocked
-      ? `<button type="button" class="copy-btn" disabled style="opacity:0.45;cursor:not-allowed;" title="${escapeHtml(b.blockReason)}">🔒 Demo Belum Ada</button>`
+      ? `<button type="button" class="copy-btn" disabled title="${escapeHtml(b.blockReason)}">🔒 Demo Belum Ada</button>`
       : `<button type="button" class="copy-btn" onclick="copyBubbleText('${uid}', this, '${escapeHtml(historyId)}', ${idx})">Copy Text</button>`;
 
     const waBtnHtml = b.waNumber
       ? (isBlocked
-          ? `<button type="button" class="btn-wa compact" disabled style="opacity:0.45;cursor:not-allowed;" title="${escapeHtml(b.blockReason)}">🔒 WA Diblokir</button>`
+          ? `<button type="button" class="btn-wa compact" disabled title="${escapeHtml(b.blockReason)}">🔒 WA Diblokir</button>`
           : `<button type="button" class="btn-wa compact" onclick="openWhatsAppDirect('${escapeHtml(b.waNumber)}', '${uid}', this, '${escapeHtml(historyId)}', ${idx})">💬 Kirim WA</button>`)
       : "";
 
@@ -615,14 +615,14 @@ function renderCategoryHistoryList() {
     const isVfwo = pipe === "vfwo";
     const itemCat = getItemCategory(item);
     const totalBubbles = pipe === "arsitektur"
-      ? 6
+      ? 5
       : (isClosingCepat && ["arsitektur", "kontraktor", "developer"].includes(itemCat) ? 5 : 4);
     const waClean = normalizeWaNumber(item.waNumber || "");
     const igHref = normalizeIgUrl(item.igUrl || "");
     const igLabel = formatIgHandle(item.igUrl || "");
 
-    let pipeBadge = `<span class="hc-badge">High-Ticket (6 Bubble)</span>`;
-    if (isClosingCepat) pipeBadge = `<span class="hc-badge hot">🔥 Closing Cepat</span>`;
+    let pipeBadge = `<span class="hc-badge">High-Ticket (5 Bubble)</span>`;
+    if (isClosingCepat) pipeBadge = `<span class="hc-badge hot">Closing Cepat</span>`;
     else if (isVfwo) pipeBadge = `<span class="hc-badge vfwo">VF / WO Kilat</span>`;
 
     const waBadge = waClean
@@ -768,18 +768,18 @@ function renderDemoLinksManager() {
     const currentUrl = getDemoLink(catKey);
     const statusBadge = currentUrl
       ? `<span class="hc-badge vfwo">Aktif</span>`
-      : `<span class="hc-badge" style="color:#FCA5A5;border-color:rgba(239,68,68,0.4);">Belum Ada — Kirim Diblokir</span>`;
+      : `<span class="hc-badge" style="color:#F09898;border-color:rgba(223,102,102,0.38);">Belum Ada — Kirim Diblokir</span>`;
     return `
       <div class="form-card" style="margin-bottom:0;">
         <div class="hc-top" style="margin-bottom:10px;">
           <div class="hc-studio">${meta.icon} ${escapeHtml(meta.fullTitle)}</div>
           <div class="hc-badges-wrap">${statusBadge}</div>
         </div>
-        <div class="form-group" style="margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:12px;">
           <input type="url" id="demo-input-${catKey}" class="form-input" value="${escapeHtml(currentUrl)}" placeholder="https://contoh-demo.vercel.app/" />
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-primary" style="padding:9px 14px;" onclick="saveDemoLinkFromUI('${catKey}')">Simpan Link Demo</button>
+          <button type="button" class="btn-primary" style="padding:9px 16px;" onclick="saveDemoLinkFromUI('${catKey}')">Simpan Link Demo</button>
           ${currentUrl ? `<a class="btn-secondary" href="${escapeHtml(currentUrl)}" target="_blank" rel="noopener">Buka Demo ↗</a>` : ""}
         </div>
       </div>
@@ -888,7 +888,7 @@ function renderTemplateList() {
           <div class="hc-studio">${escapeHtml(tpl.label)}</div>
           <div class="hc-badges-wrap">
             <span class="hc-badge ${isVfwo ? "vfwo" : ""}">${isVfwo ? "VF / WO" : "High-Ticket"}</span>
-            <span class="hc-badge">${isVfwo ? "Bubble 2" : "Bubble 3 ('namun...')"}</span>
+            <span class="hc-badge">Bubble 2</span>
           </div>
         </div>
         <div class="hc-meta" style="white-space: pre-wrap; max-height: 76px; overflow: hidden;">${escapeHtml(tpl.body)}</div>
