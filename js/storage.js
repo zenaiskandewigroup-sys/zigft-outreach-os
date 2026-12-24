@@ -1,6 +1,23 @@
 /* =========================================================================
-   ZIGFT OUTREACH OS — STORAGE ENGINE + LEGACY LOCALSTORAGE RECOVERY
+   ZIGFT OUTREACH OS — STORAGE ENGINE, AUTO-ARCHIVE TGL 24, & SUPABASE SYNC
    ========================================================================= */
+const INDO_MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+const INDO_MONTH_MAP = {
+  jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4,
+  jun: 5, jul: 6, agu: 7, agt: 7, aug: 7, sep: 8,
+  okt: 9, oct: 9, nov: 10, des: 11, dec: 11
+};
+
+function safeLocalSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    alert("Memori penyimpanan browser (localStorage) penuh! Download arsip lama di Settings > Database Backup lalu hapus arsip yang sudah tersimpan.");
+    return false;
+  }
+}
+
 function normalizeWaNumber(raw) {
   let digits = String(raw || "").replace(/\D/g, "");
   if (!digits) return "";
@@ -34,30 +51,36 @@ function getItemCategory(item) {
   if (item && item.category && CATEGORY_META[item.category]) {
     return item.category;
   }
-  const pipe = item.pipeline || "arsitektur";
+  const pipe = (item && item.pipeline) || "arsitektur";
   if (pipe === "closing-cepat") {
-    if (item.ccCategory && CATEGORY_META[item.ccCategory]) return item.ccCategory;
+    if (item && item.ccCategory && CATEGORY_META[item.ccCategory]) return item.ccCategory;
     return "vf";
   }
   if (pipe === "vfwo") {
-    if (item.vfwoSubtype === "vf") return "vf";
-    if (item.vfwoSubtype === "interior") return "interior";
+    if (item && item.vfwoSubtype === "vf") return "vf";
+    if (item && item.vfwoSubtype === "interior") return "interior";
     return "wo";
   }
-  if (item.arsitekturSubtype && CATEGORY_META[item.arsitekturSubtype]) {
+  if (item && item.arsitekturSubtype && CATEGORY_META[item.arsitekturSubtype]) {
     return item.arsitekturSubtype;
   }
   return "arsitektur";
 }
 
+function getItemTotalBubbles(item) {
+  const pipe = (item && item.pipeline) || "arsitektur";
+  const cat = getItemCategory(item);
+  if (pipe === "arsitektur") return 5;
+  if (pipe === "closing-cepat" && ["arsitektur", "kontraktor", "developer"].includes(cat)) return 5;
+  return 4;
+}
+
+/* ================= DEMOS & SUPABASE CONFIG ================= */
 function getDemoLinksMap() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.DEMO_LINKS);
     const parsed = raw ? JSON.parse(raw) : {};
-    return {
-      ...DEFAULT_DEMOS,
-      ...parsed
-    };
+    return { ...DEFAULT_DEMOS, ...parsed };
   } catch (e) {
     return { ...DEFAULT_DEMOS };
   }
@@ -80,18 +103,22 @@ function saveDemoLink(cat, url) {
   const clean = (url || "").trim();
   const map = getDemoLinksMap();
   map[cat] = clean;
-  localStorage.setItem(STORAGE_KEYS.DEMO_LINKS, JSON.stringify(map));
-  if (cat === "wo") localStorage.setItem(STORAGE_KEYS.WO_DEMO, clean);
-  if (cat === "vf") localStorage.setItem(STORAGE_KEYS.VF_DEMO, clean);
+  safeLocalSet(STORAGE_KEYS.DEMO_LINKS, JSON.stringify(map));
+  if (cat === "wo") safeLocalSet(STORAGE_KEYS.WO_DEMO, clean);
+  if (cat === "vf") safeLocalSet(STORAGE_KEYS.VF_DEMO, clean);
 }
 
 function getSupabaseConfig() {
-  const raw = localStorage.getItem(STORAGE_KEYS.SB_CONFIG);
-  return raw ? JSON.parse(raw) : { mode: "local", url: "", key: "" };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.SB_CONFIG);
+    return raw ? JSON.parse(raw) : { mode: "local", url: "", key: "" };
+  } catch (e) {
+    return { mode: "local", url: "", key: "" };
+  }
 }
 
 function saveStorageMeta(mode, url, key) {
-  localStorage.setItem(STORAGE_KEYS.SB_CONFIG, JSON.stringify({ mode, url, key }));
+  safeLocalSet(STORAGE_KEYS.SB_CONFIG, JSON.stringify({ mode, url, key }));
 }
 
 function getSavedDemoBySubtype(subtype) {
@@ -127,27 +154,399 @@ function selectStorageMode(mode) {
   );
 
   if (mode === "local") {
-    updateStorageIndicators("Local Storage", "#22C55E");
+    updateStorageIndicators("Local Storage", "#34B56C");
   } else {
     const hasCreds = Boolean(
       (sb.url || document.getElementById("sb-url").value.trim()) &&
       (sb.key || document.getElementById("sb-key").value.trim())
     );
-    updateStorageIndicators(hasCreds ? "Supabase Cloud" : "Supabase (Isi URL & Key)", hasCreds ? "#22C55E" : "#F59E0B");
+    updateStorageIndicators(hasCreds ? "Supabase Cloud" : "Supabase (Isi URL & Key)", hasCreds ? "#34B56C" : "#D9A441");
   }
 }
 
-/* Sapu jagat: memindai seluruh key localStorage jika ada riwayat dengan nama key lama */
+/* ================= SIKLUS TANGGAL 24 (WIB / UTC+7) & AUTO-ARCHIVE ================= */
+function formatIndoDateObj(year, monthIdx, day) {
+  return `${day} ${INDO_MONTHS_SHORT[monthIdx]} ${year}`;
+}
+
+function formatWibDateTime(ms) {
+  return new Date(ms).toLocaleString("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function getWibParts(ms = Date.now()) {
+  const offsetMs = (ZIGFT_CONFIG.WIB_OFFSET_HOURS || 7) * 60 * 60 * 1000;
+  const wib = new Date(ms + offsetMs);
+  return {
+    year: wib.getUTCFullYear(),
+    month: wib.getUTCMonth(),
+    day: wib.getUTCDate()
+  };
+}
+
+function getCycleCutoffMs(cycleKey) {
+  const match = String(cycleKey || "").match(/^(\d{4})-(\d{2})$/);
+  if (!match) return 0;
+  const year = Number(match[1]);
+  const monthIdx = Number(match[2]) - 1;
+  const resetDay = ZIGFT_CONFIG.ARCHIVE_RESET_DAY || 24;
+  const offsetHours = ZIGFT_CONFIG.WIB_OFFSET_HOURS || 7;
+  return Date.UTC(year, monthIdx, resetDay, -offsetHours, 0, 0, 0);
+}
+
+function getCycleInfo(nowMs = Date.now()) {
+  const resetDay = ZIGFT_CONFIG.ARCHIVE_RESET_DAY || 24;
+  const offsetHours = ZIGFT_CONFIG.WIB_OFFSET_HOURS || 7;
+  const parts = getWibParts(nowMs);
+
+  let cycleYear = parts.year;
+  let cycleMonth = parts.month;
+  if (parts.day < resetDay) {
+    const prev = new Date(Date.UTC(parts.year, parts.month - 1, 1));
+    cycleYear = prev.getUTCFullYear();
+    cycleMonth = prev.getUTCMonth();
+  }
+
+  const cycleKey = `${cycleYear}-${String(cycleMonth + 1).padStart(2, "0")}`;
+  const cutoffMs = Date.UTC(cycleYear, cycleMonth, resetDay, -offsetHours, 0, 0, 0);
+
+  const prevStart = new Date(Date.UTC(cycleYear, cycleMonth - 1, resetDay));
+  const prevEnd = new Date(Date.UTC(cycleYear, cycleMonth, resetDay - 1));
+  const nextCutoffDate = new Date(Date.UTC(cycleYear, cycleMonth + 1, resetDay, -offsetHours, 0, 0, 0));
+  const nextEnd = new Date(Date.UTC(cycleYear, cycleMonth + 1, resetDay - 1));
+
+  const nextParts = getWibParts(nextCutoffDate.getTime());
+  const nextCutoffMs = nextCutoffDate.getTime();
+  const diffMs = nextCutoffMs - nowMs;
+  const daysUntilNext = Math.max(0, Math.floor(diffMs / 86400000));
+
+  return {
+    cycleKey,
+    cutoffMs,
+    periodLabel: `${formatIndoDateObj(prevStart.getUTCFullYear(), prevStart.getUTCMonth(), prevStart.getUTCDate())} – ${formatIndoDateObj(prevEnd.getUTCFullYear(), prevEnd.getUTCMonth(), prevEnd.getUTCDate())}`,
+    activeRangeLabel: `${formatIndoDateObj(cycleYear, cycleMonth, resetDay)} – ${formatIndoDateObj(nextEnd.getUTCFullYear(), nextEnd.getUTCMonth(), nextEnd.getUTCDate())}`,
+    nextDateLabel: formatIndoDateObj(nextParts.year, nextParts.month, nextParts.day),
+    nextCutoffMs,
+    daysUntilNext
+  };
+}
+
+function parseHistoryItemTimestamp(item) {
+  if (!item || typeof item !== "object") return 0;
+  if (Number.isFinite(item.createdAtMs) && item.createdAtMs > 0) {
+    return item.createdAtMs;
+  }
+
+  const idMatch = String(item.id || "").match(/^chat_(\d{10,})$/);
+  if (idMatch) return Number(idMatch[1]);
+
+  const createdStr = String(item.createdAt || "").trim();
+  const dMatch = createdStr.match(/(\d{1,2})\s+([a-zA-Z]{3,})\.?\s+(\d{4})(?:[, ]+(\d{1,2})[.:](\d{2}))?/);
+  if (dMatch) {
+    const day = Number(dMatch[1]);
+    const monKey = dMatch[2].slice(0, 3).toLowerCase();
+    const year = Number(dMatch[3]);
+    const hour = dMatch[4] ? Number(dMatch[4]) : 0;
+    const min = dMatch[5] ? Number(dMatch[5]) : 0;
+    if (monKey in INDO_MONTH_MAP) {
+      const offsetHours = ZIGFT_CONFIG.WIB_OFFSET_HOURS || 7;
+      return Date.UTC(year, INDO_MONTH_MAP[monKey], day, hour - offsetHours, min, 0, 0);
+    }
+  }
+  return 0;
+}
+
+function buildCategoryBreakdown(items) {
+  const counts = { arsitektur: 0, interior: 0, kontraktor: 0, developer: 0, wo: 0, vf: 0 };
+  (items || []).forEach(it => {
+    const cat = getItemCategory(it);
+    counts[cat] = (counts[cat] || 0) + 1;
+  });
+  return counts;
+}
+
+function normalizeArchiveMeta(raw) {
+  const base = {
+    lastArchivedCycle: null,
+    lastArchivedAt: null,
+    lastArchivedAtMs: 0,
+    lastArchivedCount: 0,
+    bannerDismissedFor: null
+  };
+  if (!raw || typeof raw !== "object") return base;
+  return { ...base, ...raw };
+}
+
+function mergeArchiveItems(itemsA, itemsB) {
+  const map = new Map();
+  [...(itemsA || []), ...(itemsB || [])].forEach(h => {
+    if (h && h.id) {
+      map.set(h.id, {
+        ...h,
+        sentBubbles: h.sentBubbles && typeof h.sentBubbles === "object" ? h.sentBubbles : {}
+      });
+    }
+  });
+  return Array.from(map.values());
+}
+
+function mergeArchivesSafely(listA, listB) {
+  const map = new Map();
+  [...(listA || []), ...(listB || [])].forEach(arch => {
+    if (!arch || !arch.id) return;
+    const key = arch.type === "auto" && arch.cycleKey ? `auto:${arch.cycleKey}` : `id:${arch.id}`;
+    if (!map.has(key)) {
+      const items = mergeArchiveItems([], arch.items);
+      map.set(key, {
+        ...arch,
+        items,
+        count: items.length,
+        breakdown: buildCategoryBreakdown(items)
+      });
+    } else {
+      const existing = map.get(key);
+      const items = mergeArchiveItems(existing.items, arch.items);
+      map.set(key, {
+        ...existing,
+        archivedAtMs: Math.max(existing.archivedAtMs || 0, arch.archivedAtMs || 0),
+        archivedAt: (arch.archivedAtMs || 0) > (existing.archivedAtMs || 0) ? arch.archivedAt : existing.archivedAt,
+        items,
+        count: items.length,
+        breakdown: buildCategoryBreakdown(items)
+      });
+    }
+  });
+
+  return Array.from(map.values()).sort((a, b) => (b.archivedAtMs || 0) - (a.archivedAtMs || 0));
+}
+
+function saveArchiveStateLocal() {
+  safeLocalSet(STORAGE_KEYS.ARCHIVES, JSON.stringify(state.archives));
+  safeLocalSet(STORAGE_KEYS.ARCHIVE_META, JSON.stringify(state.archiveMeta));
+}
+
+function upsertAutoArchive(cycleInfo, itemsToArchive, nowMs) {
+  const newRecord = {
+    id: `arch_${cycleInfo.cycleKey}`,
+    type: "auto",
+    cycleKey: cycleInfo.cycleKey,
+    label: `Siklus ${cycleInfo.periodLabel}`,
+    archivedAt: formatWibDateTime(nowMs),
+    archivedAtMs: nowMs,
+    count: itemsToArchive.length,
+    breakdown: buildCategoryBreakdown(itemsToArchive),
+    items: itemsToArchive
+  };
+  state.archives = mergeArchivesSafely(state.archives, [newRecord]);
+}
+
+function checkAndRunAutoArchive(skipPersistIfUnchanged = true) {
+  const nowMs = Date.now();
+  const cycle = getCycleInfo(nowMs);
+  const lastCycle = state.archiveMeta.lastArchivedCycle;
+
+  if (lastCycle && lastCycle >= cycle.cycleKey) {
+    return false;
+  }
+
+  const isFirstMigration = !lastCycle;
+  const toArchive = [];
+  const toKeep = [];
+
+  (state.history || []).forEach(item => {
+    const ts = parseHistoryItemTimestamp(item);
+    /* Pada migrasi pertama (24 Des 2026), arsipkan seluruh data yang sudah ada agar semua card kembali ke 0.
+       Pada siklus berikutnya, hanya arsipkan data sebelum cutoff tanggal 24 pukul 00:00 WIB. */
+    if (isFirstMigration || ts < cycle.cutoffMs) {
+      toArchive.push(item);
+    } else {
+      toKeep.push(item);
+    }
+  });
+
+  if (toArchive.length > 0) {
+    upsertAutoArchive(cycle, toArchive, nowMs);
+  }
+
+  state.history = toKeep;
+  state.archiveMeta = {
+    lastArchivedCycle: cycle.cycleKey,
+    lastArchivedAt: formatWibDateTime(nowMs),
+    lastArchivedAtMs: nowMs,
+    lastArchivedCount: toArchive.length,
+    bannerDismissedFor: toArchive.length > 0 ? null : cycle.cycleKey
+  };
+
+  if (toArchive.length > 0 || !skipPersistIfUnchanged) {
+    persistState();
+  } else {
+    saveArchiveStateLocal();
+    persistState();
+  }
+  return toArchive.length > 0;
+}
+
+function archiveAndResetManual() {
+  if (!state.history || state.history.length === 0) {
+    alert("Tidak ada riwayat chat aktif untuk diarsipkan.");
+    return;
+  }
+  const total = state.history.length;
+  if (!confirm(`Arsipkan ${total} prospek aktif sekarang ke Database Backup dan reset semua card kategori ke 0?`)) {
+    return;
+  }
+
+  const nowMs = Date.now();
+  const parts = getWibParts(nowMs);
+  const manualRecord = {
+    id: `arch_manual_${nowMs}`,
+    type: "manual",
+    cycleKey: null,
+    label: `Backup Manual (${formatIndoDateObj(parts.year, parts.month, parts.day)})`,
+    archivedAt: formatWibDateTime(nowMs),
+    archivedAtMs: nowMs,
+    count: total,
+    breakdown: buildCategoryBreakdown(state.history),
+    items: state.history.map(h => ({ ...h }))
+  };
+
+  state.archives = mergeArchivesSafely(state.archives, [manualRecord]);
+  state.history = [];
+  persistState();
+  alert(`Berhasil! ${total} prospek dipindahkan ke Database Backup dan seluruh card kategori kembali ke 0.`);
+}
+
+/* ================= DOWNLOAD, RESTORE, & HAPUS ARSIP ================= */
+function triggerFileDownload(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function csvCell(val) {
+  let str = String(val == null ? "" : val).replace(/\r?\n/g, " ");
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = "'" + str;
+  }
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
+function downloadArchiveJSON(archiveId) {
+  const arch = state.archives.find(a => a.id === archiveId);
+  if (!arch) return;
+  const slug = (arch.cycleKey || arch.id).replace(/[^a-zA-Z0-9_-]/g, "-");
+  const payload = {
+    archiveMeta: {
+      id: arch.id,
+      type: arch.type,
+      cycleKey: arch.cycleKey,
+      label: arch.label,
+      archivedAt: arch.archivedAt,
+      count: arch.count,
+      breakdown: arch.breakdown
+    },
+    history: arch.items,
+    templates: state.templates
+  };
+  triggerFileDownload(JSON.stringify(payload, null, 2), `zigft-arsip-${slug}.json`, "application/json");
+}
+
+function downloadArchiveCSV(archiveId) {
+  const arch = state.archives.find(a => a.id === archiveId);
+  if (!arch) return;
+  const slug = (arch.cycleKey || arch.id).replace(/[^a-zA-Z0-9_-]/g, "-");
+
+  const headers = [
+    "ID", "Kategori", "Pipeline", "Nama Usaha", "Nomor WA", "Link Instagram",
+    "Study Case", "Website", "Jam Chat", "Progress", "Bubble Terkirim",
+    "Catatan / Postingan", "Dibuat"
+  ];
+
+  const rows = (arch.items || []).map(item => {
+    const cat = getItemCategory(item);
+    const catName = (CATEGORY_META[cat] && CATEGORY_META[cat].shortTitle) || cat;
+    const totalB = getItemTotalBubbles(item);
+    const sentMap = item.sentBubbles && typeof item.sentBubbles === "object" ? item.sentBubbles : {};
+    const sentLabels = [];
+    for (let i = 0; i < totalB; i++) {
+      if (sentMap[i]) sentLabels.push(`B${i + 1}`);
+    }
+
+    let note = "";
+    if (item.pipeline === "closing-cepat") {
+      note = item.ccContact || "";
+    } else if (item.pipeline === "vfwo") {
+      note = item.vfwoDetail || "";
+    } else {
+      note = [item.postDate, item.postTopic].filter(Boolean).join(" — ");
+    }
+
+    return [
+      item.id || "",
+      catName,
+      item.pipeline || "arsitektur",
+      item.biro || "",
+      normalizeWaNumber(item.waNumber || ""),
+      normalizeIgUrl(item.igUrl || ""),
+      item.studyCaseLabel || "",
+      item.website || "",
+      item.time || "",
+      `${sentLabels.length}/${totalB}`,
+      sentLabels.join(", "),
+      note,
+      item.createdAt || ""
+    ].map(csvCell).join(",");
+  });
+
+  const csvBody = "\uFEFF" + [headers.map(csvCell).join(","), ...rows].join("\r\n");
+  triggerFileDownload(csvBody, `zigft-arsip-${slug}.csv`, "text/csv;charset=utf-8;");
+}
+
+function restoreArchiveToActive(archiveId) {
+  const arch = state.archives.find(a => a.id === archiveId);
+  if (!arch) return;
+  if (!confirm(`Pulihkan ${arch.count} prospek dari "${arch.label}" ke daftar aktif? Data aktif sekarang tetap digabung (anti-duplikat).`)) {
+    return;
+  }
+
+  state.history = mergeArchiveItems(arch.items, state.history);
+  persistState();
+  alert(`Berhasil memulihkan ${arch.count} prospek ke daftar aktif. Arsip asli tetap tersimpan di Database Backup.`);
+}
+
+function deleteArchive(archiveId) {
+  const arch = state.archives.find(a => a.id === archiveId);
+  if (!arch) return;
+  if (!confirm(`Hapus permanen arsip "${arch.label}" (${arch.count} prospek)? Pastikan kamu sudah download file JSON atau CSV-nya.`)) {
+    return;
+  }
+
+  state.archives = state.archives.filter(a => a.id !== archiveId);
+  persistState();
+}
+
+/* ================= LEGACY LOCALSTORAGE RECOVERY (HANYA SEBELUM ARSIP PERTAMA) ================= */
 function recoverLegacyLocalStorage(existingHistory) {
   const recovered = [...(existingHistory || [])];
   const seenKeys = new Set(
     recovered.map(item => `${(item.biro || "").toLowerCase().trim()}_${normalizeWaNumber(item.waNumber || "")}`)
   );
   let foundNew = false;
+  const knownKeys = Object.values(STORAGE_KEYS);
 
   for (let i = 0; i < localStorage.length; i++) {
     const storageKey = localStorage.key(i);
-    if (!storageKey || Object.values(STORAGE_KEYS).includes(storageKey)) continue;
+    if (!storageKey || knownKeys.includes(storageKey) || /archive/i.test(storageKey)) continue;
 
     try {
       const parsed = JSON.parse(localStorage.getItem(storageKey));
@@ -195,33 +594,60 @@ function recoverLegacyLocalStorage(existingHistory) {
   return { list: recovered, foundNew };
 }
 
+/* ================= LOAD & PERSIST ================= */
 function loadState() {
   const savedTplV1 = localStorage.getItem(STORAGE_KEYS.TEMPLATES_V1);
   const savedTplV2 = localStorage.getItem(STORAGE_KEYS.TEMPLATES);
   const savedHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
+  const savedArchives = localStorage.getItem(STORAGE_KEYS.ARCHIVES);
+  const savedArchiveMeta = localStorage.getItem(STORAGE_KEYS.ARCHIVE_META);
 
   const demoInput = document.getElementById("input-vfwo-demo");
   if (demoInput) demoInput.value = getSavedDemoBySubtype(state.vfwoSubtype);
 
-  const rawHistory = savedHist ? JSON.parse(savedHist) : [];
-  const normalizedHistory = rawHistory.map(item => ({
+  try {
+    state.archives = savedArchives ? mergeArchivesSafely([], JSON.parse(savedArchives)) : [];
+  } catch (e) {
+    state.archives = [];
+  }
+
+  try {
+    state.archiveMeta = savedArchiveMeta ? normalizeArchiveMeta(JSON.parse(savedArchiveMeta)) : normalizeArchiveMeta(null);
+  } catch (e) {
+    state.archiveMeta = normalizeArchiveMeta(null);
+  }
+
+  let rawHistory = [];
+  try {
+    rawHistory = savedHist ? JSON.parse(savedHist) : [];
+  } catch (e) {
+    rawHistory = [];
+  }
+
+  const normalizedHistory = (Array.isArray(rawHistory) ? rawHistory : []).map(item => ({
     ...item,
     sentBubbles: item && typeof item.sentBubbles === "object" && item.sentBubbles !== null ? item.sentBubbles : {}
   }));
 
-  const recovery = recoverLegacyLocalStorage(normalizedHistory);
-  state.history = recovery.list;
-  if (recovery.foundNew) {
-    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+  /* Hanya jalankan sapu jagat legacy jika belum pernah melewati auto-archive pertama */
+  if (!state.archiveMeta.lastArchivedCycle) {
+    const recovery = recoverLegacyLocalStorage(normalizedHistory);
+    state.history = recovery.list;
+    if (recovery.foundNew) {
+      safeLocalSet(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+    }
+  } else {
+    state.history = normalizedHistory;
   }
 
-  const parsedV1 = savedTplV1 ? JSON.parse(savedTplV1) : [];
-  const parsedV2 = savedTplV2 ? JSON.parse(savedTplV2) : [];
+  let parsedV1 = [];
+  let parsedV2 = [];
+  try { parsedV1 = savedTplV1 ? JSON.parse(savedTplV1) : []; } catch (e) { parsedV1 = []; }
+  try { parsedV2 = savedTplV2 ? JSON.parse(savedTplV2) : []; } catch (e) { parsedV2 = []; }
 
   state.templates = mergeTemplatesSafely(parsedV1, parsedV2);
-
-  localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
-  localStorage.setItem(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
+  safeLocalSet(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+  safeLocalSet(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
   ensureSelectedTemplateForPipeline();
 
   const sb = getSupabaseConfig();
@@ -230,21 +656,26 @@ function loadState() {
   if (sb.key) document.getElementById("sb-key").value = sb.key;
 
   selectStorageMode(state.storageMode);
+
   if (state.storageMode === "supabase" && sb.url && sb.key) {
-    pullFromSupabase(true);
+    /* Tarik cloud dulu agar tidak terjadi reset ganda / kebangkitan data lama lintas perangkat */
+    pullFromSupabase(true, true);
+  } else {
+    checkAndRunAutoArchive(true);
   }
 }
 
 async function persistState() {
-  localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
-  localStorage.setItem(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
-  localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+  safeLocalSet(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+  safeLocalSet(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
+  safeLocalSet(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+  saveArchiveStateLocal();
   renderAll();
 
   const sb = getSupabaseConfig();
   if (state.storageMode === "supabase" && sb.url && sb.key) {
     try {
-      updateStorageIndicators("Syncing Cloud...", "#F59E0B");
+      updateStorageIndicators("Syncing Cloud...", "#D9A441");
       const res = await fetch(`${sb.url.replace(/\/$/, "")}/rest/v1/zigft_kv`, {
         method: "POST",
         headers: {
@@ -255,16 +686,21 @@ async function persistState() {
         },
         body: JSON.stringify({
           id: "zigft_main_store",
-          payload: { templates: state.templates, history: state.history }
+          payload: {
+            templates: state.templates,
+            history: state.history,
+            archives: state.archives,
+            archiveMeta: state.archiveMeta
+          }
         })
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      updateStorageIndicators("Supabase Synced", "#22C55E");
+      updateStorageIndicators("Supabase Synced", "#34B56C");
     } catch (err) {
-      updateStorageIndicators("Cloud Error (Saved Local)", "#EF4444");
+      updateStorageIndicators("Cloud Error (Saved Local)", "#DF6666");
     }
   } else {
-    updateStorageIndicators("Local Storage", "#22C55E");
+    updateStorageIndicators("Local Storage", "#34B56C");
   }
 }
 
@@ -279,7 +715,7 @@ async function connectAndTestSupabase() {
 
   selectStorageMode("supabase");
   saveStorageMeta("supabase", url, key);
-  updateStorageIndicators("Menghubungkan...", "#F59E0B");
+  updateStorageIndicators("Menghubungkan...", "#D9A441");
 
   try {
     const res = await fetch(`${url}/rest/v1/zigft_kv`, {
@@ -292,7 +728,12 @@ async function connectAndTestSupabase() {
       },
       body: JSON.stringify({
         id: "zigft_main_store",
-        payload: { templates: state.templates, history: state.history }
+        payload: {
+          templates: state.templates,
+          history: state.history,
+          archives: state.archives,
+          archiveMeta: state.archiveMeta
+        }
       })
     });
 
@@ -301,59 +742,107 @@ async function connectAndTestSupabase() {
       throw new Error(errText || `HTTP ${res.status}`);
     }
 
-    updateStorageIndicators("Supabase Connected", "#22C55E");
-    alert("Berhasil terhubung ke Supabase Cloud! Seluruh riwayat chat & template sudah tersinkron.");
+    updateStorageIndicators("Supabase Connected", "#34B56C");
+    alert("Berhasil terhubung ke Supabase Cloud! Riwayat aktif, arsip bulanan, dan template sudah tersinkron.");
   } catch (err) {
-    updateStorageIndicators("Koneksi Supabase Gagal", "#EF4444");
+    updateStorageIndicators("Koneksi Supabase Gagal", "#DF6666");
     alert("Gagal terhubung ke Supabase. Pastikan URL & Anon Key benar, serta tabel zigft_kv sudah dibuat di SQL Editor Supabase.");
   }
 }
 
-async function pullFromSupabase(silent = false) {
+async function pullFromSupabase(silent = false, runArchiveAfter = false) {
   const sb = getSupabaseConfig();
   const url = (document.getElementById("sb-url").value.trim() || sb.url || "").replace(/\/$/, "");
   const key = document.getElementById("sb-key").value.trim() || sb.key || "";
 
   if (!url || !key) {
     if (!silent) alert("Isi URL dan Anon Key Supabase terlebih dahulu.");
+    if (runArchiveAfter) checkAndRunAutoArchive(true);
     return;
   }
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
   try {
     const res = await fetch(`${url}/rest/v1/zigft_kv?id=eq.zigft_main_store&select=payload`, {
-      headers: { "apikey": key, "Authorization": `Bearer ${key}` }
+      headers: { "apikey": key, "Authorization": `Bearer ${key}` },
+      signal: controller.signal
     });
+    clearTimeout(timeoutId);
     if (!res.ok) throw new Error("Fetch failed");
     const rows = await res.json();
 
     if (rows && rows[0] && rows[0].payload) {
-      if (rows[0].payload.templates) {
-        state.templates = mergeTemplatesSafely(state.templates, rows[0].payload.templates);
+      const cloud = rows[0].payload;
+      if (cloud.templates) {
+        state.templates = mergeTemplatesSafely(state.templates, cloud.templates);
       }
-      if (rows[0].payload.history && rows[0].payload.history.length > 0) {
-        const histMap = new Map();
-        [...rows[0].payload.history, ...state.history].forEach(h => {
-          if (h && h.id) {
-            histMap.set(h.id, {
-              ...h,
-              sentBubbles: h.sentBubbles && typeof h.sentBubbles === "object" ? h.sentBubbles : {}
-            });
+
+      const cloudArchives = Array.isArray(cloud.archives) ? cloud.archives : [];
+      state.archives = mergeArchivesSafely(state.archives, cloudArchives);
+
+      const cloudMeta = normalizeArchiveMeta(cloud.archiveMeta);
+      const localCycle = state.archiveMeta.lastArchivedCycle || "";
+      const cloudCycle = cloudMeta.lastArchivedCycle || "";
+
+      if (cloudCycle && cloudCycle > localCycle) {
+        /* Cloud sudah menutup buku siklus lebih baru — jangan hidupkan lagi data lama lokal */
+        const archivedIds = new Set();
+        state.archives.forEach(a => (a.items || []).forEach(it => { if (it && it.id) archivedIds.add(it.id); }));
+
+        const boundaryMs = cloudMeta.lastArchivedAtMs || getCycleCutoffMs(cloudCycle);
+        const keptLocal = [];
+        const rescuedLocal = [];
+
+        (state.history || []).forEach(item => {
+          if (!item || !item.id || archivedIds.has(item.id)) return;
+          const ts = parseHistoryItemTimestamp(item);
+          if (ts >= boundaryMs) {
+            keptLocal.push(item);
+          } else {
+            rescuedLocal.push(item);
           }
         });
-        state.history = Array.from(histMap.values());
+
+        if (rescuedLocal.length > 0) {
+          const targetArch = state.archives.find(a => a.type === "auto" && a.cycleKey === cloudCycle);
+          if (targetArch) {
+            const merged = mergeArchiveItems(targetArch.items, rescuedLocal);
+            targetArch.items = merged;
+            targetArch.count = merged.length;
+            targetArch.breakdown = buildCategoryBreakdown(merged);
+          }
+        }
+
+        state.history = mergeArchiveItems(cloud.history || [], keptLocal);
+        state.archiveMeta = cloudMeta;
+      } else if (localCycle && localCycle > cloudCycle) {
+        /* Lokal sudah menutup buku lebih baru dari cloud */
+        persistState();
+      } else {
+        /* Siklus sama: gabung normal */
+        state.history = mergeArchiveItems(cloud.history || [], state.history);
       }
-      localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
-      localStorage.setItem(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
-      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+
+      safeLocalSet(STORAGE_KEYS.TEMPLATES, JSON.stringify(state.templates));
+      safeLocalSet(STORAGE_KEYS.TEMPLATES_V1, JSON.stringify(state.templates));
+      safeLocalSet(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+      saveArchiveStateLocal();
       renderAll();
-      updateStorageIndicators("Supabase Synced", "#22C55E");
-      if (!silent) alert("Data berhasil ditarik dari Supabase Cloud!");
+      updateStorageIndicators("Supabase Synced", "#34B56C");
+      if (!silent) alert("Data & arsip berhasil ditarik dari Supabase Cloud!");
     } else if (!silent) {
       alert("Terhubung ke Supabase, tapi belum ada data tersimpan di tabel zigft_kv.");
     }
   } catch (e) {
-    updateStorageIndicators("Cloud Sync Error", "#EF4444");
+    clearTimeout(timeoutId);
+    updateStorageIndicators("Cloud Sync Error (Mode Offline)", "#DF6666");
     if (!silent) alert("Gagal menarik data dari Supabase. Cek URL/Key & pastikan tabel zigft_kv tersedia.");
+  } finally {
+    if (runArchiveAfter) {
+      checkAndRunAutoArchive(true);
+    }
   }
 }
 
@@ -366,13 +855,17 @@ function disconnectSupabase() {
 }
 
 function exportBackupJSON() {
-  const blob = new Blob([JSON.stringify({ templates: state.templates, history: state.history }, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `zigft-outreach-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  const payload = {
+    templates: state.templates,
+    history: state.history,
+    archives: state.archives,
+    archiveMeta: state.archiveMeta
+  };
+  triggerFileDownload(
+    JSON.stringify(payload, null, 2),
+    `zigft-outreach-full-backup-${new Date().toISOString().slice(0, 10)}.json`,
+    "application/json"
+  );
 }
 
 function importBackupJSON(event) {
@@ -384,15 +877,23 @@ function importBackupJSON(event) {
       const parsed = JSON.parse(e.target.result);
       if (parsed.templates) state.templates = mergeTemplatesSafely(state.templates, parsed.templates);
       if (parsed.history) {
-        state.history = parsed.history.map(h => ({
-          ...h,
-          sentBubbles: h.sentBubbles && typeof h.sentBubbles === "object" ? h.sentBubbles : {}
-        }));
+        state.history = mergeArchiveItems([], parsed.history);
+      }
+      if (Array.isArray(parsed.archives)) {
+        state.archives = mergeArchivesSafely(state.archives, parsed.archives);
+      }
+      if (parsed.archiveMeta) {
+        const incomingMeta = normalizeArchiveMeta(parsed.archiveMeta);
+        if (!state.archiveMeta.lastArchivedCycle || (incomingMeta.lastArchivedCycle && incomingMeta.lastArchivedCycle > state.archiveMeta.lastArchivedCycle)) {
+          state.archiveMeta = incomingMeta;
+        }
       }
       persistState();
       alert("Data backup berhasil dipulihkan!");
     } catch (err) {
       alert("Format file JSON tidak valid.");
+    } finally {
+      event.target.value = "";
     }
   };
   reader.readAsText(file);
