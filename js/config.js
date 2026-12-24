@@ -10,7 +10,7 @@ const CATEGORY_META = {
     key: "arsitektur",
     shortTitle: "Biro Arsitek",
     fullTitle: "Biro Arsitek",
-    subtitle: "Riwayat prospek Studio & Konsultan Biro Arsitek (6 Bubble)",
+    subtitle: "Riwayat prospek Studio & Konsultan Biro Arsitek (5 Bubble)",
     icon: "🏛️"
   },
   interior: {
@@ -24,14 +24,14 @@ const CATEGORY_META = {
     key: "kontraktor",
     shortTitle: "Kontraktor",
     fullTitle: "Kontraktor & Konstruksi",
-    subtitle: "Riwayat prospek Perusahaan Kontraktor & Jasa Bangun (6 Bubble)",
+    subtitle: "Riwayat prospek Perusahaan Kontraktor & Jasa Bangun (5 Bubble)",
     icon: "🏗️"
   },
   developer: {
     key: "developer",
     shortTitle: "Developer Rumah",
     fullTitle: "Developer Perumahan / Real Estate",
-    subtitle: "Riwayat prospek Pengembang Perumahan & Properti (6 Bubble)",
+    subtitle: "Riwayat prospek Pengembang Perumahan & Properti (5 Bubble)",
     icon: "🏘️"
   },
   wo: {
