@@ -2,7 +2,9 @@
    ZIGFT OUTREACH OS — KONFIGURASI & STATE PUSAT
    ========================================================================= */
 const ZIGFT_CONFIG = {
-  LOGO_PATH: "./logo.png"
+  LOGO_PATH: "./logo.png",
+  ARCHIVE_RESET_DAY: 24,
+  WIB_OFFSET_HOURS: 7
 };
 
 const CATEGORY_META = {
@@ -63,6 +65,8 @@ const STORAGE_KEYS = {
   TEMPLATES_V1: "zigft_outreach_templates_v1",
   TEMPLATES: "zigft_outreach_templates_v2",
   HISTORY: "zigft_outreach_history_v1",
+  ARCHIVES: "zigft_outreach_archives_v1",
+  ARCHIVE_META: "zigft_outreach_archive_meta_v1",
   SB_CONFIG: "zigft_outreach_sb_v1",
   WO_DEMO: "zigft_wo_demo_url_v1",
   VF_DEMO: "zigft_vf_demo_url_v1",
@@ -74,6 +78,15 @@ const BUBBLE_TEXT_MAP = {};
 let state = {
   templates: [],
   history: [],
+  archives: [],
+  archiveMeta: {
+    lastArchivedCycle: null,
+    lastArchivedAt: null,
+    lastArchivedAtMs: 0,
+    lastArchivedCount: 0,
+    bannerDismissedFor: null
+  },
+  settingsTab: "storage",
   activePipeline: "arsitektur",
   arsitekturSubtype: "arsitektur",
   vfwoSubtype: "wo",
