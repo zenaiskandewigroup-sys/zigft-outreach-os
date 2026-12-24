@@ -73,6 +73,22 @@
           <span class="drawer-pill-count" id="nav-count-interior">0</span>
         </button>
 
+        <button type="button" class="drawer-item" data-view="cat-kontraktor" onclick="openCategoryHistory('kontraktor')">
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Riwayat Kontraktor</span>
+          </div>
+          <span class="drawer-pill-count" id="nav-count-kontraktor">0</span>
+        </button>
+
+        <button type="button" class="drawer-item" data-view="cat-developer" onclick="openCategoryHistory('developer')">
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Riwayat Developer Rumah</span>
+          </div>
+          <span class="drawer-pill-count" id="nav-count-developer">0</span>
+        </button>
+
         <button type="button" class="drawer-item" data-view="cat-wo" onclick="openCategoryHistory('wo')">
           <div class="drawer-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -94,7 +110,7 @@
         <button type="button" class="drawer-item" data-view="create-arsitektur" onclick="openPipelineCreator('arsitektur')">
           <div class="drawer-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
-            <span>Arsitektur Pipeline (5 Bubble)</span>
+            <span>Arsitektur / Kontraktor / Dev (6 Bubble)</span>
           </div>
         </button>
 
@@ -107,6 +123,13 @@
         </button>
 
         <div class="drawer-section-tag">Sistem & Database</div>
+
+        <button type="button" class="drawer-item" data-view="demos" onclick="switchView('demos')">
+          <div class="drawer-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Ubah / Tambah Link Demo</span>
+          </div>
+        </button>
 
         <button type="button" class="drawer-item" data-view="templates" onclick="switchView('templates')">
           <div class="drawer-item-left">
@@ -184,11 +207,11 @@
         <div>
           <div class="date-kicker" id="live-date-kicker">TODAY</div>
           <h1 class="hero-title">Your pipeline starts here.</h1>
-          <p class="hero-sub">Kelola seluruh draf cold outreach ZIGFT Studio (Arsitektur 5 Bubble, Closing Cepat, & VF/WO).</p>
+          <p class="hero-sub">Kelola seluruh draf cold outreach ZIGFT Studio (Arsitektur, Kontraktor, Developer 6 Bubble, Closing Cepat, & VF/WO).</p>
         </div>
         <div class="hero-btn-row">
           <button class="btn-primary" onclick="openPipelineCreator('arsitektur')">
-            <span>🏛️ + Arsitektur (5 Bubble)</span>
+            <span>🏛️ + High-Ticket (6 Bubble)</span>
           </button>
           <button class="btn-hot" onclick="switchView('closing-cepat')">
             <span>🔥 Closing Cepat</span>
@@ -231,7 +254,7 @@
               <span class="cnc-arrow">›</span>
             </div>
             <div class="cnc-title">Biro Arsitek</div>
-            <div class="cnc-sub">Studio & Konsultan Arsitektur (5 Bubble)</div>
+            <div class="cnc-sub">Studio & Konsultan Arsitektur (6 Bubble)</div>
           </div>
           <div class="cnc-foot">
             <span id="card-count-arsitektur">0 chat</span>
@@ -251,6 +274,36 @@
           <div class="cnc-foot">
             <span id="card-count-interior">0 chat</span>
             <span class="cnc-wa-tag" id="card-wa-interior">0 WA</span>
+          </div>
+        </button>
+
+        <button type="button" class="category-nav-card" onclick="openCategoryHistory('kontraktor')">
+          <div>
+            <div class="cnc-top">
+              <div class="cnc-icon">🏗️</div>
+              <span class="cnc-arrow">›</span>
+            </div>
+            <div class="cnc-title">Kontraktor</div>
+            <div class="cnc-sub">Kontraktor & Jasa Bangun (6 Bubble)</div>
+          </div>
+          <div class="cnc-foot">
+            <span id="card-count-kontraktor">0 chat</span>
+            <span class="cnc-wa-tag" id="card-wa-kontraktor">0 WA</span>
+          </div>
+        </button>
+
+        <button type="button" class="category-nav-card" onclick="openCategoryHistory('developer')">
+          <div>
+            <div class="cnc-top">
+              <div class="cnc-icon">🏘️</div>
+              <span class="cnc-arrow">›</span>
+            </div>
+            <div class="cnc-title">Developer Rumah</div>
+            <div class="cnc-sub">Pengembang Perumahan (6 Bubble)</div>
+          </div>
+          <div class="cnc-foot">
+            <span id="card-count-developer">0 chat</span>
+            <span class="cnc-wa-tag" id="card-wa-developer">0 WA</span>
           </div>
         </button>
 
@@ -302,7 +355,7 @@
 
       <div class="filter-pills" id="cat-pipeline-pills">
         <button type="button" class="filter-pill active" data-filter="all" onclick="setCategoryPipeFilter('all', this)">Semua Pipeline</button>
-        <button type="button" class="filter-pill" data-filter="arsitektur" onclick="setCategoryPipeFilter('arsitektur', this)">🏛️ Arsitektur (5 Bubble)</button>
+        <button type="button" class="filter-pill" data-filter="arsitektur" onclick="setCategoryPipeFilter('arsitektur', this)">🏛️ High-Ticket (6 Bubble)</button>
         <button type="button" class="filter-pill" data-filter="closing-cepat" onclick="setCategoryPipeFilter('closing-cepat', this)">🔥 Closing Cepat</button>
         <button type="button" class="filter-pill" data-filter="vfwo" onclick="setCategoryPipeFilter('vfwo', this)">VF / WO Kilat</button>
       </div>
@@ -335,6 +388,8 @@
             <button type="button" class="choice-btn" data-value="vf" onclick="selectCcCategory('vf', this)">VF (Vendor Furniture)</button>
             <button type="button" class="choice-btn" data-value="interior" onclick="selectCcCategory('interior', this)">Design Interior</button>
             <button type="button" class="choice-btn" data-value="arsitektur" onclick="selectCcCategory('arsitektur', this)">Biro Arsitek</button>
+            <button type="button" class="choice-btn" data-value="kontraktor" onclick="selectCcCategory('kontraktor', this)">Kontraktor</button>
+            <button type="button" class="choice-btn" data-value="developer" onclick="selectCcCategory('developer', this)">Developer Rumah</button>
           </div>
         </div>
 
@@ -383,7 +438,7 @@
         </div>
 
         <button type="button" class="btn-hot" style="width: 100%; padding: 14px;" onclick="generateClosingCepatChat()">
-          🔥 Render 4 Bubble Closing Cepat & Simpan
+          🔥 Render Bubble Closing Cepat & Simpan
         </button>
       </div>
 
@@ -402,17 +457,17 @@
         <div>
           <div class="date-kicker" id="create-kicker">OUTREACH GENERATOR</div>
           <h1 class="hero-title" id="create-heading">Arsitektur Pipeline</h1>
-          <p class="hero-sub" id="create-sub">Render lengkap 5 Bubble Arsitektur (Bubble 2 Apresiasi + Bubble 3 Study Case).</p>
+          <p class="hero-sub" id="create-sub">Render lengkap 6 Bubble High-Ticket (Bubble 2 Apresiasi + Bubble 3 Study Case + Demo + Pricelist + Follow Up).</p>
         </div>
       </div>
 
       <div class="pipeline-switcher">
         <button type="button" class="pipeline-tab active" id="tab-pipe-arsitektur" onclick="setActivePipeline('arsitektur')">
           <div class="pt-top">
-            <span>Arsitektur & Interior</span>
+            <span>Arsitektur / Kontraktor / Dev</span>
             <span>🏛️</span>
           </div>
-          <div class="pt-sub">5 Bubble Lengkap • 3–7 Hari</div>
+          <div class="pt-sub">6 Bubble Lengkap • 3–7 Hari</div>
         </button>
 
         <button type="button" class="pipeline-tab" id="tab-pipe-vfwo" onclick="setActivePipeline('vfwo')">
@@ -420,7 +475,7 @@
             <span>VF / WO Pipeline</span>
             <span>⚡</span>
           </div>
-          <div class="pt-sub">4 Bubble Kilat • Rp350rb</div>
+          <div class="pt-sub">4 Bubble Kilat • Rp800rb</div>
         </button>
       </div>
 
@@ -430,6 +485,8 @@
           <div class="choice-grid" id="arsitektur-subtype-grid">
             <button type="button" class="choice-btn selected" data-value="arsitektur" onclick="selectArsitekturSubtype('arsitektur', this)">Biro Arsitek</button>
             <button type="button" class="choice-btn" data-value="interior" onclick="selectArsitekturSubtype('interior', this)">Design Interior</button>
+            <button type="button" class="choice-btn" data-value="kontraktor" onclick="selectArsitekturSubtype('kontraktor', this)">Kontraktor</button>
+            <button type="button" class="choice-btn" data-value="developer" onclick="selectArsitekturSubtype('developer', this)">Developer Rumah</button>
           </div>
         </div>
 
@@ -443,7 +500,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" id="label-target-name" for="input-biro">Nama Biro Arsitektur</label>
+          <label class="form-label" id="label-target-name" for="input-biro">Nama Biro Arsitektur / Kontraktor / Developer</label>
           <input type="text" id="input-biro" class="form-input" placeholder="Contoh: Natabumi Studio" />
         </div>
 
@@ -471,7 +528,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" id="label-study-case">Study Case (Teks Bubble 3 "namun..." untuk Arsitektur)</label>
+          <label class="form-label" id="label-study-case">Study Case (Teks Bubble 3 "namun...")</label>
           <div class="choice-grid" id="studycase-choice-grid"></div>
         </div>
 
@@ -505,13 +562,13 @@
         </div>
 
         <button type="button" class="btn-primary" id="btn-generate-standard" style="width: 100%; padding: 13px;" onclick="generateAndSaveChat()">
-          Create Chat & Render 5 Bubbles
+          Create Chat & Render 6 Bubbles
         </button>
       </div>
 
       <div id="generated-output-wrapper" style="display:none;">
         <div class="section-head">
-          <span class="section-title" id="generated-output-title">Hasil Render Chat (5 Bubble Lengkap)</span>
+          <span class="section-title" id="generated-output-title">Hasil Render Chat (6 Bubble Lengkap)</span>
           <span class="hc-badge" id="rendered-label-badge">Tersimpan</span>
         </div>
         <div id="generated-bubbles-output" class="bubbles-container"></div>
@@ -524,7 +581,7 @@
         <div>
           <div class="date-kicker">TEMPLATE DATABASE</div>
           <h1 class="hero-title">Tambah Template</h1>
-          <p class="hero-sub">Simpan studi kasus baru (Bubble 3 "namun..." untuk Arsitektur, atau Bubble 2 untuk VF/WO).</p>
+          <p class="hero-sub">Simpan studi kasus baru (Bubble 3 "namun..." untuk Arsitektur/Kontraktor/Dev, atau Bubble 2 untuk VF/WO).</p>
         </div>
       </div>
 
@@ -534,7 +591,7 @@
         <div class="form-group">
           <label class="form-label">Pipeline Tujuan Template</label>
           <div class="choice-grid" id="tpl-pipeline-grid">
-            <button type="button" class="choice-btn selected" data-value="arsitektur" onclick="selectTplPipeline('arsitektur', this)">Arsitektur (Bubble 3 "namun...")</button>
+            <button type="button" class="choice-btn selected" data-value="arsitektur" onclick="selectTplPipeline('arsitektur', this)">Arsitektur / Kontraktor / Dev (Bubble 3 "namun...")</button>
             <button type="button" class="choice-btn" data-value="vfwo" onclick="selectTplPipeline('vfwo', this)">VF / WO Kilat (Bubble 2)</button>
           </div>
         </div>
@@ -568,7 +625,20 @@
       <div id="template-list" class="history-list"></div>
     </section>
 
-    <!-- ================= VIEW 4: SETTINGS & STORAGE ENGINE ================= -->
+    <!-- ================= VIEW 4: UBAH / TAMBAH LINK DEMO ================= -->
+    <section id="view-demos" class="view-panel">
+      <div class="hero-section">
+        <div>
+          <div class="date-kicker">DEMO LINK MANAGER</div>
+          <h1 class="hero-title">Ubah / Tambah Link Demo</h1>
+          <p class="hero-sub">Atur link demo website tiap kategori tanpa edit kode. Jika kosong (seperti Developer Rumah), tombol kirim & salin otomatis diblokir.</p>
+        </div>
+      </div>
+
+      <div id="demo-links-form-list" class="history-list"></div>
+    </section>
+
+    <!-- ================= VIEW 5: SETTINGS & STORAGE ENGINE ================= -->
     <section id="view-settings" class="view-panel">
       <div class="hero-section">
         <div>
