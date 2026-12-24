@@ -1548,3 +1548,131 @@ body {
   font-size: 13.5px;
   line-height: 1.6;
 }
+/* ================= AUTO-ARCHIVE BANNER & DATABASE BACKUP ================= */
+.archive-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(200, 169, 107, 0.13) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--accent-gold-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.archive-banner-text {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.5;
+  flex: 1 1 220px;
+}
+
+.archive-banner-text strong {
+  color: var(--accent-gold);
+}
+
+.archive-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.settings-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+}
+
+.settings-tab {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.settings-tab:hover {
+  color: var(--text-primary);
+}
+
+.settings-tab.active {
+  background: var(--accent-gold-bg);
+  border-color: var(--accent-gold-border);
+  color: var(--accent-gold);
+}
+
+.archive-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 480px) {
+  .archive-status-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.archive-stat-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.asb-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.asb-value {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.asb-sub {
+  font-size: 11.5px;
+  color: var(--accent-gold);
+  margin-top: 3px;
+}
+
+.archive-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.archive-cat-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+}
+
+.archive-cat-chip strong {
+  color: var(--text-primary);
+}
