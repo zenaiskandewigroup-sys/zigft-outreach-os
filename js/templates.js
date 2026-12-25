@@ -1,63 +1,63 @@
 /* =========================================================================
    ZIGFT OUTREACH OS — DATABASE TEMPLATE & STUDY CASE
-   (9 Template High-Ticket Soft Non-Sales + 8 Template VF/WO Rp800.000)
+   (9 Template High-Ticket Gaya Ringkas Idris + 8 Template VF/WO Rp800.000)
    ========================================================================= */
 const DEFAULT_TEMPLATES = [
-  /* --- PIPELINE 1: HIGH-TICKET (ARSITEKTUR / INTERIOR / KONTRAKTOR / DEVELOPER) --- */
-  /* Dipakai sebagai blok diagnosa + solusi di dalam Bubble 2 (tanpa bahasa sales kaku) */
+  /* --- PIPELINE 1: HIGH-TICKET (KONTRAKTOR / DEVELOPER / ARSITEKTUR / INTERIOR) --- */
+  /* Dipakai sebagai kalimat diagnosa di dalam Bubble 2 (maksimal 450 karakter total) */
   {
     id: "tpl_no_web",
     pipeline: "arsitektur",
     label: "Tidak Ada Website",
-    body: `cuma pas saya coba cari, kelihatannya [nama biro] belum ada halaman web resminya ya. padahal kalau profil sama [karya proyek] sudah terkumpul rapi di satu alamat web sendiri, [tujuan klien] yang mampir dari IG lebih gampang lihat hasil kerja tanpa harus scroll jauh ke bawah.\n\nkebetulan kami biasa bantu buatkan web seperti itu menyesuaikan karakter [istilah studio], pengerjaannya sekitar 3-7 hari kerja.`
+    body: `namun di IG belum ada web resmi sehingga [tujuan klien] harus scroll manual untuk cek [karya proyek].`
   },
   {
     id: "tpl_parked_domain",
     pipeline: "arsitektur",
     label: "Domain Belum Terhubung",
-    body: `cuma waktu saya coba klik [link website], sepertinya domainnya belum tersambung ke halaman yang aktif ya, jadi [tujuan klien] belum bisa langsung lihat profil maupun [karya proyek] dari sana.\n\nbiasanya kami bantu rapikan sekaligus aktifkan lagi tampilannya biar nyambung sama ciri khas [nama biro], pengerjaan sekitar 3-7 hari kerja.`
+    body: `namun [link website] belum aktif sehingga [tujuan klien] belum bisa cek [karya proyek] di sana.`
   },
   {
     id: "tpl_linktree_no_web",
     pipeline: "arsitektur",
     label: "Panel Terpisah di Linktree, Tidak Ada Website",
-    body: `cuma saya lihat tautan infonya masih terpisah di beberapa tombol linktree dan belum mengarah ke halaman web sendiri. kadang buat [tujuan klien] baru, informasi yang kepisah gitu bikin mereka bingung harus buka yang mana dulu kalau mau lihat [karya proyek].\n\nbiasanya kami bantu satukan semuanya ke satu halaman web yang lebih ringkas menyesuaikan identitas [nama biro], sekitar 3-7 hari kerja.`
+    body: `namun link di bio masih linktree tanpa web resmi sehingga info [karya proyek] masih terpisah.`
   },
   {
     id: "tpl_linktree_has_web",
     pipeline: "arsitektur",
     label: "Panel Terpisah di Linktree Tapi Ada Website",
-    body: `cuma pas saya lihat alurnya, di bio masih terbagi ke beberapa tombol linktree padahal sudah ada [link website]. jadi pengalaman [tujuan klien] waktu mau cek profil dan [karya proyek] terasa agak kepotong dan nggak langsung ke intinya.\n\nbiasanya kami bantu rapikan semuanya jadi satu alur yang enak dilihat langsung di web resmi [nama biro], estimasi sekitar 3-7 hari kerja.`
+    body: `namun bio masih linktree padahal ada [link website], alur cek [karya proyek] jadi terpotong.`
   },
   {
     id: "tpl_simple_web",
     pipeline: "arsitektur",
     label: "Website Terlalu Sederhana / Polos",
-    body: `cuma pas saya mampir ke [link website], tampilannya masih agak polos dibandingkan kualitas pengerjaan yang ada di instagram. rasanya sayang aja kalau karakter rapi dari [nama biro] nggak ikut kebawa waktu [tujuan klien] buka webnya.\n\nbiasanya kami bantu susun ulang tampilannya biar lebih selaras sama kualitas [karya proyek] dan penjelasan layanan [nama biro], sekitar 3-7 hari kerja.`
+    body: `namun tampilan [link website] masih polos sehingga belum selevel dengan [karya proyek] di IG.`
   },
   {
     id: "tpl_outdated_web",
     pipeline: "arsitektur",
     label: "Website Desain Terlihat Jadul",
-    body: `cuma pas saya buka [link website], tata letaknya kelihatan masih gaya lama dibanding hasil proyek terbaru [nama biro] di instagram. soalnya banyak [tujuan klien] yang pertama kali nilai keseriusan [bidang usaha] justru dari tampilan web yang mereka buka.\n\nbiasanya kami bantu perbarui desain dan susunan halamannya biar lebih segar dan enak dibaca di HP, pengerjaan sekitar 3-7 hari kerja.`
+    body: `namun desain [link website] masih gaya lama sehingga kurang selaras dengan kualitas di IG.`
   },
   {
     id: "tpl_unresponsive_web",
     pipeline: "arsitektur",
     label: "Website Kurang Responsif di Layar HP",
-    body: `cuma pas saya cek [link website] lewat layar HP, susunan gambar dan teksnya agak kurang nyaman dibaca. padahal kebanyakan [tujuan klien] yang klik link dari bio instagram kan bukanya langsung dari ponsel.\n\nbiasanya kami bantu rapikan ulang tata letaknya biar mulus di layar HP maupun desktop, lengkap sama susunan [karya proyek] dan info layanan, sekitar 3-7 hari kerja.`
+    body: `namun [link website] kurang rapi di layar HP sehingga [tujuan klien] sulit cek [karya proyek].`
   },
   {
     id: "tpl_error_web",
     pipeline: "arsitektur",
     label: "Website Error / Tidak Dapat Diakses",
-    body: `cuma waktu saya coba buka tautan [link website], halamannya lagi nggak bisa diakses ya. lumayan sayang juga kalau ada [tujuan klien] yang pengen cek profil dan [karya proyek] lebih lanjut tapi berhenti di halaman error.\n\nbiasanya kami bantu bangun ulang halaman baru yang ringan dan stabil menyesuaikan gaya [nama biro], pengerjaan sekitar 3-7 hari kerja.`
+    body: `namun [link website] lagi error saat dibuka sehingga [tujuan klien] gagal cek [karya proyek].`
   },
   {
     id: "tpl_outdated_unresponsive_web",
     pipeline: "arsitektur",
     label: "Website Usang / Linktree & Kredibilitas Firma",
-    body: `cuma pas saya cek tautan di bio, alurnya masih kepisah di linktree dan tampilan [link website] juga masih agak lama [rekam jejak]. buat [tujuan klien] yang lagi banding-bandingin pilihan, biasanya info yang terpusat dan rapi bikin mereka lebih yakin buat lanjut diskusi.\n\nbiasanya kami bantu gabungkan semua info penting itu ke satu tampilan web resmi yang rapi dan nyaman di HP, sekitar 3-7 hari kerja.`
+    body: `namun bio masih linktree dan [link website] masih jadul [rekam jejak], info jadi kurang terpusat.`
   },
 
   /* --- PIPELINE 2: VENDOR FURNITURE (VF) & WEDDING ORGANIZER (WO) KILAT --- */
@@ -126,7 +126,7 @@ function mergeTemplatesSafely(listA, listB) {
   const defaultIds = new Set(DEFAULT_TEMPLATES.map(d => d.id));
   const map = new Map();
 
-  /* Selalu muat 9 template terbaru High-Ticket + 8 template VF/WO terbaru */
+  /* Selalu muat 9 template High-Ticket terbaru + 8 template VF/WO */
   DEFAULT_TEMPLATES.forEach(def => {
     map.set(def.id, { ...def });
   });
