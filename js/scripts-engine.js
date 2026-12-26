@@ -1,7 +1,8 @@
 /* =========================================================================
    ZIGFT OUTREACH OS — MESIN PEMBANGUN SCRIPT BUBBLE
-   (Struktur Baru 5 Bubble Gaya Idris <= 450 Karakter untuk Kontraktor /
-   Developer Real Estate / Biro Arsitektur / Design Interior)
+   - High-Ticket Normal: 5 Bubble (Rp2.500.000 / Rp5.500.000 / Rp9.500.000)
+   - High-Ticket Closing Cepat (Kontraktor/Dev/Arsitek/Interior): Rp1.700.000
+   - Low-Ticket Closing Cepat (WO/VF) & VF/WO Pipeline: Tetap Rp800.000
    ========================================================================= */
 const OFFICIAL_SITE_URL = "https://zigft.vercel.app/";
 
@@ -116,8 +117,14 @@ function formatBubbleTitleWithLimit(label, text) {
     : `${label} (${len}/450)`;
 }
 
+/* Harga 3 tier resmi — khusus pipeline High-Ticket NORMAL */
 function buildHighTicketPricingBubble() {
   return `untuk rincian paketnya bisa dicek di ${OFFICIAL_SITE_URL} (aktif selamanya, estimasi 3-7 hari kerja, domain khusus terpisah):\n\n1. 1 halaman eksklusif: Rp2.500.000\n2. multi-page (5 halaman): Rp5.500.000\n3. full catalog (8 halaman): Rp9.500.000\n\npembayaran DP 50% di awal, pelunasan 50% setelah web selesai dicek. koordinasi 100% tertulis di WA agar rapi. kira-kira lebih pas opsi 1, 2, atau 3?`;
+}
+
+/* Harga terkunci Rp1.700.000 — khusus High-Ticket di CLOSING CEPAT */
+function buildClosingCepatHighTicketPricingBubble(biro) {
+  return `untuk biaya pembuatannya Rp1.700.000 terima beres (aktif selamanya, estimasi 3-7 hari kerja, domain khusus terpisah).\n\npembayaran DP 50% (Rp850.000) di awal, pelunasan 50% (Rp850.000) setelah web selesai dicek. koordinasi 100% tertulis di WA agar rapi.\n\nkira-kira mau langsung lanjut proses untuk ${biro}?`;
 }
 
 function buildClosingCepatBubbles(data) {
@@ -135,8 +142,8 @@ function buildClosingCepatBubbles(data) {
     ? (/^(admin|pak|bapak|bu|ibu)\b/i.test(contactNote) ? `${contactNote} tim ${biro}` : `bapak/ibu ${contactNote} tim ${biro}`)
     : `bapak/ibu tim ${biro}`;
 
-  /* HIGH-TICKET (KONTRAKTOR / DEVELOPER / ARSITEKTUR) — STRUKTUR BARU B1–B5 */
-  if (cat === "arsitektur" || cat === "kontraktor" || cat === "developer") {
+  /* HIGH-TICKET CLOSING CEPAT (KONTRAKTOR / DEVELOPER / ARSITEKTUR / INTERIOR) — KUNCI RP1.700.000 */
+  if (cat === "arsitektur" || cat === "kontraktor" || cat === "developer" || cat === "interior") {
     const prof = getHighTicketProfile(cat);
     const blockReason = demoMissing ? `Link demo ${CATEGORY_META[cat].shortTitle} belum diisi di menu Ubah/Tambah Link Demo.` : "";
 
@@ -162,20 +169,20 @@ function buildClosingCepatBubbles(data) {
 
     const bubble3 = `${demoText}\n\ndi atas itu ${prof.demoKonsep}. nantinya isi dan warna disesuaikan penuh dengan ${biro}.\n\n${prof.tanyaSpesifik}`;
 
-    const bubble4 = buildHighTicketPricingBubble();
+    const bubble4 = buildClosingCepatHighTicketPricingBubble(biro);
 
-    const bubble5 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa singkat. apakah contoh web dan rincian paket kemarin sudah sempat dicek? jika ada yang ingin dibahas atau memang belum jadi prioritas dulu, kabari saja ya. terima kasih.`;
+    const bubble5 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa singkat. apakah contoh web dan rincian biaya kemarin sudah sempat dicek? jika ada yang ingin dibahas atau memang belum jadi prioritas dulu, kabari saja ya. terima kasih.`;
 
     return [
       { title: formatBubbleTitleWithLimit(bubble1Base, bubble1), text: bubble1, highlight: false, waNumber, blockReason },
       { title: formatBubbleTitleWithLimit("Bubble 2 — Intro, Observasi & Solusi", bubble2), text: bubble2, highlight: true, waNumber, blockReason },
       { title: formatBubbleTitleWithLimit(`Bubble 3 — Demo ${CATEGORY_META[cat].shortTitle}`, bubble3), text: bubble3, highlight: true, waNumber, blockReason },
-      { title: formatBubbleTitleWithLimit("Bubble 4 — Paket & Pembayaran", bubble4), text: bubble4, highlight: true, waNumber, blockReason },
+      { title: formatBubbleTitleWithLimit("Bubble 4 — Biaya Khusus Rp1.700.000", bubble4), text: bubble4, highlight: true, waNumber, blockReason },
       { title: formatBubbleTitleWithLimit("Bubble 5 — Follow Up Singkat", bubble5), text: bubble5, highlight: false, waNumber, blockReason }
     ];
   }
 
-  /* VF / WO / INTERIOR CLOSING CEPAT (TETAP 4 BUBBLE RP800.000) */
+  /* LOW-TICKET CLOSING CEPAT (WO / VF) — TETAP RP800.000 */
   const bubble1Title = cond === "followup"
     ? "Bubble 1 — Ketuk Pintu (Lewati Jika Kemarin Sudah Dibalas)"
     : "Bubble 1 — Ketuk Pintu (Untuk Prospek Baru)";
