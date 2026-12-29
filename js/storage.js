@@ -69,9 +69,7 @@ function getItemCategory(item) {
 
 function getItemTotalBubbles(item) {
   const pipe = (item && item.pipeline) || "arsitektur";
-  const cat = getItemCategory(item);
   if (pipe === "arsitektur") return 5;
-  if (pipe === "closing-cepat" && ["arsitektur", "kontraktor", "developer", "interior"].includes(cat)) return 5;
   return 4;
 }
 
