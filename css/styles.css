@@ -1005,6 +1005,12 @@ body {
   max-width: 100%;
 }
 
+.hc-badge.gold {
+  background: var(--accent-gold-bg);
+  border-color: var(--accent-gold-border);
+  color: var(--accent-gold);
+}
+
 .hc-badge.vfwo {
   background: var(--accent-green-bg);
   border-color: rgba(52, 181, 108, 0.32);
@@ -1116,6 +1122,15 @@ body {
   margin-bottom: 8px;
 }
 
+.form-label code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-gold);
+  background: var(--accent-gold-bg);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
 .form-hint {
   font-size: 11.5px;
   color: var(--text-muted);
@@ -1144,6 +1159,28 @@ body {
   min-height: 150px;
   resize: vertical;
   line-height: 1.58;
+}
+
+/* Diagnosis Live Preview Box */
+.diag-preview-box {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  font-size: 12.5px;
+  color: #DFDDD6;
+  line-height: 1.55;
+}
+
+.diag-preview-box .diag-preview-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
 }
 
 /* Option Choice Buttons */
@@ -1316,6 +1353,41 @@ body {
   flex-shrink: 0;
 }
 
+/* Segmented Role Toggle (Admin / Owner) */
+.role-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  gap: 2px;
+}
+
+.role-toggle-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.role-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.role-toggle-btn.active {
+  background: var(--accent-gold-bg);
+  border-color: var(--accent-gold-border);
+  color: var(--accent-gold);
+}
+
 .bubble-check-btn {
   display: inline-flex;
   align-items: center;
@@ -1385,6 +1457,19 @@ body {
   padding: 14px;
   user-select: text;
   -webkit-user-select: text;
+}
+
+.bubble-body.is-dual {
+  white-space: normal;
+}
+
+.bubble-variant-pane {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble-variant-pane[hidden] {
+  display: none;
 }
 
 /* ================= FULL-PAGE HISTORY DETAIL OVERLAY ================= */
@@ -1504,6 +1589,113 @@ body {
   flex-wrap: wrap;
 }
 
+/* ================= OWNER NAME OPTIONAL MODAL ================= */
+.owner-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: rgba(8, 9, 11, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.18s ease;
+}
+
+.owner-modal-backdrop[hidden] {
+  display: none;
+}
+
+.owner-modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(180deg, #1B1D22 0%, #15161A 100%);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.owner-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.owner-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.owner-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.owner-modal-close:hover {
+  border-color: var(--accent-gold-border);
+  color: var(--text-primary);
+}
+
+.owner-modal-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.owner-modal-desc em {
+  color: #E7E5DF;
+}
+
+.owner-prefix-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.owner-prefix-chip {
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.owner-prefix-chip.active {
+  background: var(--accent-gold-bg);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.owner-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
 /* Placeholder Helper Chips */
 .chip-row {
   display: flex;
@@ -1548,6 +1740,7 @@ body {
   font-size: 13.5px;
   line-height: 1.6;
 }
+
 /* ================= AUTO-ARCHIVE BANNER & DATABASE BACKUP ================= */
 .archive-banner {
   display: flex;
