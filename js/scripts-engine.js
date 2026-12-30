@@ -3,15 +3,76 @@
    - High-Ticket Normal: 5 Bubble (Rp2.500.000 / Rp5.500.000 / Rp9.500.000)
    - VF/WO Pipeline Normal: 4 Bubble (Rp800.000)
    - Closing Cepat (Semua Kategori): 4 Bubble (B1–B4)
-       • WO & VF                  : Rp800.000 (24-48 jam, DP Rp400.000)
-       • Arsitektur & Interior    : Rp1.700.000 (3-5 hari kerja, DP Rp850.000)
-       • Kontraktor & Developer   : Rp9.500.000 (5-7 hari kerja, DP Rp4.750.000)
+       • WO & VF                : Rp800.000 (24-48 jam, DP Rp400.000) + Toggle Admin/Owner
+       • Arsitektur & Interior  : Rp1.700.000 (3-5 hari kerja, DP Rp850.000)
+       • Kontraktor & Developer : Rp9.500.000 (5-7 hari kerja, DP Rp4.750.000)
    ========================================================================= */
 const OFFICIAL_SITE_URL = "https://zigft.vercel.app/";
-const WO_ACTIVE_CLIENT_URL = "https://uniq-wedding-organizer.vercel.app/";
+const WO_CONCEPT_DEMO_URL = "https://senaya-sandy.vercel.app/";
+
+/* 5 preset diagnosis utama (WO & VF) + kompatibilitas canva/carrd */
+const LOW_TICKET_DIAGNOSIS_PRESETS = [
+  {
+    id: "bio_wa",
+    label: "Bio ke WA",
+    woText: "link di bio langsung ke WA sehingga calon pengantin belum bisa cek paket dan foto di 1 halaman",
+    vfText: "link di bio langsung ke WA sehingga calon klien belum bisa cek layanan dan foto di 1 halaman"
+  },
+  {
+    id: "linktree",
+    label: "Linktree / Biolink",
+    woText: "link di bio masih pakai kumpulan tautan sehingga foto paket dan harga belum menyatu rapi",
+    vfText: "link di bio masih pakai kumpulan tautan sehingga foto hasil pengerjaan dan kisaran harga belum menyatu rapi"
+  },
+  {
+    id: "no_link",
+    label: "Belum Ada Link",
+    woText: "di bio IG belum ada tautan web katalog sehingga admin masih harus kirim pricelist satu per satu",
+    vfText: "di bio IG belum ada tautan web katalog sehingga admin masih harus kirim rincian harga satu per satu"
+  },
+  {
+    id: "ig_only",
+    label: "IG Only (Scroll)",
+    woText: "portofolio acara sudah rapi di feed, tapi calon pengantin masih harus scroll untuk cari info paket",
+    vfText: "portofolio pengerjaan sudah rapi di feed, tapi calon klien masih harus scroll untuk cari info harga dan layanan"
+  },
+  {
+    id: "sorotan_penuh",
+    label: "Sorotan Penuh",
+    woText: "info paket masih tersebar di sorotan/highlight IG sehingga kurang praktis saat dibagikan lewat WA",
+    vfText: "info layanan masih tersebar di sorotan/highlight IG sehingga kurang praktis saat dibagikan lewat WA"
+  },
+  {
+    id: "canva",
+    label: "Canva / PDF",
+    woText: "pricelist dan katalognya masih berupa file canva/PDF terpisah sehingga kurang praktis dibuka lewat HP",
+    vfText: "pricelist dan katalognya masih berupa file canva/PDF terpisah sehingga kurang praktis dibuka lewat HP"
+  },
+  {
+    id: "carrd",
+    label: "Carrd / Ringkas",
+    woText: "tautan di bio masih ringkas dan belum memuat foto serta pricelist dalam 1 halaman web lengkap",
+    vfText: "tautan di bio masih ringkas dan belum memuat foto hasil pengerjaan serta rincian layanan dalam 1 halaman lengkap"
+  }
+];
+
+const LOW_TICKET_DIAGNOSIS_ALIASES = {
+  noweb: "no_link",
+  biolink: "linktree"
+};
 
 function sanitizeDomain(rawUrl) {
   return (rawUrl || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+}
+
+function stripTrailingPunctuation(text) {
+  return String(text || "").trim().replace(/[.!?]+$/g, "").trim();
+}
+
+function lowerFirstChar(text) {
+  const clean = String(text || "").trim();
+  if (!clean) return "";
+  return clean.charAt(0).toLowerCase() + clean.slice(1);
 }
 
 function getHighTicketProfile(cat) {
@@ -71,9 +132,10 @@ function fillPlaceholders(rawText, data, catOverride) {
   const cat = catOverride || getItemCategory(data);
   const prof = getHighTicketProfile(cat);
   const cleanWeb = sanitizeDomain(data.website);
-  const jenisUsaha = data.vfwoSubtype === "vf"
+  const subType = data.vfwoSubtype || (cat === "vf" ? "vf" : (cat === "interior" ? "interior" : "wo"));
+  const jenisUsaha = subType === "vf"
     ? "vendor furniture dan interior custom"
-    : (data.vfwoSubtype === "interior" ? "kontraktor dan studio design interior" : "vendor pernikahan dan wedding organizer");
+    : (subType === "interior" ? "kontraktor dan studio design interior" : "vendor pernikahan dan wedding organizer");
 
   const tahun = (data.tahunBerdiri || "").trim();
   const sertifikat = (data.namaSertifikat || "").trim();
@@ -87,7 +149,7 @@ function fillPlaceholders(rawText, data, catOverride) {
   }
 
   let out = String(rawText || "");
-  out = out.replace(/\[\s*nama\s*(?:biro|studio|target|usaha)(?:\/architect-nya)?\s*\]/gi, data.biro || "");
+  out = out.replace(/\[\s*nama\s*(?:biro|studio|target|usaha|wo|bisnis)(?:\/architect-nya)?\s*\]/gi, data.biro || "");
   out = out.replace(/\[\s*(?:tanggal|jam|waktu)(?:\s*\/?\s*(?:tanggal|jam|waktu))?\s*posting(?:an)?\s*\]/gi, data.postDate || "");
   out = out.replace(/\[\s*(?:isi|topik)\s*postingan\s*\]/gi, data.postTopic || "");
   out = out.replace(/\[\s*(?:link\s*)?website\s*\]/gi, cleanWeb || "website resmi");
@@ -106,6 +168,85 @@ function stripTrailingPermissionQuestion(text) {
     .replace(/\s*boleh saya tunjukkan contoh website demonya\??\s*$/i, "")
     .replace(/\s*boleh saya kirimkan contoh tampilannya\??\s*$/i, "")
     .trim();
+}
+
+function extractDiagnosisClauseFromTemplate(rawBody, data, cat) {
+  let text = fillPlaceholders(rawBody || "", { ...data, vfwoSubtype: cat === "vf" ? "vf" : "wo" }, cat);
+  /* Potong pembuka sapaan / penawaran jika berasal dari template full VF/WO */
+  text = text.replace(/^\s*(?:selamat\s+\w+|halo|terima kasih\s+responsnya)[^.]*\.\s*/i, "");
+  text = text.replace(/^\s*saya\s+idris\s+dari\s+ZIGFT\s+studio[^.]*\.\s*/i, "");
+  text = text.replace(/\s*kami\s+(?:biasa\s+)?bantu\s+[\s\S]*$/i, "");
+  text = stripTrailingPermissionQuestion(text);
+  return lowerFirstChar(stripTrailingPunctuation(text));
+}
+
+function getLowTicketDiagnosisPresets(cat = "wo") {
+  const isVf = cat === "vf";
+  const builtIn = LOW_TICKET_DIAGNOSIS_PRESETS.map(p => ({
+    id: p.id,
+    label: p.label,
+    source: "builtin",
+    text: isVf ? p.vfText : p.woText
+  }));
+
+  const seenIds = new Set(builtIn.map(p => p.id));
+  const stdTemplates = (typeof state !== "undefined" && Array.isArray(state.templates))
+    ? state.templates.filter(t => t && t.pipeline === "vfwo")
+    : [];
+
+  stdTemplates.forEach(tpl => {
+    const id = `tpl_diag_${tpl.id}`;
+    if (seenIds.has(id)) return;
+    seenIds.add(id);
+    builtIn.push({
+      id,
+      rawTemplateId: tpl.id,
+      label: tpl.label || tpl.id,
+      source: "vfwo_template",
+      rawBody: tpl.body || ""
+    });
+  });
+
+  return builtIn;
+}
+
+function resolveLowTicketDiagnosis(condOrId, data, cat = "wo") {
+  const rawKey = String(condOrId || "").trim() || "no_link";
+  const key = LOW_TICKET_DIAGNOSIS_ALIASES[rawKey] || rawKey;
+  const presets = getLowTicketDiagnosisPresets(cat);
+  const match = presets.find(p => p.id === key || p.rawTemplateId === key);
+
+  if (match) {
+    if (match.source === "vfwo_template") {
+      const clause = extractDiagnosisClauseFromTemplate(match.rawBody, data, cat);
+      if (clause) return clause;
+    } else if (match.text) {
+      return stripTrailingPunctuation(match.text);
+    }
+  }
+
+  /* Fallback: coba cari langsung di state.templates bila user mengirim templateId */
+  if (typeof state !== "undefined" && Array.isArray(state.templates)) {
+    const tpl = state.templates.find(t => t && t.id === rawKey);
+    if (tpl && tpl.body) {
+      const clause = extractDiagnosisClauseFromTemplate(tpl.body, data, cat);
+      if (clause) return clause;
+    }
+  }
+
+  const defaultPreset = LOW_TICKET_DIAGNOSIS_PRESETS.find(p => p.id === "no_link");
+  return cat === "vf" ? defaultPreset.vfText : defaultPreset.woText;
+}
+
+function formatOwnerSalutation(rawOwnerName, biro, includeFromBusiness = false) {
+  const clean = String(rawOwnerName || "").trim();
+  if (!clean) {
+    return includeFromBusiness ? `pak owner dari ${biro}` : "pak owner";
+  }
+  if (/^(pak|bapak|bu|ibu|mas|mbak|kak|bang|ko|ci|om|tante)\b/i.test(clean)) {
+    return clean;
+  }
+  return `pak ${clean}`;
 }
 
 function ensureEndingPeriod(text) {
@@ -133,17 +274,21 @@ function buildHighTicketPricingBubble() {
 
 function buildClosingCepatBubbles(data) {
   const cat = data.ccCategory || getItemCategory(data) || "wo";
-  const cond = data.ccCondition || "noweb";
+  const condRaw = data.ccDiagnosis || data.ccCondition || "no_link";
   const timeWord = data.time || "pagi";
   const biro = data.biro || "";
   const contactNote = (data.ccContact || "").trim();
+  const ownerName = (data.ccOwnerName || "").trim();
+  const activeRole = data.ccTargetRole === "owner" ? "owner" : "admin";
   const waNumber = normalizeWaNumber(data.waNumber || "");
-  const isFollowup = cond === "followup";
+  const isFollowup = condRaw === "followup";
 
   const sapaanKhusus = contactNote
     ? (/^(admin|pak|bapak|bu|ibu)\b/i.test(contactNote) ? `${contactNote} tim ${biro}` : `bapak/ibu ${contactNote} tim ${biro}`)
     : `bapak/ibu tim ${biro}`;
-  const sapaanSingkat = contactNote || "bapak/ibu";
+  const sapaanSingkatAdmin = contactNote || "bapak/ibu";
+  const ownerSapaanB2 = formatOwnerSalutation(ownerName, biro, true);
+  const ownerSapaanSingkat = formatOwnerSalutation(ownerName, biro, false);
 
   const obsPrefix = isFollowup ? "kemarin sempat lihat IG" : "sempat lihat IG";
   const b1Label = isFollowup
@@ -157,72 +302,115 @@ function buildClosingCepatBubbles(data) {
     ? `Link demo ${CATEGORY_META[cat].shortTitle} belum diisi di menu Ubah/Tambah Link Demo.`
     : "";
 
-  /* ================= 1. WEDDING ORGANIZER (Rp800.000) ================= */
-  if (cat === "wo") {
-    let woGap = "tapi belum ada link web katalog";
-    if (cond === "biolink") {
-      woGap = "tapi tautan di bio masih terpecah ke link aggregator";
-    } else if (cond === "canva") {
-      woGap = "tapi pricelist dan katalognya masih berupa file canva/PDF terpisah";
-    } else if (cond === "carrd") {
-      woGap = "tapi tautan di bio masih ringkas dan belum memuat web katalog lengkap";
-    }
+  /* ================= 1. LOW-TICKET: WO & VF (Rp800.000 + TOGGLE ADMIN/OWNER) ================= */
+  if (cat === "wo" || cat === "vf") {
+    const isWo = cat === "wo";
+    const refUrl = isWo ? WO_CONCEPT_DEMO_URL : demoText;
+    const blockReason = isWo ? "" : demoBlockReason;
+    const diagText = resolveLowTicketDiagnosis(isFollowup ? "no_link" : condRaw, data, cat);
 
-    const bubble1 = `selamat ${timeWord} ${sapaanKhusus}, saya idris dari ZIGFT studio. apakah saya terhubung dengan admin atau bagian management ${biro}?`;
+    const ownerFeedLine = isWo
+      ? "portofolio acara sudah rapi di feed, tapi calon pengantin masih harus scroll untuk cari info paket"
+      : "portofolio pengerjaan sudah rapi di feed, tapi calon klien masih harus scroll untuk cari info harga dan layanan";
+    const customerTerm = isWo ? "calon pengantin" : "calon klien";
+    const assetTerm = isWo ? "paket" : "layanan";
+    const askTerm = isWo ? "tanya pricelist atau cek foto dekor dulu" : "tanya kisaran harga atau cek foto hasil pengerjaan dulu";
+    const sendTerm = isWo ? "pricelist dan foto portofolio" : "rincian layanan dan foto hasil pengerjaan";
 
-    const bubble2 = isFollowup
-      ? `selamat ${timeWord} ${sapaanKhusus}, izin menyusulkan contoh web klien aktif yang sudah selesai kami kerjakan agar lebih mudah ditinjau:\n\n${WO_ACTIVE_CLIENT_URL}\n\nkami bantu buatkan web katalog WO siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). isi, warna, dan paket disesuaikan penuh. di ${biro}, calon pengantin lebih sering tanya pricelist atau cek foto dekor dulu?`
-      : `terima kasih responsnya ${sapaanKhusus}. saya idris dari ZIGFT studio. ${obsPrefix} ${biro}, portofolio acaranya rapi ${woGap} sehingga admin masih harus kirim pricelist dan foto satu per satu ke calon pengantin.\n\nkami bantu buatkan web katalog WO siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). ini contoh klien aktif yang sudah selesai kami kerjakan:\n${WO_ACTIVE_CLIENT_URL}\n\nisi, warna, dan paket disesuaikan penuh. di ${biro}, calon pengantin lebih sering tanya pricelist atau cek foto dekor dulu?`;
+    /* B1 */
+    const b1Admin = `${sapaanKhusus}, saya idris dari ZIGFT studio. mau pastikan sebentar, ini langsung terhubung dengan admin ${biro} ya?`;
+    const b1Owner = b1Admin;
 
-    const bubble3 = `siap, terima kasih infonya ${sapaanSingkat}. berarti bagian itu memang pas ditaruh di halaman depan supaya admin tinggal kirim 1 link rapi ke calon pengantin.\n\nuntuk pengerjaannya cukup kirim pricelist dan foto portofolio saja, sisanya kami susun sampai online dalam 24-48 jam (Rp800.000 sekali bayar, DP 50% = Rp400.000 di awal).\n\nrencana ini mau dicek dulu atau diteruskan ke pemilik untuk dibahas?`;
+    /* B2 */
+    const b2Admin = isFollowup
+      ? `selamat ${timeWord} ${sapaanKhusus}, izin menyusulkan contoh tampilan konsep yang sempat kami sampaikan kemarin agar lebih mudah ditinjau:\n${refUrl}\n\nkami bantu rapikan jadi 1 link web katalog siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). warna, foto, dan ${assetTerm} disesuaikan penuh. di ${biro}, ${customerTerm} lebih sering ${askTerm}?`
+      : `terima kasih responsnya ${sapaanKhusus}. saya idris dari ZIGFT studio.\n\nsempat lihat IG ${biro}, ${diagText}. kami bantu rapikan jadi 1 link web katalog siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). contoh tampilan konsepnya:\n${refUrl}\n\nwarna, foto, dan ${assetTerm} disesuaikan penuh. di ${biro}, ${customerTerm} lebih sering ${askTerm}?`;
 
-    const bubble4 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa singkat. apakah contoh web klien aktif dan rincian biaya Rp800.000 kemarin sudah sempat dicek atau diteruskan ke pemilik? jika ada yang ingin dibahas atau belum jadi prioritas dulu, kabari saja ya. terima kasih.`;
+    const b2Owner = isFollowup
+      ? `selamat ${timeWord} ${ownerSapaanB2}, izin menyusulkan contoh tampilan konsep yang sempat kami sampaikan kemarin agar lebih mudah ditinjau:\n${refUrl}\n\nkami bantu rapikan jadi 1 link web katalog siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). warna, foto, dan ${assetTerm} disesuaikan penuh. di ${biro}, ${customerTerm} lebih sering ${askTerm}?`
+      : `terima kasih responsnya ${ownerSapaanB2}. saya idris dari ZIGFT studio.\n\nsempat lihat IG ${biro}, ${ownerFeedLine}. kami bantu rapikan jadi 1 link web katalog siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). contoh tampilan konsepnya:\n${refUrl}\n\nwarna, foto, dan ${assetTerm} disesuaikan penuh. di ${biro}, ${customerTerm} lebih sering ${askTerm}?`;
+
+    /* B3 */
+    const b3Admin = `siap, terima kasih infonya ${sapaanSingkatAdmin}. berarti bagian itu memang pas ditaruh paling depan supaya ${customerTerm} tinggal buka 1 link saja.\n\ncukup kirim ${sendTerm} lewat chat WA ini, kami susun sampai online dalam 24-48 jam (Rp800.000 sekali bayar, aktif selamanya, domain khusus terpisah, DP 50% = Rp400.000 di awal, pelunasan setelah selesai).\n\nrencana ini mau dicek dulu atau diteruskan ke pemilik?`;
+
+    const b3Owner = `siap, terima kasih infonya ${ownerSapaanSingkat}. berarti bagian itu memang pas ditaruh paling depan supaya ${customerTerm} tinggal buka 1 link saja.\n\ncukup kirim ${sendTerm} lewat chat WA ini, kami susun sampai online dalam 24-48 jam (Rp800.000 sekali bayar, aktif selamanya, domain khusus terpisah, DP 50% = Rp400.000 di awal, pelunasan setelah selesai).\n\nkalau cocok, mau saya siapkan ringkasan alur mulainya?`;
+
+    /* B4 */
+    const b4Admin = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa singkat. apakah contoh tampilan konsep dan rincian biaya Rp800.000 kemarin sudah sempat dicek atau diteruskan ke pemilik? jika ada yang ingin dibahas atau belum jadi prioritas dulu, kabari saja ya. terima kasih.`;
+
+    const b4Owner = `selamat ${timeWord} ${ownerSapaanSingkat}, izin menyapa singkat. apakah contoh tampilan konsep dan rincian biaya Rp800.000 kemarin sudah sempat dicek? jika cocok atau ada yang ingin disesuaikan dulu, kabari saja ya. terima kasih.`;
+
+    const labelB2Base = isFollowup
+      ? "Bubble 2 — Follow-Up + Konsep"
+      : `Bubble 2 — Penawaran & Konsep ${isWo ? "WO" : "VF"} (Rp800rb)`;
 
     return [
-      { title: formatBubbleTitleWithLen(b1Label, bubble1), text: bubble1, highlight: false, waNumber },
-      { title: formatBubbleTitleWithLen(isFollowup ? "Bubble 2 — Follow-Up + Klien Aktif WO" : "Bubble 2 — Penawaran & Klien Aktif WO (Rp800rb)", bubble2), text: bubble2, highlight: true, waNumber },
-      { title: formatBubbleTitleWithLen("Bubble 3 — Closing WO (DP Rp400rb)", bubble3), text: bubble3, highlight: true, waNumber },
-      { title: formatBubbleTitleWithLen("Bubble 4 — Follow Up Singkat", bubble4), text: bubble4, highlight: false, waNumber }
+      {
+        title: formatBubbleTitleWithLen(b1Label, activeRole === "owner" ? b1Owner : b1Admin),
+        text: activeRole === "owner" ? b1Owner : b1Admin,
+        highlight: false,
+        waNumber,
+        hasRoleToggle: false,
+        defaultRole: activeRole,
+        variants: { admin: b1Admin, owner: b1Owner },
+        titles: {
+          admin: formatBubbleTitleWithLen(b1Label, b1Admin),
+          owner: formatBubbleTitleWithLen(b1Label, b1Owner)
+        }
+      },
+      {
+        title: formatBubbleTitleWithLen(labelB2Base, activeRole === "owner" ? b2Owner : b2Admin),
+        text: activeRole === "owner" ? b2Owner : b2Admin,
+        highlight: true,
+        waNumber,
+        blockReason,
+        hasRoleToggle: true,
+        defaultRole: activeRole,
+        variants: { admin: b2Admin, owner: b2Owner },
+        titles: {
+          admin: formatBubbleTitleWithLen(`${labelB2Base} · Admin`, b2Admin),
+          owner: formatBubbleTitleWithLen(`${labelB2Base} · Owner`, b2Owner)
+        }
+      },
+      {
+        title: formatBubbleTitleWithLen(`Bubble 3 — Closing ${isWo ? "WO" : "VF"} (DP Rp400rb)`, activeRole === "owner" ? b3Owner : b3Admin),
+        text: activeRole === "owner" ? b3Owner : b3Admin,
+        highlight: true,
+        waNumber,
+        hasRoleToggle: true,
+        defaultRole: activeRole,
+        variants: { admin: b3Admin, owner: b3Owner },
+        titles: {
+          admin: formatBubbleTitleWithLen(`Bubble 3 — Closing ${isWo ? "WO" : "VF"} · Admin (DP Rp400rb)`, b3Admin),
+          owner: formatBubbleTitleWithLen(`Bubble 3 — Closing ${isWo ? "WO" : "VF"} · Owner (DP Rp400rb)`, b3Owner)
+        }
+      },
+      {
+        title: formatBubbleTitleWithLen("Bubble 4 — Follow Up Singkat", activeRole === "owner" ? b4Owner : b4Admin),
+        text: activeRole === "owner" ? b4Owner : b4Admin,
+        highlight: false,
+        waNumber,
+        hasRoleToggle: true,
+        defaultRole: activeRole,
+        variants: { admin: b4Admin, owner: b4Owner },
+        titles: {
+          admin: formatBubbleTitleWithLen("Bubble 4 — Follow Up · Admin", b4Admin),
+          owner: formatBubbleTitleWithLen("Bubble 4 — Follow Up · Owner", b4Owner)
+        }
+      }
     ];
   }
 
-  /* ================= 2. VENDOR FURNITURE (Rp800.000) ================= */
-  if (cat === "vf") {
-    let vfGap = "tapi belum ada link web katalog";
-    if (cond === "biolink") {
-      vfGap = "tapi tautan di bio masih terpecah ke link aggregator";
-    } else if (cond === "canva") {
-      vfGap = "tapi pricelist dan katalognya masih berupa file canva/PDF terpisah";
-    } else if (cond === "carrd") {
-      vfGap = "tapi tautan di bio masih ringkas dan belum memuat web katalog lengkap";
-    }
+  const sapaanSingkat = contactNote || "bapak/ibu";
 
-    const bubble1 = `selamat ${timeWord} ${sapaanKhusus}, saya idris dari ZIGFT studio. apakah saya terhubung dengan admin atau bagian management ${biro}?`;
-
-    const bubble2 = isFollowup
-      ? `selamat ${timeWord} ${sapaanKhusus}, izin menyusulkan contoh tampilan web katalog yang sempat kami sampaikan agar lebih mudah ditinjau:\n\n${demoText}\n\nkami bantu buatkan web katalog siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). isi, warna, dan daftar layanan disesuaikan penuh. di ${biro}, calon klien lebih sering tanya kisaran harga atau cek foto hasil pengerjaan dulu?`
-      : `terima kasih responsnya ${sapaanKhusus}. saya idris dari ZIGFT studio. ${obsPrefix} ${biro}, hasil pengerjaannya rapi ${vfGap} sehingga admin masih harus kirim foto dan rincian harga satu per satu ke penanya baru.\n\nkami bantu buatkan web katalog siap pakai (24-48 jam, Rp800.000 sekali bayar, aktif selamanya, DP 50% di awal). ini contoh tampilannya:\n${demoText}\n\nisi, warna, dan daftar layanan disesuaikan penuh. di ${biro}, calon klien lebih sering tanya kisaran harga atau cek foto hasil pengerjaan dulu?`;
-
-    const bubble3 = `siap, terima kasih infonya ${sapaanSingkat}. berarti bagian itu memang pas ditaruh di halaman depan supaya admin tinggal kirim 1 link rapi ke calon klien.\n\nuntuk pengerjaannya cukup kirim rincian layanan dan foto portofolio saja, sisanya kami susun sampai online dalam 24-48 jam (Rp800.000 sekali bayar, DP 50% = Rp400.000 di awal).\n\nrencana ini mau dicek dulu atau diteruskan ke pemilik untuk dibahas?`;
-
-    const bubble4 = `selamat ${timeWord} ${sapaanKhusus}, izin menyapa singkat. apakah contoh web katalog dan rincian biaya Rp800.000 kemarin sudah sempat dicek atau diteruskan ke pemilik? jika ada yang ingin dibahas atau belum jadi prioritas dulu, kabari saja ya. terima kasih.`;
-
-    return [
-      { title: formatBubbleTitleWithLen(b1Label, bubble1), text: bubble1, highlight: false, waNumber },
-      { title: formatBubbleTitleWithLen(isFollowup ? "Bubble 2 — Follow-Up + Demo VF" : "Bubble 2 — Penawaran & Demo VF (Rp800rb)", bubble2), text: bubble2, highlight: true, waNumber, blockReason: demoBlockReason },
-      { title: formatBubbleTitleWithLen("Bubble 3 — Closing VF (DP Rp400rb)", bubble3), text: bubble3, highlight: true, waNumber },
-      { title: formatBubbleTitleWithLen("Bubble 4 — Follow Up Singkat", bubble4), text: bubble4, highlight: false, waNumber }
-    ];
-  }
-
-  /* ================= 3. ARSITEKTUR (Rp1.700.000) ================= */
+  /* ================= 2. ARSITEKTUR (Rp1.700.000) ================= */
   if (cat === "arsitektur") {
     let arsGap = "tapi belum ada web portofolio resmi agar calon klien bisa menilai kualitas karya tanpa scroll feed satu per satu.";
-    if (cond === "biolink") {
+    if (condRaw === "biolink" || condRaw === "linktree") {
       arsGap = "tapi tautan di bio masih aggregator tanpa web portofolio resmi sehingga calon klien sulit menilai kualitas karya secara utuh.";
-    } else if (cond === "canva") {
+    } else if (condRaw === "canva") {
       arsGap = "tapi portofolio masih berupa file canva/PDF terpisah sehingga calon klien kurang nyaman menilai karya lewat HP.";
-    } else if (cond === "carrd") {
+    } else if (condRaw === "carrd") {
       arsGap = "tapi tautan di bio masih ringkas sehingga belum menampilkan kualitas karya studio secara utuh.";
     }
 
@@ -242,14 +430,14 @@ function buildClosingCepatBubbles(data) {
     ];
   }
 
-  /* ================= 4. DESIGN INTERIOR (Rp1.700.000) ================= */
+  /* ================= 3. DESIGN INTERIOR (Rp1.700.000) ================= */
   if (cat === "interior") {
     let intGap = "tapi belum ada web portofolio resmi agar calon klien bisa menilai kualitas karya tanpa scroll feed satu per satu.";
-    if (cond === "biolink") {
+    if (condRaw === "biolink" || condRaw === "linktree") {
       intGap = "tapi tautan di bio masih aggregator tanpa web portofolio resmi sehingga calon klien sulit menilai kualitas karya secara utuh.";
-    } else if (cond === "canva") {
+    } else if (condRaw === "canva") {
       intGap = "tapi portofolio masih berupa file canva/PDF terpisah sehingga calon klien kurang nyaman menilai karya lewat HP.";
-    } else if (cond === "carrd") {
+    } else if (condRaw === "carrd") {
       intGap = "tapi tautan di bio masih ringkas sehingga belum menampilkan kualitas karya studio secara utuh.";
     }
 
@@ -269,14 +457,14 @@ function buildClosingCepatBubbles(data) {
     ];
   }
 
-  /* ================= 5. KONTRAKTOR (Rp9.500.000) ================= */
+  /* ================= 4. KONTRAKTOR (Rp9.500.000) ================= */
   if (cat === "kontraktor") {
     let kontGap = "tapi belum ada web resmi yang menyusun rekam jejak proyek dan mengarahkan calon klien ke form survey.";
-    if (cond === "biolink") {
+    if (condRaw === "biolink" || condRaw === "linktree") {
       kontGap = "tapi tautan di bio masih aggregator tanpa web resmi yang menyusun rekam jejak proyek dan form survey.";
-    } else if (cond === "canva") {
+    } else if (condRaw === "canva") {
       kontGap = "tapi profil dan rincian proyek masih berupa file canva/PDF terpisah tanpa alur form survey.";
-    } else if (cond === "carrd") {
+    } else if (condRaw === "carrd") {
       kontGap = "tapi tautan di bio masih ringkas sehingga belum memuat rekam jejak proyek dan form survey secara utuh.";
     }
 
@@ -296,13 +484,13 @@ function buildClosingCepatBubbles(data) {
     ];
   }
 
-  /* ================= 6. DEVELOPER REAL ESTATE (Rp9.500.000) ================= */
+  /* ================= 5. DEVELOPER REAL ESTATE (Rp9.500.000) ================= */
   let devGap = "tapi belum ada web resmi yang merangkum tipe unit, siteplan, dan alur survey lokasi calon pembeli.";
-  if (cond === "biolink") {
+  if (condRaw === "biolink" || condRaw === "linktree") {
     devGap = "tapi tautan di bio masih aggregator tanpa web resmi yang merangkum tipe unit, siteplan, dan alur survey lokasi.";
-  } else if (cond === "canva") {
+  } else if (condRaw === "canva") {
     devGap = "tapi info tipe unit dan pricelist masih berupa file canva/PDF terpisah tanpa alur form survey lokasi.";
-  } else if (cond === "carrd") {
+  } else if (condRaw === "carrd") {
     devGap = "tapi tautan di bio masih ringkas sehingga belum merangkum tipe unit, siteplan, dan alur survey lokasi.";
   }
 
