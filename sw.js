@@ -1,4 +1,4 @@
-const CACHE_NAME = "zigft-outreach-os-v11";
+const CACHE_NAME = "zigft-outreach-os-v12";
 const ASSETS = [
   "./",
   "./index.html",
