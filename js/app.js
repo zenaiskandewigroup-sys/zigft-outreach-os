@@ -15,7 +15,32 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   loadState();
+
+  if (!state.ccCategory) state.ccCategory = "wo";
+  if (!state.ccDiagnosis) state.ccDiagnosis = "no_link";
+  if (!state.ccTargetRole) state.ccTargetRole = "admin";
+  if (typeof state.ccOwnerName !== "string") state.ccOwnerName = "";
+
   renderAll();
+
+  const ccBizInput = document.getElementById("cc-input-biro");
+  if (ccBizInput) {
+    ccBizInput.addEventListener("input", () => {
+      if (isLowTicketCcCategory(state.ccCategory)) {
+        updateCcDiagnosisPreview();
+      }
+    });
+  }
+
+  const ownerInput = document.getElementById("owner-modal-input");
+  if (ownerInput) {
+    ownerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitOwnerNameModal("confirm");
+      }
+    });
+  }
 
   setTimeout(() => {
     const loader = document.getElementById("zigft-loader");
@@ -29,6 +54,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    const ownerModal = document.getElementById("owner-name-modal");
+    if (ownerModal && !ownerModal.hidden) {
+      closeOwnerNameModal();
+      return;
+    }
     toggleNavDrawer(false);
     closeHistoryDetail();
   }
