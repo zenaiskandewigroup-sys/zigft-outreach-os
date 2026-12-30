@@ -195,6 +195,34 @@
     </div>
   </div>
 
+  <!-- ================= MODAL OPSIONAL NAMA OWNER (LOW-TICKET CLOSING CEPAT) ================= -->
+  <div id="owner-name-modal" class="owner-modal-backdrop" onclick="handleOwnerModalBackdrop(event)" hidden>
+    <div class="owner-modal-card" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
+      <div class="owner-modal-head">
+        <span class="owner-modal-title" id="owner-modal-title">Masukkan Nama Owner</span>
+        <button type="button" class="owner-modal-close" onclick="closeOwnerNameModal()" aria-label="Tutup">✕</button>
+      </div>
+      <p class="owner-modal-desc">
+        Opsional — boleh dikosongkan lalu klik <strong>Lewati</strong>. Jika dilewati, sapaan otomatis menjadi <em>"pak owner dari <span id="owner-modal-biz-name">nama usaha</span>"</em> di B2 dan <em>"pak owner"</em> di B3.
+      </p>
+      <div class="owner-prefix-row">
+        <button type="button" class="owner-prefix-chip active" data-prefix="pak" onclick="selectOwnerPrefix('pak', this)">Pak</button>
+        <button type="button" class="owner-prefix-chip" data-prefix="bu" onclick="selectOwnerPrefix('bu', this)">Bu</button>
+      </div>
+      <input
+        type="text"
+        id="owner-modal-input"
+        class="form-input"
+        placeholder="Contoh: william / pak william / bu rina"
+        autocomplete="off"
+      />
+      <div class="owner-modal-actions">
+        <button type="button" class="btn-secondary" onclick="submitOwnerNameModal('skip')">Lewati</button>
+        <button type="button" class="btn-primary" onclick="submitOwnerNameModal('confirm')">Pakai &amp; Ganti ke Owner</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MAIN APPLICATION SHELL ================= -->
   <div class="app-shell">
     <header class="top-bar">
@@ -390,15 +418,15 @@
         <div>
           <div class="date-kicker" style="color: var(--accent-hot); background: var(--accent-hot-bg); border-color: var(--accent-hot-border);">SPRINT TARGET • CLOSING CEPAT</div>
           <h1 class="hero-title">Closing <span style="color: var(--accent-hot);">Cepat</span></h1>
-          <p class="hero-sub">Simpan nomor WA &amp; IG target, lalu kirim skrip langsung ke WhatsApp dengan pelacak bubble otomatis.</p>
+          <p class="hero-sub">Simpan nomor WA &amp; IG target, pilih diagnosis 1-klik, dan toggle cepat antara preset Admin atau Owner langsung saat menyalin.</p>
         </div>
       </div>
 
       <div class="sprint-callout">
         <strong>Aturan Eksekusi Closing Cepat:</strong><br/>
         1. <strong>Isi Nomor WhatsApp &amp; Username IG</strong> agar tombol <strong>Kirim WA</strong> &amp; <strong>Lihat IG</strong> aktif langsung.<br/>
-        2. <strong>Otomatis Tercentang:</strong> Setiap klik <strong>Kirim WA</strong> atau <strong>Copy Text</strong> akan menandai bubble terkait sebagai terkirim di Riwayat Chat.<br/>
-        3. <strong>Tautan IG hanya untuk tombol inspeksi internal</strong> (tidak ikut terkirim ke chat WhatsApp prospek).
+        2. <strong>Toggle Admin / Owner (WO &amp; VF):</strong> Kedua varian langsung di-render di bubble B2–B4. Klik <strong>Owner</strong> untuk pop-up opsional nama owner (bisa dilewati).<br/>
+        3. <strong>Otomatis Tercentang:</strong> Setiap klik <strong>Kirim WA</strong> atau <strong>Copy Text</strong> akan menandai bubble terkait sebagai terkirim di Riwayat Chat.
       </div>
 
       <div class="form-card">
@@ -416,7 +444,7 @@
 
         <div class="form-group">
           <label class="form-label" for="cc-input-biro">Nama Usaha / Biro Target</label>
-          <input type="text" id="cc-input-biro" class="form-input" placeholder="Contoh: Aneka Interior atau BAIT ORGANIZER" />
+          <input type="text" id="cc-input-biro" class="form-input" placeholder="Contoh: Mahaagung Wedding atau Karya Mebel" />
         </div>
 
         <div class="form-row-2">
@@ -428,7 +456,7 @@
 
           <div class="form-group">
             <label class="form-label" for="cc-input-ig">Username / Link IG Target</label>
-            <input type="text" id="cc-input-ig" class="form-input" placeholder="Contoh: @anekainterior" />
+            <input type="text" id="cc-input-ig" class="form-input" placeholder="Contoh: @mahaagungwedding" />
             <div class="form-hint">Mengaktifkan tombol <strong>Lihat IG</strong> di kartu riwayat.</div>
           </div>
         </div>
@@ -442,7 +470,16 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <!-- DIAGNOSIS 1-KLIK (KHUSUS LOW-TICKET: WO & VF) -->
+        <div class="form-group" id="cc-diagnosis-group">
+          <label class="form-label">Diagnosis 1-Klik (Otomatis Mengisi Bagian <code>[DIAGNOSIS 1-KLIK]</code> Bubble 2 Admin)</label>
+          <div class="choice-grid" id="cc-diagnosis-grid"></div>
+          <div class="diag-preview-box" id="cc-diagnosis-preview"></div>
+          <div class="form-hint">Seluruh preset <strong>VF / WO Pipeline</strong> dari menu <strong>Tambah Template</strong> otomatis ikut muncul sebagai tombol di sini.</div>
+        </div>
+
+        <!-- KONDISI STANDAR (KHUSUS HIGH-TICKET: INTERIOR / ARSITEKTUR / KONTRAKTOR / DEVELOPER) -->
+        <div class="form-group" id="cc-condition-group" style="display:none;">
           <label class="form-label">Kondisi Prospek (Otomatis Menyesuaikan Teks Bubble 2)</label>
           <div class="choice-grid" id="cc-condition-grid">
             <button type="button" class="choice-btn selected" data-value="noweb" onclick="selectCcCondition('noweb', this)">Prospek Baru — Belum Ada Website (Hanya WA)</button>
