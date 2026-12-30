@@ -1,8 +1,11 @@
 /* =========================================================================
-   ZIGFT OUTREACH OS — UI RENDERING, BUBBLE TRACKER, BACKUP PANEL & NAVIGATION
+   ZIGFT OUTREACH OS — UI RENDERING, BUBBLE TRACKER, ADMIN/OWNER TOGGLE & BACKUP
    ========================================================================= */
+const BUBBLE_VARIANT_MAP = {};
+let _ownerModalCtx = { historyId: "", prefix: "pak", onDone: null };
+
 function escapeHtml(str) {
-  return String(str)
+  return String(str == null ? "" : str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -308,34 +311,132 @@ function ensureSelectedTemplateForPipeline() {
   }
 }
 
-/* ================= CLOSING CEPAT CONTROLS ================= */
+/* ================= CLOSING CEPAT CONTROLS & DIAGNOSIS 1-KLIK ================= */
+function isLowTicketCcCategory(cat) {
+  return cat === "wo" || cat === "vf";
+}
+
+function normalizeCcDiagId(rawId) {
+  const id = String(rawId || "").trim() || "no_link";
+  if (typeof LOW_TICKET_DIAGNOSIS_ALIASES !== "undefined" && LOW_TICKET_DIAGNOSIS_ALIASES[id]) {
+    return LOW_TICKET_DIAGNOSIS_ALIASES[id];
+  }
+  return id;
+}
+
+function syncCcConditionUI() {
+  const cat = state.ccCategory || "wo";
+  const isLow = isLowTicketCcCategory(cat);
+  const diagGroup = document.getElementById("cc-diagnosis-group");
+  const condGroup = document.getElementById("cc-condition-group");
+
+  if (diagGroup) diagGroup.style.display = isLow ? "block" : "none";
+  if (condGroup) condGroup.style.display = isLow ? "none" : "block";
+
+  if (isLow) {
+    renderCcDiagnosisChoices();
+  }
+}
+
+function renderCcDiagnosisChoices() {
+  const grid = document.getElementById("cc-diagnosis-grid");
+  if (!grid) return;
+
+  const cat = isLowTicketCcCategory(state.ccCategory) ? state.ccCategory : "wo";
+  const presets = (typeof getLowTicketDiagnosisPresets === "function")
+    ? getLowTicketDiagnosisPresets(cat)
+    : [];
+  const allOptions = [
+    ...presets.map(p => ({ id: p.id, label: p.label })),
+    { id: "followup", label: "Follow-Up Chat Kemarin" }
+  ];
+
+  let selected = normalizeCcDiagId(state.ccDiagnosis || "no_link");
+  if (!allOptions.some(opt => opt.id === selected)) {
+    selected = "no_link";
+    state.ccDiagnosis = "no_link";
+  }
+
+  grid.innerHTML = allOptions.map(opt => `
+    <button type="button"
+      class="choice-btn ${opt.id === selected ? "selected" : ""}"
+      data-diag="${escapeHtml(opt.id)}"
+      onclick="selectCcDiagnosis('${escapeHtml(opt.id)}', this)">
+      ${escapeHtml(opt.label)}
+    </button>
+  `).join("");
+
+  updateCcDiagnosisPreview();
+}
+
+function updateCcDiagnosisPreview() {
+  const previewEl = document.getElementById("cc-diagnosis-preview");
+  if (!previewEl) return;
+
+  const cat = isLowTicketCcCategory(state.ccCategory) ? state.ccCategory : "wo";
+  const diagId = normalizeCcDiagId(state.ccDiagnosis || "no_link");
+  const bizInput = document.getElementById("cc-input-biro");
+  const bizName = (bizInput && bizInput.value.trim()) || (cat === "vf" ? "nama usaha" : "nama WO");
+
+  if (diagId === "followup") {
+    previewEl.innerHTML = `<span class="diag-preview-label">Preview Mode Follow-Up</span>Menyusulkan link contoh tampilan konsep yang sempat disampaikan kemarin (tetap mendukung toggle Admin / Owner).`;
+    return;
+  }
+
+  const clause = (typeof resolveLowTicketDiagnosis === "function")
+    ? resolveLowTicketDiagnosis(diagId, { biro: bizName, vfwoSubtype: cat }, cat)
+    : "";
+
+  previewEl.innerHTML = `<span class="diag-preview-label">Preview Diagnosis di Bubble 2 Admin</span>sempat lihat IG ${escapeHtml(bizName)}, <strong>${escapeHtml(clause)}</strong>.`;
+}
+
+function selectCcDiagnosis(diagId, btnEl) {
+  state.ccDiagnosis = normalizeCcDiagId(diagId);
+  document.querySelectorAll("#cc-diagnosis-grid .choice-btn").forEach(b => b.classList.remove("selected"));
+  if (btnEl) btnEl.classList.add("selected");
+  updateCcDiagnosisPreview();
+}
+
 function selectCcCategory(val, btnEl) {
   state.ccCategory = val;
   document.querySelectorAll("#cc-category-grid .choice-btn").forEach(b => b.classList.remove("selected"));
-  btnEl.classList.add("selected");
+  if (btnEl) btnEl.classList.add("selected");
+  syncCcConditionUI();
 }
 
 function selectCcTime(val, btnEl) {
   state.ccTime = val;
   document.querySelectorAll("#cc-time-grid .choice-btn").forEach(b => b.classList.remove("selected"));
-  btnEl.classList.add("selected");
+  if (btnEl) btnEl.classList.add("selected");
 }
 
 function selectCcCondition(val, btnEl) {
   state.ccCondition = val;
   document.querySelectorAll("#cc-condition-grid .choice-btn").forEach(b => b.classList.remove("selected"));
-  btnEl.classList.add("selected");
+  if (btnEl) btnEl.classList.add("selected");
 }
 
-function getCcConditionLabel(cond) {
+function getCcConditionLabel(cond, cat) {
+  const norm = normalizeCcDiagId(cond);
+  if (norm === "followup") return "Follow-Up Chat Kemarin (Menyusulkan Contoh)";
+
+  if (isLowTicketCcCategory(cat) && typeof getLowTicketDiagnosisPresets === "function") {
+    const match = getLowTicketDiagnosisPresets(cat).find(p => p.id === norm || p.rawTemplateId === norm);
+    if (match) return `Diagnosis: ${match.label}`;
+  }
+
   const map = {
     noweb: "Prospek Baru — Belum Ada Website (Hanya WA)",
-    followup: "Follow-Up Chat Kemarin (Mengacangi Bubble 2)",
+    no_link: "Prospek Baru — Belum Ada Website (Hanya WA)",
+    bio_wa: "Diagnosis: Bio ke WA",
+    linktree: "Diagnosis: Linktree / Biolink",
     biolink: "Prospek Baru — Pakai Linktree / Link.id / Desty / Beacons",
+    ig_only: "Diagnosis: IG Only (Scroll)",
+    sorotan_penuh: "Diagnosis: Sorotan Penuh",
     canva: "Prospek Baru — Pricelist Masih Canva.com / PDF",
     carrd: "Prospek Baru — Masih Carrd.co / Google Maps"
   };
-  return map[cond] || "Direct Demo Drop";
+  return map[norm] || "Direct Demo Drop";
 }
 
 function generateClosingCepatChat() {
@@ -352,15 +453,23 @@ function generateClosingCepatChat() {
   const nowMs = Date.now();
   const waNumber = normalizeWaNumber(rawWa);
   const igUrl = normalizeIgUrl(rawIg);
-  const condLabel = getCcConditionLabel(state.ccCondition);
+  const cat = state.ccCategory || "wo";
+  const isLow = isLowTicketCcCategory(cat);
+  const chosenCond = isLow
+    ? normalizeCcDiagId(state.ccDiagnosis || "no_link")
+    : (state.ccCondition || "noweb");
+  const condLabel = getCcConditionLabel(chosenCond, cat);
 
   const entry = {
     id: "chat_" + nowMs,
     createdAtMs: nowMs,
     pipeline: "closing-cepat",
-    category: state.ccCategory,
-    ccCategory: state.ccCategory,
-    ccCondition: state.ccCondition,
+    category: cat,
+    ccCategory: cat,
+    ccCondition: chosenCond,
+    ccDiagnosis: isLow ? chosenCond : "",
+    ccTargetRole: "admin",
+    ccOwnerName: "",
     ccContact,
     waNumber,
     igUrl,
@@ -383,7 +492,145 @@ function generateClosingCepatChat() {
   document.getElementById("cc-input-wa").value = "";
   document.getElementById("cc-input-ig").value = "";
   document.getElementById("cc-input-contact").value = "";
+  updateCcDiagnosisPreview();
   document.getElementById("cc-output-wrapper").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ================= MODAL OPSIONAL NAMA OWNER & TOGGLE ADMIN/OWNER ================= */
+function selectOwnerPrefix(prefix, btnEl) {
+  _ownerModalCtx.prefix = prefix === "bu" ? "bu" : "pak";
+  document.querySelectorAll("#owner-name-modal .owner-prefix-chip").forEach(b => {
+    b.classList.toggle("active", b === btnEl);
+  });
+}
+
+function openOwnerNameModal(bizName, currentOwnerName, onDone) {
+  const modal = document.getElementById("owner-name-modal");
+  const bizEl = document.getElementById("owner-modal-biz-name");
+  const inputEl = document.getElementById("owner-modal-input");
+  if (!modal || !inputEl) return;
+
+  const rawExisting = String(currentOwnerName || "").trim();
+  const isBu = /^(bu|ibu)\b/i.test(rawExisting);
+  _ownerModalCtx.prefix = isBu ? "bu" : "pak";
+  _ownerModalCtx.onDone = onDone;
+
+  modal.querySelectorAll(".owner-prefix-chip").forEach(b => {
+    b.classList.toggle("active", b.dataset.prefix === _ownerModalCtx.prefix);
+  });
+
+  if (bizEl) bizEl.textContent = bizName || "nama usaha";
+  inputEl.value = rawExisting.replace(/^(pak|bapak|bu|ibu)\s+/i, "").trim();
+
+  modal.hidden = false;
+  setTimeout(() => { inputEl.focus(); }, 40);
+}
+
+function closeOwnerNameModal() {
+  const modal = document.getElementById("owner-name-modal");
+  if (modal) modal.hidden = true;
+  _ownerModalCtx.onDone = null;
+}
+
+function handleOwnerModalBackdrop(e) {
+  if (e.target.id === "owner-name-modal") {
+    closeOwnerNameModal();
+  }
+}
+
+function submitOwnerNameModal(mode) {
+  const inputEl = document.getElementById("owner-modal-input");
+  const rawVal = inputEl ? inputEl.value.trim() : "";
+  let finalOwnerName = "";
+
+  if (mode === "confirm" && rawVal) {
+    finalOwnerName = /^(pak|bapak|bu|ibu|mas|mbak|kak|bang|ko|ci|om|tante)\b/i.test(rawVal)
+      ? rawVal
+      : `${_ownerModalCtx.prefix} ${rawVal}`;
+  }
+
+  const cb = _ownerModalCtx.onDone;
+  closeOwnerNameModal();
+  if (typeof cb === "function") cb(mode, finalOwnerName);
+}
+
+function applyRoleToEntry(item, role, ownerName) {
+  if (!item) return;
+  const nextRole = role === "owner" ? "owner" : "admin";
+  item.ccTargetRole = nextRole;
+  if (nextRole === "owner") {
+    item.ccOwnerName = ownerName || "";
+  }
+
+  const bubbles = buildOutreachBubbles(item);
+
+  ["history-bubbles-output", "generated-bubbles-output", "cc-bubbles-output"].forEach(cid => {
+    bubbles.forEach((b, idx) => {
+      const cardEl = document.getElementById(`${cid}_card_${idx}`);
+      if (!cardEl || cardEl.dataset.historyId !== item.id) return;
+
+      const uid = `${cid}_b_${idx}`;
+      const bodyEl = document.getElementById(uid);
+      const tagEl = cardEl.querySelector(".bubble-tag");
+      const activeText = (b.variants && b.variants[nextRole]) || b.text;
+
+      BUBBLE_TEXT_MAP[uid] = activeText;
+      if (b.variants) {
+        BUBBLE_VARIANT_MAP[uid] = {
+          admin: b.variants.admin,
+          owner: b.variants.owner,
+          titleAdmin: (b.titles && b.titles.admin) || b.title,
+          titleOwner: (b.titles && b.titles.owner) || b.title
+        };
+      }
+
+      if (bodyEl) {
+        const adminPane = bodyEl.querySelector('.bubble-variant-pane[data-role="admin"]');
+        const ownerPane = bodyEl.querySelector('.bubble-variant-pane[data-role="owner"]');
+        if (adminPane && b.variants) {
+          adminPane.textContent = b.variants.admin;
+          adminPane.hidden = nextRole !== "admin";
+        }
+        if (ownerPane && b.variants) {
+          ownerPane.textContent = b.variants.owner;
+          ownerPane.hidden = nextRole !== "owner";
+        }
+      }
+
+      if (tagEl) {
+        tagEl.textContent = (b.titles && b.titles[nextRole]) || b.title;
+      }
+
+      cardEl.dataset.activeRole = nextRole;
+      cardEl.querySelectorAll(".role-toggle-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.role === nextRole);
+      });
+    });
+  });
+
+  persistState();
+}
+
+function onClickBubbleRoleToggle(historyId, targetRole) {
+  const item = state.history.find(h => h.id === historyId);
+  if (!item) return;
+
+  if (targetRole === "admin") {
+    applyRoleToEntry(item, "admin", item.ccOwnerName || "");
+    return;
+  }
+
+  openOwnerNameModal(item.biro, item.ccOwnerName || "", (mode, finalOwnerName) => {
+    applyRoleToEntry(item, "owner", mode === "skip" ? "" : finalOwnerName);
+  });
+}
+
+function getActiveBubbleText(uid) {
+  if (BUBBLE_TEXT_MAP[uid]) return BUBBLE_TEXT_MAP[uid];
+  const bodyEl = document.getElementById(uid);
+  if (!bodyEl) return "";
+  const visiblePane = bodyEl.querySelector(".bubble-variant-pane:not([hidden])");
+  return visiblePane ? visiblePane.textContent : bodyEl.textContent;
 }
 
 /* ================= STANDARD PIPELINE CONTROLS ================= */
@@ -526,7 +773,24 @@ function renderBubblesToContainer(containerId, bubbles, historyId = "") {
     const chkId = `${containerId}_chk_${idx}`;
     const isSent = Boolean(sentMap[idx]);
     const isBlocked = Boolean(b.blockReason);
-    BUBBLE_TEXT_MAP[uid] = b.text;
+    const hasToggle = Boolean(b.hasRoleToggle && b.variants && typeof b.variants.admin === "string" && typeof b.variants.owner === "string" && historyId);
+    const activeRole = b.defaultRole === "owner" ? "owner" : "admin";
+    const activeText = hasToggle ? b.variants[activeRole] : b.text;
+    const activeTitle = hasToggle && b.titles ? (b.titles[activeRole] || b.title) : b.title;
+
+    BUBBLE_TEXT_MAP[uid] = activeText;
+    if (hasToggle) {
+      BUBBLE_VARIANT_MAP[uid] = {
+        admin: b.variants.admin,
+        owner: b.variants.owner,
+        titleAdmin: (b.titles && b.titles.admin) || b.title,
+        titleOwner: (b.titles && b.titles.owner) || b.title
+      };
+    }
+
+    const roleToggleHtml = hasToggle
+      ? `<div class="role-toggle-group" role="group" aria-label="Pilih target penerima"><button type="button" class="role-toggle-btn ${activeRole === "admin" ? "active" : ""}" data-role="admin" onclick="onClickBubbleRoleToggle('${escapeHtml(historyId)}', 'admin')">Admin</button><button type="button" class="role-toggle-btn ${activeRole === "owner" ? "active" : ""}" data-role="owner" onclick="onClickBubbleRoleToggle('${escapeHtml(historyId)}', 'owner')">Owner</button></div>`
+      : "";
 
     const checkBtnHtml = historyId
       ? `<button type="button" id="${chkId}" class="bubble-check-btn ${isSent ? "checked" : ""}" onclick="toggleBubbleSentManual('${escapeHtml(historyId)}', ${idx})" title="Klik untuk ubah status terkirim">${isSent ? "☑ Terkirim" : "☐ Belum"}</button>`
@@ -542,17 +806,23 @@ function renderBubblesToContainer(containerId, bubbles, historyId = "") {
           : `<button type="button" class="btn-wa compact" onclick="openWhatsAppDirect('${escapeHtml(b.waNumber)}', '${uid}', this, '${escapeHtml(historyId)}', ${idx})">💬 Kirim WA</button>`)
       : "";
 
+    /* Dual-render: kedua varian Admin & Owner langsung terpasang di DOM tanpa baris kosong ekstra */
+    const bodyHtml = hasToggle
+      ? `<div class="bubble-body is-dual" id="${uid}"><div class="bubble-variant-pane" data-role="admin"${activeRole === "admin" ? "" : " hidden"}>${escapeHtml(b.variants.admin)}</div><div class="bubble-variant-pane" data-role="owner"${activeRole === "owner" ? "" : " hidden"}>${escapeHtml(b.variants.owner)}</div></div>`
+      : `<div class="bubble-body" id="${uid}">${escapeHtml(activeText)}</div>`;
+
     return `
-      <div id="${cardId}" data-history-id="${escapeHtml(historyId)}" class="bubble-card ${b.highlight ? "highlight-bubble" : ""} ${isSent ? "bubble-sent" : ""}">
+      <div id="${cardId}" data-history-id="${escapeHtml(historyId)}" data-active-role="${activeRole}" class="bubble-card ${b.highlight ? "highlight-bubble" : ""} ${isSent ? "bubble-sent" : ""}">
         <div class="bubble-head">
-          <span class="bubble-tag">${escapeHtml(b.title)}</span>
+          <span class="bubble-tag">${escapeHtml(activeTitle)}</span>
           <div class="bubble-actions">
+            ${roleToggleHtml}
             ${checkBtnHtml}
             ${copyBtnHtml}
             ${waBtnHtml}
           </div>
         </div>
-        <div class="bubble-body" id="${uid}">${escapeHtml(b.text)}</div>
+        ${bodyHtml}
       </div>
     `;
   }).join("");
@@ -598,7 +868,7 @@ function animateCopiedButton(btn, labelText = "✓ Copied") {
 }
 
 function copyBubbleText(uid, btn, historyId = "", bubbleIdx = 0) {
-  const text = BUBBLE_TEXT_MAP[uid];
+  const text = getActiveBubbleText(uid);
   if (!text) return;
 
   if (historyId) {
@@ -634,7 +904,7 @@ function launchWaUrl(waNumber, messageText) {
 }
 
 function openWhatsAppDirect(waNumber, uid, btn, historyId = "", bubbleIdx = 0) {
-  const text = BUBBLE_TEXT_MAP[uid];
+  const text = getActiveBubbleText(uid);
   if (!text) return;
   if (historyId) {
     markBubbleSent(historyId, bubbleIdx, true);
@@ -648,7 +918,8 @@ function quickSendWaFromCard(id) {
   if (!item || !item.waNumber) return;
 
   const bubbles = buildOutreachBubbles(item);
-  const primaryIdx = (item.pipeline === "closing-cepat" && item.ccCondition === "followup") ? 1 : 0;
+  const isFollowup = item.pipeline === "closing-cepat" && (item.ccDiagnosis === "followup" || item.ccCondition === "followup");
+  const primaryIdx = isFollowup ? 1 : 0;
   const primaryBubble = bubbles[primaryIdx];
 
   if (primaryBubble && primaryBubble.blockReason) {
@@ -743,6 +1014,7 @@ function renderCategoryHistoryList() {
     const pipe = item.pipeline || "arsitektur";
     const isClosingCepat = pipe === "closing-cepat";
     const isVfwo = pipe === "vfwo";
+    const itemCat = getItemCategory(item);
     const totalBubbles = getItemTotalBubbles(item);
     const waClean = normalizeWaNumber(item.waNumber || "");
     const igHref = normalizeIgUrl(item.igUrl || "");
@@ -751,6 +1023,12 @@ function renderCategoryHistoryList() {
     let pipeBadge = `<span class="hc-badge">High-Ticket (5 Bubble)</span>`;
     if (isClosingCepat) pipeBadge = `<span class="hc-badge hot">Closing Cepat</span>`;
     else if (isVfwo) pipeBadge = `<span class="hc-badge vfwo">VF / WO Kilat</span>`;
+
+    const roleBadge = (isClosingCepat && isLowTicketCcCategory(itemCat))
+      ? (item.ccTargetRole === "owner"
+          ? `<span class="hc-badge gold">Owner${item.ccOwnerName ? ": " + escapeHtml(item.ccOwnerName) : ""}</span>`
+          : `<span class="hc-badge">Admin</span>`)
+      : "";
 
     const waBadge = waClean
       ? `<span class="hc-badge vfwo">WA: +${escapeHtml(waClean)}</span>`
@@ -785,6 +1063,7 @@ function renderCategoryHistoryList() {
           <div class="hc-studio">${escapeHtml(item.biro)}</div>
           <div class="hc-badges-wrap">
             ${pipeBadge}
+            ${roleBadge}
             ${waBadge}
             ${igBadge}
             <span class="hc-badge">${escapeHtml(item.studyCaseLabel)}</span>
@@ -1033,6 +1312,7 @@ function renderAll() {
   renderArchiveBanner();
   renderCategoryHistoryList();
   renderStudyCaseChoices();
+  syncCcConditionUI();
   renderTemplateList();
   renderDemoLinksManager();
   renderDatabaseBackupView();
