@@ -58,21 +58,107 @@ const LOW_TICKET_DIAGNOSIS_PRESETS = [
 
 const LOW_TICKET_DIAGNOSIS_ALIASES = {
   noweb: "no_link",
-  biolink: "linktree"
+  biolink: "linktree",
+  linkbio: "linkbio_co",
+  beacons: "beacons_ai",
+  linkid: "link_id",
+  gmaps: "google_maps",
+  desty: "desty_page",
+  heylink: "heylink_me"
 };
+
+/* Peta olahan 1-klausa singkat selaras panjang 5 preset utama (urutan: cek 'no_link' sebelum 'pdf_drive') */
+const LOW_TICKET_PLATFORM_CLAUSE_RULES = [
+  {
+    key: "no_link",
+    test: /pure nomor wa|nomor wa di bio|tanpa web\s*&\s*pdf|belum ada (?:link|web|website)/i,
+    woText: "di bio IG belum ada tautan web katalog sehingga admin masih harus kirim pricelist satu per satu",
+    vfText: "di bio IG belum ada tautan web katalog sehingga admin masih harus kirim rincian harga satu per satu"
+  },
+  {
+    key: "linkbio_co",
+    test: /linkbio\.co|\blinkbio\b/i,
+    woText: "link di bio masih pakai linkbio.co sehingga foto paket dan pricelist belum menyatu di 1 web",
+    vfText: "link di bio masih pakai linkbio.co sehingga foto pengerjaan dan harga belum menyatu di 1 web"
+  },
+  {
+    key: "canva_com",
+    test: /canva\.com|\bcanva\b/i,
+    woText: "pricelist di bio masih berupa link canva.com sehingga kurang praktis dibuka lewat HP",
+    vfText: "katalog di bio masih berupa link canva.com sehingga kurang praktis dibuka lewat HP"
+  },
+  {
+    key: "beacons_ai",
+    test: /beacons\.ai|\bbeacons\b/i,
+    woText: "link di bio masih pakai beacons.ai sehingga galeri paket dan pricelist belum tampil dalam 1 web",
+    vfText: "link di bio masih pakai beacons.ai sehingga foto pengerjaan dan harga belum tampil dalam 1 web"
+  },
+  {
+    key: "carrd_co",
+    test: /carrd\.co|\bcarrd\b/i,
+    woText: "link di bio masih pakai carrd.co yang ringkas sehingga foto dan pricelist belum tersusun utuh",
+    vfText: "link di bio masih pakai carrd.co yang ringkas sehingga portofolio dan harga belum tersusun utuh"
+  },
+  {
+    key: "link_id",
+    test: /\blink\.id\b|\bs\.id\b/i,
+    woText: "link di bio masih pakai link.id sehingga galeri paket dan pricelist belum menyatu di 1 web resmi",
+    vfText: "link di bio masih pakai link.id sehingga foto pengerjaan dan harga belum menyatu di 1 web resmi"
+  },
+  {
+    key: "google_maps",
+    test: /google maps|gmaps|maps\.app\.goo\.gl/i,
+    woText: "link di bio hanya ke Google Maps sehingga calon pengantin belum bisa langsung cek foto dan paket",
+    vfText: "link di bio hanya ke Google Maps sehingga calon klien belum bisa langsung cek foto dan layanan"
+  },
+  {
+    key: "desty_page",
+    test: /desty\.page|\bdesty\b/i,
+    woText: "link di bio masih pakai desty.page sehingga portofolio dekor dan paket belum tampil maksimal",
+    vfText: "link di bio masih pakai desty.page sehingga portofolio pengerjaan dan harga belum tampil maksimal"
+  },
+  {
+    key: "heylink_me",
+    test: /heylink\.me|\bheylink\b/i,
+    woText: "link di bio masih pakai heylink.me sehingga galeri paket dan pricelist belum menyatu di 1 web",
+    vfText: "link di bio masih pakai heylink.me sehingga foto pengerjaan dan harga belum menyatu di 1 web"
+  },
+  {
+    key: "linktree",
+    test: /linktr\.ee|\blinktree\b/i,
+    woText: "link di bio masih pakai linktree sehingga foto paket dan pricelist belum menyatu rapi",
+    vfText: "link di bio masih pakai linktree sehingga foto hasil pengerjaan dan harga belum menyatu rapi"
+  },
+  {
+    key: "pdf_drive",
+    test: /drive\.google|\bgdrive\b|\bpdf\b/i,
+    woText: "pricelist di bio masih berupa file PDF terpisah sehingga calon pengantin harus unduh dulu",
+    vfText: "katalog di bio masih berupa file PDF terpisah sehingga calon klien harus unduh dulu"
+  }
+];
 
 function sanitizeDomain(rawUrl) {
   return (rawUrl || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 }
 
 function stripTrailingPunctuation(text) {
-  return String(text || "").trim().replace(/[.!?]+$/g, "").trim();
+  return String(text || "").trim().replace(/[.,;:!?—\-]+$/g, "").trim();
 }
 
 function lowerFirstChar(text) {
   const clean = String(text || "").trim();
   if (!clean) return "";
+  if (/^(IG|WA|PDF|HP|Google Maps)\b/.test(clean)) return clean;
   return clean.charAt(0).toLowerCase() + clean.slice(1);
+}
+
+function normalizeDiagnosisClause(clause, bizName) {
+  let clean = String(clause || "")
+    .replace(/\[\s*nama\s*(?:biro|studio|target|usaha|wo|bisnis)(?:\/architect-nya)?\s*\]/gi, bizName || "")
+    .replace(/\s*,\s*,/g, ",")
+    .replace(/\s+/g, " ")
+    .trim();
+  return lowerFirstChar(stripTrailingPunctuation(clean));
 }
 
 function getHighTicketProfile(cat) {
@@ -166,35 +252,95 @@ function fillPlaceholders(rawText, data, catOverride) {
 function stripTrailingPermissionQuestion(text) {
   return String(text || "")
     .replace(/\s*boleh saya tunjukkan contoh website demonya\??\s*$/i, "")
+    .replace(/\s*boleh saya tunjukkan contoh tampilannya(?: terlebih dahulu)?\??\s*$/i, "")
     .replace(/\s*boleh saya kirimkan contoh tampilannya\??\s*$/i, "")
     .trim();
 }
 
+function condenseVfwoTemplateToDiagnosis(label, rawBody, data, cat) {
+  const isVf = cat === "vf" || (data && data.vfwoSubtype === "vf");
+  const textKey = isVf ? "vfText" : "woText";
+  const bizName = (data && data.biro) ? String(data.biro).trim() : "";
+  const labelStr = String(label || "");
+  const bodyStr = String(rawBody || "");
+
+  /* 1. Prioritaskan pencocokan label template ke aturan 1-klausa rapi */
+  for (const rule of LOW_TICKET_PLATFORM_CLAUSE_RULES) {
+    if (rule.test.test(labelStr)) {
+      return normalizeDiagnosisClause(rule[textKey], bizName);
+    }
+  }
+
+  /* 2. Jika label bersifat umum, cek isi body terhadap aturan platform */
+  for (const rule of LOW_TICKET_PLATFORM_CLAUSE_RULES) {
+    if (rule.test.test(bodyStr)) {
+      return normalizeDiagnosisClause(rule[textKey], bizName);
+    }
+  }
+
+  /* 3. Pembersih otomatis untuk template custom baru dari menu 'Tambah Template' */
+  const fallback = isVf
+    ? "tautan di bio masih ringkas sehingga foto pengerjaan dan harga belum tampil utuh dalam 1 web"
+    : "tautan di bio masih ringkas sehingga galeri paket dan pricelist belum tampil utuh dalam 1 web";
+
+  let cleaned = bodyStr
+    .replace(/[—\-]\s*boleh saya[\s\S]*$/i, "")
+    .replace(/\s*kami\s+(?:bisa\s+buatkan|biasa\s+bantu)[\s\S]*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) return fallback;
+
+  const sentences = cleaned.split(/(?<=[.!?])\s+/);
+  const problemSentence = sentences.find((s) =>
+    /(masih memakai|masih menggunakan|masih pakai|masih berupa|hanya mengarah|belum ada|belum memiliki|tautan di bio|link di bio|bio profil)/i.test(s) &&
+    !/(terima kasih|perkenalkan|saya idris|kami membantu|kami bisa buatkan|rp\s*\d|24\s*[–-]\s*48|boleh saya)/i.test(s)
+  );
+  if (!problemSentence) return fallback;
+
+  let extracted = problemSentence
+    .replace(/^.*?(bio profil|tautan di bio|link di bio|bio ig)\b/i, (m, g1) => g1.toLowerCase())
+    .replace(/^(tadi\s+)?(kami|saya)\s+(sempat\s+)?(melihat|lihat)\s+/i, "")
+    .replace(/\[\s*nama\s*(?:biro|studio|target|usaha|wo|bisnis)(?:\/architect-nya)?\s*\]/gi, "")
+    .replace(/\(.*?\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (bizName && bizName.length >= 2) {
+    const escapedBiz = bizName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    extracted = extracted.replace(new RegExp(`\\b${escapedBiz}\\b`, "gi"), "").replace(/\s+/g, " ").trim();
+  }
+
+  extracted = stripTrailingPermissionQuestion(extracted);
+  if (extracted.length > 120) {
+    extracted = extracted.slice(0, 120);
+    const lastSpace = extracted.lastIndexOf(" ");
+    if (lastSpace > 70) extracted = extracted.slice(0, lastSpace);
+    extracted = extracted.replace(/\b(dan|atau|yang|sehingga|untuk|di|ke|dari|dengan|maupun|saat)$/i, "").trim();
+  }
+
+  const normalized = normalizeDiagnosisClause(extracted, bizName);
+  return normalized.length >= 20 ? normalized : fallback;
+}
+
 function extractDiagnosisClauseFromTemplate(rawBody, data, cat) {
-  let text = fillPlaceholders(rawBody || "", { ...data, vfwoSubtype: cat === "vf" ? "vf" : "wo" }, cat);
-  /* Potong pembuka sapaan / penawaran jika berasal dari template full VF/WO */
-  text = text.replace(/^\s*(?:selamat\s+\w+|halo|terima kasih\s+responsnya)[^.]*\.\s*/i, "");
-  text = text.replace(/^\s*saya\s+idris\s+dari\s+ZIGFT\s+studio[^.]*\.\s*/i, "");
-  text = text.replace(/\s*kami\s+(?:biasa\s+)?bantu\s+[\s\S]*$/i, "");
-  text = stripTrailingPermissionQuestion(text);
-  return lowerFirstChar(stripTrailingPunctuation(text));
+  return condenseVfwoTemplateToDiagnosis("", rawBody, data, cat);
 }
 
 function getLowTicketDiagnosisPresets(cat = "wo") {
   const isVf = cat === "vf";
-  const builtIn = LOW_TICKET_DIAGNOSIS_PRESETS.map(p => ({
+  const builtIn = LOW_TICKET_DIAGNOSIS_PRESETS.map((p) => ({
     id: p.id,
     label: p.label,
     source: "builtin",
     text: isVf ? p.vfText : p.woText
   }));
 
-  const seenIds = new Set(builtIn.map(p => p.id));
+  const seenIds = new Set(builtIn.map((p) => p.id));
   const stdTemplates = (typeof state !== "undefined" && Array.isArray(state.templates))
-    ? state.templates.filter(t => t && t.pipeline === "vfwo")
+    ? state.templates.filter((t) => t && t.pipeline === "vfwo")
     : [];
 
-  stdTemplates.forEach(tpl => {
+  stdTemplates.forEach((tpl) => {
     const id = `tpl_diag_${tpl.id}`;
     if (seenIds.has(id)) return;
     seenIds.add(id);
@@ -203,6 +349,7 @@ function getLowTicketDiagnosisPresets(cat = "wo") {
       rawTemplateId: tpl.id,
       label: tpl.label || tpl.id,
       source: "vfwo_template",
+      text: condenseVfwoTemplateToDiagnosis(tpl.label, tpl.body, { vfwoSubtype: isVf ? "vf" : "wo" }, cat),
       rawBody: tpl.body || ""
     });
   });
@@ -211,31 +358,39 @@ function getLowTicketDiagnosisPresets(cat = "wo") {
 }
 
 function resolveLowTicketDiagnosis(condOrId, data, cat = "wo") {
+  const isVf = cat === "vf";
+  const textKey = isVf ? "vfText" : "woText";
   const rawKey = String(condOrId || "").trim() || "no_link";
   const key = LOW_TICKET_DIAGNOSIS_ALIASES[rawKey] || rawKey;
   const presets = getLowTicketDiagnosisPresets(cat);
-  const match = presets.find(p => p.id === key || p.rawTemplateId === key);
+  const match = presets.find((p) => p.id === key || p.rawTemplateId === key);
 
   if (match) {
     if (match.source === "vfwo_template") {
-      const clause = extractDiagnosisClauseFromTemplate(match.rawBody, data, cat);
+      const clause = condenseVfwoTemplateToDiagnosis(match.label, match.rawBody, data, cat);
       if (clause) return clause;
     } else if (match.text) {
-      return stripTrailingPunctuation(match.text);
+      return normalizeDiagnosisClause(match.text, data && data.biro);
     }
   }
 
-  /* Fallback: coba cari langsung di state.templates bila user mengirim templateId */
+  /* Fallback: cek state.templates jika caller mengirim templateId langsung */
   if (typeof state !== "undefined" && Array.isArray(state.templates)) {
-    const tpl = state.templates.find(t => t && t.id === rawKey);
+    const tpl = state.templates.find((t) => t && t.id === rawKey);
     if (tpl && tpl.body) {
-      const clause = extractDiagnosisClauseFromTemplate(tpl.body, data, cat);
+      const clause = condenseVfwoTemplateToDiagnosis(tpl.label, tpl.body, data, cat);
       if (clause) return clause;
     }
   }
 
-  const defaultPreset = LOW_TICKET_DIAGNOSIS_PRESETS.find(p => p.id === "no_link");
-  return cat === "vf" ? defaultPreset.vfText : defaultPreset.woText;
+  /* Fallback: cek key platform langsung (mis. 'linkbio_co', 'beacons_ai', 'heylink_me') */
+  const ruleMatch = LOW_TICKET_PLATFORM_CLAUSE_RULES.find((r) => r.key === key);
+  if (ruleMatch) {
+    return normalizeDiagnosisClause(ruleMatch[textKey], data && data.biro);
+  }
+
+  const defaultPreset = LOW_TICKET_DIAGNOSIS_PRESETS.find((p) => p.id === "no_link");
+  return isVf ? defaultPreset.vfText : defaultPreset.woText;
 }
 
 function formatOwnerSalutation(rawOwnerName, biro, includeFromBusiness = false) {
@@ -517,8 +672,8 @@ function buildOutreachBubbles(data) {
 
   const pipeline = data.pipeline || "arsitektur";
   const waNumber = normalizeWaNumber(data.waNumber || "");
-  const matchingTemplates = state.templates.filter(t => (t.pipeline || "arsitektur") === pipeline);
-  const tplObj = state.templates.find(t => t.id === data.templateId) || matchingTemplates[0] || state.templates[0];
+  const matchingTemplates = state.templates.filter((t) => (t.pipeline || "arsitektur") === pipeline);
+  const tplObj = state.templates.find((t) => t.id === data.templateId) || matchingTemplates[0] || state.templates[0];
 
   /* PIPELINE VF / WO KILAT NORMAL (4 BUBBLE — TETAP RP800.000) */
   if (pipeline === "vfwo") {
